@@ -59,11 +59,9 @@
     section.setAttribute('aria-label', 'Contribuição voluntária e compartilhamento');
     section.appendChild(el('p', 'contribution-message', CONTRIBUTION_MESSAGE));
     const actions = el('div', 'contribution-actions');
-    const contribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
-    contribute.disabled = true;
-    const note = el('p', 'contribution-link-note', 'Link Asaas reservado para quando Bruno o fornecer.');
-    note.id = 'contribution-link-note';
-    contribute.setAttribute('aria-describedby', note.id);
+    const contribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
+    contribute.target = '_blank';
+    contribute.rel = 'noopener noreferrer';
     const status = el('p', 'status-line');
     status.setAttribute('role', 'status');
     const share = actionButton('Compartilhar esta trilha', 'button button-primary', async () => {
@@ -88,7 +86,7 @@
       }
     });
     actions.append(contribute, share);
-    section.append(actions, note, status);
+    section.append(actions, status);
     return section;
   }
 
@@ -633,34 +631,57 @@
       paper.setAttribute('aria-label', `Certificado EU+ Negócio: ${course.title}`);
       const print = actionButton('Imprimir ou salvar em PDF', 'button button-secondary', () => window.print());
       print.classList.add('hidden');
-      function verificationCode() {
-        const bytes = new Uint8Array(6);
-        if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
-        else bytes.forEach((_, index) => { bytes[index] = Math.floor(Math.random() * 256); });
-        const suffix = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
-        return `EU-NEG-${suffix}`;
+      function brandMark() {
+        const mark = el('div', 'certificate-mark');
+        mark.append(el('span', '', 'EU'), el('sup', 'certificate-plus', '+'));
+        return mark;
       }
       function updatePaper(certificate) {
         const completionDate = new Date(certificate.completedAt || new Date().toISOString());
         const workload = Number(course.estimated_workload_hours) || 7;
+        const watermark = el('div', 'certificate-watermark');
+        watermark.setAttribute('aria-hidden', 'true');
+        const wordmark = el('span', 'watermark-eu', 'EU');
+        wordmark.appendChild(el('sup', 'watermark-plus', '+'));
+        watermark.appendChild(wordmark);
         const signatures = el('div', 'certificate-signatures');
         const signature = el('div', 'certificate-signature');
-        signature.append(el('span', 'signature-caption', 'Assinatura institucional'), el('strong', '', 'EU+ Empresa'), el('span', '', 'Bruno Vieira · Administrador'), el('span', '', 'CRA: número a preencher'));
+        const signatureImage = document.createElement('img');
+        signatureImage.className = 'certificate-signature-image';
+        signatureImage.src = 'assets/bruno-vieira-signature.png';
+        signatureImage.alt = 'Assinatura de Bruno Vieira';
+        signature.append(signatureImage, el('strong', '', 'Bruno Vieira'), el('span', '', 'Administrador · CRA-ES 28692'), el('span', '', 'Registro em 22/09/2020'));
         signatures.appendChild(signature);
+        const learning = el('section', 'certificate-learning');
+        learning.appendChild(el('h2', '', 'Registro de aprendizado · 7 módulos'));
+        course.modules.forEach((module) => {
+          const item = el('article', 'certificate-learning-item');
+          item.append(el('strong', '', `Módulo ${module.number} · ${module.title}`), el('span', '', module.outcome));
+          learning.appendChild(item);
+        });
+        learning.appendChild(preparedInvitation);
+        const verification = el('div', 'certificate-verification');
+        verification.append(
+          el('p', '', 'Código de verificação: reservado para geração pelo Apps Script.'),
+          el('p', '', 'Página de validação: reservada para implementação do Apps Script; URL pendente.')
+        );
         paper.replaceChildren(
-          el('div', 'certificate-mark', 'EU+'),
-          el('p', 'certificate-title', 'Registro de conclusão de aprendizagem'),
-          el('h1', '', 'EU+ Negócio'),
-          el('p', 'certificate-track', 'Trilha: EU+ Negócio'),
+          watermark,
+          brandMark(),
+          el('p', 'certificate-title', 'Registro de conclusão de curso · trilha de formação'),
+          el('h1', '', 'Certificado de Formação em Negócios'),
+          el('p', 'certificate-track', `Trilha de formação: EU+ Negócio · ${course.title}`),
           el('p', '', 'Registramos que'),
           el('p', 'certificate-name', certificate.name),
           el('p', '', 'concluiu o curso'),
           el('p', 'certificate-course', course.title),
-          el('p', 'certificate-workload', `Carga horária estimada: ${workload} horas`),
+          el('p', 'certificate-workload', `Carga horária estimada: ${workload} horas · 7 módulos`),
           el('p', 'certificate-date', `Data de conclusão registrada: ${completionDate.toLocaleDateString('pt-BR')}`),
-          el('p', 'certificate-code', `Código de verificação local: ${certificate.verificationCode}`),
           signatures,
-          el('p', 'certificate-footnote', 'Registro local de conclusão das atividades de aprendizagem. Não é diploma, credencial ou certificação oficial. O código é gerado nesta página e não possui validação externa.')
+          verification,
+          el('p', 'certificate-legal', 'Certificado emitido nos termos do art. 42 da Lei nº 9.394/1996 (LDB).'),
+          el('p', 'certificate-footnote', 'Este é um registro de conclusão de curso e não uma credencial acadêmica oficial, não implica credenciamento pelo MEC e não habilita ao exercício profissional.'),
+          learning
         );
       }
       const show = actionButton('Preparar certificado', 'button button-primary', () => {
@@ -672,7 +693,7 @@
           ...current,
           name,
           completedAt: current.completedAt || new Date().toISOString(),
-          verificationCode: current.verificationCode || verificationCode(),
+          verificationCode: current.verificationCode || '',
           prepared: true,
           preparedAt: new Date().toISOString(),
         };
@@ -698,9 +719,10 @@
       form.appendChild(certStatus);
       const preparedInvitation = contributionInvitation();
       preparedInvitation.classList.add('hidden');
-      wrap.append(form, paper, preparedInvitation);
+      preparedInvitation.classList.remove('no-print');
+      wrap.append(form, paper);
       const savedCertificate = state.certificates[course.course_id];
-      if (savedCertificate?.prepared && savedCertificate.name && savedCertificate.verificationCode) {
+      if (savedCertificate?.prepared && savedCertificate.name) {
         updatePaper(savedCertificate);
         paper.classList.remove('hidden');
         preparedInvitation.classList.remove('hidden');
