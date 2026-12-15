@@ -8,14 +8,31 @@
   "quiz": {
     "question": "Qual desenho é mais apropriado para uma automação de baixo risco com responsabilidade humana?",
     "options": [
-      "Definir gatilho, regras, exceções, registro e aprovação antes de ações sensíveis, testando casos normais e incompletos.",
-      "Alterar cadastros e enviar mensagens sem log.",
-      "Definir responsável só após um erro.",
-      "Eliminar exceções para a regra funcionar sempre."
+      "Testar uma amostra, conferir saídas, registrar erros e revisar com a equipe.",
+      "Alterar cadastros e enviar mensagens sem registrar as execuções.",
+      "Definir o responsável somente depois que ocorrer um erro.",
+      "Remover exceções para manter a regra sempre uniforme e previsível."
     ],
     "answer_index": 0,
     "explanation": "Automação segura exige fluxo explícito, exceções, logs, testes e revisão humana proporcional ao impacto."
   },
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

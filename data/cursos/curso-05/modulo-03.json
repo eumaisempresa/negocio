@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Depois de um diagnóstico, como apresentar uma oferta com maior aderência?",
     "options": [
-      "Listar todos os recursos disponíveis para aumentar a percepção de valor.",
-      "Usar a mesma proposta para todas as oportunidades comparáveis.",
-      "Conectar apenas os elementos pertinentes à necessidade confirmada e explicitar escopo, limites e próximo passo.",
-      "Omitir premissas e condições para reduzir dúvidas antes da decisão."
+      "Listar recursos disponíveis para ampliar a percepção de valor da oferta apresentada.",
+      "Usar a mesma proposta para oportunidades parecidas, sem adaptar escopo ou condições.",
+      "Conectar a necessidade confirmada à oferta, esclarecendo escopo, limites e próximos passos.",
+      "Omitir premissas e condições para reduzir dúvidas antes da decisão do cliente."
     ],
     "answer_index": 2,
     "explanation": "Uma oferta coerente responde ao diagnóstico e deixa claro o que será entregue, o que fica fora e de que depende a decisão, reduzindo desalinhamentos."

@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Diante de uma fila crescente, qual é a resposta inicial mais consistente com uma gestão responsável da capacidade?",
     "options": [
-      "Aumentar o horário de funcionamento antes de identificar o ponto que limita o fluxo.",
-      "Distribuir todas as tarefas igualmente, mesmo que isso esconda a etapa restritiva.",
-      "Contar itens e idade da fila, observar entradas, saídas e interrupções e testar uma ação reversível na restrição.",
-      "Concluir que a equipe trabalha devagar com base em uma observação isolada."
+      "Ampliar o horário de funcionamento antes de localizar a etapa que limita o fluxo",
+      "Distribuir as tarefas igualmente antes de identificar qual etapa restringe o fluxo",
+      "Contar itens e idade da fila, observar entradas e saídas, testar ação reversível",
+      "Concluir que a equipe trabalha devagar após observar apenas um período"
     ],
     "answer_index": 2,
     "explanation": "Medir a fila e comparar a evidência com a experiência de quem executa ajuda a localizar a restrição e a testar equilíbrio sem sobrecarregar a equipe."

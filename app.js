@@ -2,6 +2,8 @@
   'use strict';
 
   const STORAGE_KEY = 'euplus.negocio.progress.v1';
+  const MIN_BOOK_CHARS = EUPlusProgress.MIN_BOOK_CHARS;
+  const MIN_ASSESSMENT_CHARS = EUPlusProgress.MIN_ASSESSMENT_CHARS;
   const app = document.getElementById('app');
   const saveStatus = document.getElementById('save-status');
   let courses = [];
@@ -22,6 +24,7 @@
 
   function persist(message = 'Alterações salvas neste navegador.') {
     try {
+      recordCompletionDates();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       saveStatus.textContent = message;
     } catch (error) {
@@ -80,6 +83,40 @@
     return EUPlusProgress.courseProgress(course, state);
   }
 
+  function recordCompletionDates() {
+    if (!courses.length) return;
+    const certificates = ensureObject(state, 'certificates');
+    courses.forEach((course) => {
+      if (courseProgress(course).complete && !certificates[course.course_id]?.completedAt) {
+        certificates[course.course_id] = { ...certificates[course.course_id], completedAt: new Date().toISOString() };
+      }
+    });
+  }
+
+  function hasLearnerProgress() {
+    return ['modules', 'books', 'assessments'].some((key) => Object.values(state[key] || {}).some((entry) => {
+      if (typeof entry === 'string') return entry.trim().length > 0;
+      return entry && typeof entry === 'object' && Object.keys(entry).length > 0;
+    }));
+  }
+
+  function nextPendingStep() {
+    if (!hasLearnerProgress()) return null;
+    for (const course of courses) {
+      const progress = courseProgress(course);
+      if (progress.complete) continue;
+      for (const module of course.modules) {
+        const passed = moduleState(course.course_id, module.number).passed === true;
+        const bookComplete = EUPlusProgress.hasMinimumText(bookValue(course.course_id, module.number), MIN_BOOK_CHARS);
+        if (!passed || !bookComplete) {
+          return { href: `#curso/${course.course_id}/modulo/${module.number}`, title: `${course.title} · módulo ${module.number}` };
+        }
+      }
+      if (!progress.assessment) return { href: `#prova/${course.course_id}`, title: `${course.title} · mini-prova` };
+    }
+    return { href: '#volume', title: 'volume final da trilha' };
+  }
+
   function progressBar(value, label) {
     const wrapper = el('div', 'progress-wrap');
     const track = el('div', 'progress-track');
@@ -112,7 +149,12 @@
       el('p', 'hero-intro', 'Uma trilha prática para organizar a gestão de um negócio que já está em operação. Diagnostique, defina prioridades e melhore clientes, marketing, vendas, finanças, operações, pessoas e tecnologia com mudanças proporcionais à realidade atual.'),
     );
     const actions = el('div', 'hero-actions');
-    actions.append(link('Começar pelo Curso 1 →', `#curso/${courses[0].course_id}`, 'button button-primary'), actionButton('Ver os 10 cursos', 'button button-dark', () => document.getElementById('lista-cursos')?.scrollIntoView({ behavior: 'smooth' })));
+    const continueStep = nextPendingStep();
+    if (continueStep) {
+      actions.append(link('Continuar de onde parei →', continueStep.href, 'button button-primary'));
+      actions.appendChild(el('span', 'progress-label continue-hint', `Próxima etapa: ${continueStep.title}`));
+    }
+    actions.append(link('Começar pelo Curso 1 →', `#curso/${courses[0].course_id}`, continueStep ? 'button button-dark' : 'button button-primary'), actionButton('Ver os 10 cursos', 'button button-dark', () => document.getElementById('lista-cursos')?.scrollIntoView({ behavior: 'smooth' })));
     heroCopy.appendChild(actions);
     const totalPassed = courses.reduce((sum, course) => sum + courseProgress(course).modules, 0);
     const totalModules = courses.reduce((sum, course) => sum + course.modules.length, 0);
@@ -216,16 +258,50 @@
     const activity = el('section', 'callout');
     activity.append(el('h3', '', 'Experimente agora'), el('p', '', module.activity));
     main.appendChild(activity);
+    if (Array.isArray(module.references) && module.references.length) {
+      const references = el('section', 'reference-panel');
+      references.appendChild(el('h3', '', 'Fontes oficiais para consulta'));
+      const referenceList = el('ul', 'reference-list');
+      module.references.forEach((reference) => {
+        try {
+          const url = new URL(reference.url);
+          if (url.protocol !== 'https:') return;
+          const item = document.createElement('li');
+          const anchor = el('a', 'reference-link', reference.label || url.hostname);
+          anchor.href = url.href;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          item.appendChild(anchor);
+          if (reference.description) item.appendChild(el('p', 'field-help', reference.description));
+          referenceList.appendChild(item);
+        } catch (error) {
+          return;
+        }
+      });
+      if (referenceList.childElementCount) references.appendChild(referenceList);
+      if (referenceList.childElementCount) main.appendChild(references);
+    }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', 'Salvo automaticamente neste navegador. Você pode editar a resposta mais tarde e imprimir ou salvar o Book em PDF.');
+    const bookHelp = el('p', 'field-help', `Salvo automaticamente neste navegador. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
+    bookArea.minLength = MIN_BOOK_CHARS;
     bookLabel.htmlFor = bookArea.id;
-    main.append(bookLabel, el('p', 'book-prompt', module.book_prompt), bookArea, bookHelp);
+    const bookCount = el('p', 'char-count');
+    bookCount.setAttribute('role', 'status');
+    bookCount.setAttribute('aria-live', 'polite');
+    const updateBookCount = () => {
+      const length = bookArea.value.trim().length;
+      bookCount.textContent = `${length} de ${MIN_BOOK_CHARS} caracteres mínimos`;
+      bookCount.className = length >= MIN_BOOK_CHARS ? 'char-count is-valid' : 'char-count';
+    };
+    updateBookCount();
+    main.append(bookLabel, el('p', 'book-prompt', module.book_prompt), bookArea, bookCount, bookHelp);
     bookArea.addEventListener('input', () => {
       const book = ensureObject(state, 'books');
       ensureObject(book, course.course_id)[String(module.number)] = bookArea.value;
+      updateBookCount();
       persist();
     });
 
@@ -238,13 +314,18 @@
     const legend = el('legend', '', module.quiz.question);
     fieldset.appendChild(legend);
     const saved = moduleState(course.course_id, module.number);
-    module.quiz.options.forEach((option, index) => {
+    const hasPriorAnswer = saved.selected !== undefined && saved.selected !== null;
+    const quizOrder = EUPlusProgress.isValidOptionOrder(saved.order, module.quiz.options.length)
+      ? saved.order
+      : (hasPriorAnswer || saved.passed ? module.quiz.options.map((_, index) => index) : EUPlusProgress.shuffleOptionOrder(module.quiz.options.length));
+    quizOrder.forEach((optionIndex) => {
+      const option = module.quiz.options[optionIndex];
       const label = el('label', 'quiz-option');
       const input = document.createElement('input');
       input.type = 'radio';
       input.name = quizId;
-      input.value = String(index);
-      input.checked = Number(saved.selected) === index;
+      input.value = String(optionIndex);
+      input.checked = Number(saved.selected) === optionIndex;
       label.append(input, el('span', '', option));
       fieldset.appendChild(label);
     });
@@ -256,7 +337,7 @@
         feedback.textContent = `Teste aprovado. ${module.quiz.explanation}`;
       } else if (saved.selected !== undefined && saved.selected !== null) {
         feedback.className = 'feedback error';
-        feedback.textContent = 'Resposta registrada. Você pode tentar outra opção após revisar a microaula.';
+        feedback.textContent = `Resposta registrada. ${module.quiz.explanation} Revise a microaula e tente novamente.`;
       }
     };
     priorFeedback();
@@ -274,11 +355,11 @@
       const courseModules = ensureObject(progress, course.course_id);
       const old = courseModules[String(module.number)] || {};
       const correct = selected === module.quiz.answer_index;
-      courseModules[String(module.number)] = { ...old, selected, passed: old.passed === true || correct };
+      courseModules[String(module.number)] = { ...old, order: quizOrder, selected, passed: old.passed === true || correct };
       const passed = courseModules[String(module.number)].passed;
       persist(correct ? 'Teste aprovado e progresso atualizado neste navegador.' : 'Resposta registrada. Revise e tente novamente.');
       feedback.className = correct ? 'feedback' : 'feedback error';
-      feedback.textContent = correct ? `Resposta adequada. ${module.quiz.explanation}` : 'Ainda não. Revise a microaula, escolha outra opção e tente novamente.';
+      feedback.textContent = correct ? `Resposta adequada. ${module.quiz.explanation}` : `Ainda não. ${module.quiz.explanation} Revise a microaula e tente outra opção.`;
       const index = side.querySelector('.module-status');
       if (index) index.textContent = passed ? 'Módulo concluído' : 'Teste pendente';
       if (correct) checked.focus();
@@ -319,16 +400,31 @@
     return group;
   }
 
-  function textAreaField(labelText, value, placeholder, onInput, id) {
+  function textAreaField(labelText, value, placeholder, onInput, id, minimum = 0) {
     const group = document.createElement('div');
     const label = el('label', 'field-label', labelText);
     const area = el('textarea', 'text-area');
     area.id = id;
     area.value = value || '';
     if (placeholder) area.placeholder = placeholder;
+    if (minimum > 0) area.minLength = minimum;
     label.htmlFor = id;
-    area.addEventListener('input', () => onInput(area.value));
-    group.append(label, area);
+    if (minimum > 0) {
+      const count = el('p', 'char-count');
+      count.setAttribute('role', 'status');
+      count.setAttribute('aria-live', 'polite');
+      const updateCount = () => {
+        const length = area.value.trim().length;
+        count.textContent = `${length} de ${minimum} caracteres mínimos`;
+        count.className = length >= minimum ? 'char-count is-valid' : 'char-count';
+      };
+      updateCount();
+      area.addEventListener('input', () => { updateCount(); onInput(area.value); });
+      group.append(label, area, count, el('p', 'field-help', `Registre uma resposta própria com pelo menos ${minimum} caracteres para concluir esta atividade.`));
+    } else {
+      area.addEventListener('input', () => onInput(area.value));
+      group.append(label, area);
+    }
     return group;
   }
 
@@ -357,12 +453,23 @@
       const area = el('textarea', 'text-area');
       area.id = `book-${course.course_id}-${module.number}`;
       area.value = bookValue(course.course_id, module.number);
+      area.minLength = MIN_BOOK_CHARS;
       label.htmlFor = area.id;
+      const count = el('p', 'char-count');
+      count.setAttribute('role', 'status');
+      count.setAttribute('aria-live', 'polite');
+      const updateCount = () => {
+        const length = area.value.trim().length;
+        count.textContent = `${length} de ${MIN_BOOK_CHARS} caracteres mínimos`;
+        count.className = length >= MIN_BOOK_CHARS ? 'char-count is-valid' : 'char-count';
+      };
+      updateCount();
       area.addEventListener('input', () => {
         ensureObject(state, 'books', course.course_id)[String(module.number)] = area.value;
+        updateCount();
         persist();
       });
-      section.append(label, area);
+      section.append(label, area, count, el('p', 'field-help', `A atividade conta como concluída a partir de ${MIN_BOOK_CHARS} caracteres.`));
       wrap.appendChild(section);
     });
     const closing = el('section', 'book-module print-document');
@@ -385,13 +492,22 @@
     const panel = el('section', 'assessment-card');
     panel.append(el('p', 'eyebrow', 'APLIQUE AO NEGÓCIO'), el('h2', '', 'Prepare uma entrega pequena e concreta'), el('p', '', 'Use seu negócio em operação ou um caso real que esteja estudando. A mini-prova é uma atividade de aprendizagem e autoavaliação, não uma nota externa.'));
     const saved = state.assessments[course.course_id] || {};
-    panel.appendChild(textAreaField('Sua entrega', saved.text || '', 'Descreva o artefato, a decisão, o teste ou o plano que produziu. Inclua contexto suficiente para você retomar depois.', (value) => {
+    const status = el('p', 'status-line');
+    status.setAttribute('role', 'status');
+    let finish;
+    const updateDraft = (field, value) => {
       const assessment = ensureObject(state, 'assessments');
-      assessment[course.course_id] = { ...assessment[course.course_id], text: value, completed: false };
+      assessment[course.course_id] = { ...assessment[course.course_id], [field]: value, completed: false };
       persist();
-      status.textContent = 'Mini-prova alterada. Revise a entrega e os critérios e conclua novamente.';
-      finish.textContent = 'Concluir mini-prova';
-    }, `assessment-${course.course_id}`));
+      status.textContent = 'Mini-prova alterada. Revise a entrega, a justificativa e os critérios antes de concluir novamente.';
+      if (finish) finish.textContent = 'Concluir mini-prova';
+    };
+    panel.appendChild(textAreaField('Sua entrega', saved.text || '', 'Descreva o artefato, a decisão, o teste ou o plano que produziu. Inclua contexto suficiente para você retomar depois.', (value) => {
+      updateDraft('text', value);
+    }, `assessment-${course.course_id}`, MIN_ASSESSMENT_CHARS));
+    panel.appendChild(textAreaField('Justificativa: como evidências e critérios sustentam sua decisão?', saved.justification || '', 'Explique o que observou, o que ainda é incerto e por que escolheu esse próximo passo.', (value) => {
+      updateDraft('justification', value);
+    }, `assessment-justification-${course.course_id}`, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS));
     panel.appendChild(el('h3', '', 'Revise sua entrega'));
     panel.appendChild(el('p', '', 'Marque os critérios que sua entrega atende. Você pode voltar, editar e revisar a mini-prova.'));
     const rubric = el('div', 'rubric');
@@ -407,25 +523,28 @@
         assessment[course.course_id].rubric[String(index)] = input.checked;
         assessment[course.course_id].completed = false;
         persist();
-        status.textContent = 'Mini-prova alterada. Revise a entrega e os critérios e conclua novamente.';
-        finish.textContent = 'Concluir mini-prova';
+        status.textContent = 'Critérios alterados. Revise a entrega e conclua a mini-prova novamente.';
+        if (finish) finish.textContent = 'Concluir mini-prova';
       });
       label.append(input, el('span', '', criterion));
       rubric.appendChild(label);
     });
     panel.appendChild(rubric);
-    const status = el('p', 'status-line');
-    status.setAttribute('role', 'status');
-    status.textContent = saved.completed ? 'Mini-prova registrada como concluída neste navegador.' : 'Para concluir, registre uma entrega e marque os critérios que atende.';
-    const finish = actionButton(saved.completed ? 'Atualizar conclusão' : 'Concluir mini-prova', 'button button-primary', () => {
+    const assessmentComplete = courseProgress(course).assessment;
+    status.textContent = assessmentComplete
+      ? 'Mini-prova concluída neste navegador com entrega, justificativa e critérios registrados.'
+      : `Para concluir, escreva uma entrega com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres, uma justificativa com ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres e marque os critérios atendidos.`;
+    finish = actionButton(assessmentComplete ? 'Atualizar conclusão' : 'Concluir mini-prova', 'button button-primary', () => {
       const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
+      const justification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
       const checks = Array.from(rubric.querySelectorAll('input[type="checkbox"]'));
-      if (!text) { status.textContent = 'Escreva sua entrega antes de concluir.'; panel.querySelector(`#assessment-${course.course_id}`).focus(); return; }
+      if (!EUPlusProgress.hasMinimumText(text, MIN_ASSESSMENT_CHARS)) { status.textContent = `Escreva uma entrega própria com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres.`; panel.querySelector(`#assessment-${course.course_id}`).focus(); return; }
+      if (!EUPlusProgress.hasMinimumText(justification, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS)) { status.textContent = `Escreva uma justificativa própria com pelo menos ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres.`; panel.querySelector(`#assessment-justification-${course.course_id}`).focus(); return; }
       if (checks.some((input) => !input.checked)) { status.textContent = 'Revise os critérios e marque os que sua entrega atende antes de concluir.'; return; }
       const assessment = ensureObject(state, 'assessments');
-      assessment[course.course_id] = { ...assessment[course.course_id], text, completed: true };
+      assessment[course.course_id] = { ...assessment[course.course_id], text, justification, completed: true };
       persist('Mini-prova concluída e salva neste navegador.');
-      status.textContent = 'Mini-prova concluída. Para liberar o certificado, aprove também os sete testes e preencha as sete atividades do Book.';
+      status.textContent = 'Mini-prova concluída com evidência escrita. Para liberar o certificado, aprove os sete testes e registre pelo menos 80 caracteres em cada atividade do Book.';
       renderAssessment(course);
     });
     panel.append(status, finish);
@@ -443,10 +562,10 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Certificado de conclusão'), el('p', '', `Para liberar o certificado de ${course.title}, aprove os sete testes dos módulos, preencha as sete atividades do Book e conclua a mini-prova aplicada.`));
+    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Registro de conclusão'), el('p', '', `Para preparar o registro de ${course.title}, aprove os sete testes, escreva ao menos ${MIN_BOOK_CHARS} caracteres em cada atividade do Book e conclua a mini-prova com entrega de ${MIN_ASSESSMENT_CHARS} caracteres, justificativa de ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres e os três critérios marcados.`));
     const req = el('section', 'panel');
-    req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 atividades do Book preenchidas.`), el('p', '', `Mini-prova aplicada: ${progress.assessment ? 'concluída' : 'pendente'}.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos neste navegador. Informe o nome que deseja exibir para preparar o certificado.' : 'Continue pelo curso: aprove os sete testes, preencha as sete atividades do Book e conclua a mini-prova aplicada.');
+    req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 registros do Book com pelo menos ${MIN_BOOK_CHARS} caracteres.`), el('p', '', `Mini-prova escrita: ${progress.assessment ? 'concluída' : `pendente (entrega de ${MIN_ASSESSMENT_CHARS} caracteres, justificativa de ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres e três critérios marcados)`}.`));
+    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos neste navegador. Informe o nome para preparar o registro de conclusão.' : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova.');
     req.appendChild(status);
     wrap.append(heading, req);
     if (progress.complete) {
@@ -458,43 +577,79 @@
       input.type = 'text';
       input.autocomplete = 'name';
       input.value = state.certificates[course.course_id]?.name || '';
-      input.addEventListener('input', () => {
-        ensureObject(state, 'certificates')[course.course_id] = { ...state.certificates[course.course_id], name: input.value };
-        persist();
-      });
       const certStatus = el('p', 'status-line');
       const paper = el('section', 'certificate-paper print-document hidden');
       paper.setAttribute('aria-label', `Certificado EU+ Negócio: ${course.title}`);
-      function updatePaper() {
+      const print = actionButton('Imprimir ou salvar em PDF', 'button button-secondary', () => window.print());
+      print.classList.add('hidden');
+      function verificationCode() {
+        const bytes = new Uint8Array(6);
+        if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+        else bytes.forEach((_, index) => { bytes[index] = Math.floor(Math.random() * 256); });
+        const suffix = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+        return `EU-NEG-${suffix}`;
+      }
+      function updatePaper(certificate) {
+        const completionDate = new Date(certificate.completedAt || new Date().toISOString());
+        const workload = Number(course.estimated_workload_hours) || 7;
+        const signatures = el('div', 'certificate-signatures');
+        const signature = el('div', 'certificate-signature');
+        signature.append(el('span', 'signature-caption', 'Assinatura institucional'), el('strong', '', 'EU+ Empresa'), el('span', '', 'Bruno Vieira · Administrador'), el('span', '', 'CRA: número a preencher'));
+        signatures.appendChild(signature);
         paper.replaceChildren(
           el('div', 'certificate-mark', 'EU+'),
-          el('p', 'certificate-title', 'Certificado de conclusão'),
-          el('h1', '', 'Mais clareza na gestão.'),
-          el('p', '', 'Certificamos que'),
-          el('p', 'certificate-name', input.value.trim()),
-          el('p', '', 'concluiu a jornada de aprendizagem'),
+          el('p', 'certificate-title', 'Registro de conclusão de aprendizagem'),
+          el('h1', '', 'EU+ Negócio'),
+          el('p', 'certificate-track', 'Trilha: EU+ Negócio'),
+          el('p', '', 'Registramos que'),
+          el('p', 'certificate-name', certificate.name),
+          el('p', '', 'concluiu o curso'),
           el('p', 'certificate-course', course.title),
-          el('p', 'certificate-note', 'com sete módulos de aprendizagem, testes formativos, atividades de Book e uma mini-prova aplicada a um negócio em operação.'),
-          el('p', 'certificate-date', `Emitido em ${new Date().toLocaleDateString('pt-BR')}`),
-          el('p', 'certificate-footnote', 'Certificado gerado localmente para registro pessoal. Não possui validação externa enquanto não houver serviço de emissão e verificação.')
+          el('p', 'certificate-workload', `Carga horária estimada: ${workload} horas`),
+          el('p', 'certificate-date', `Data de conclusão registrada: ${completionDate.toLocaleDateString('pt-BR')}`),
+          el('p', 'certificate-code', `Código de verificação local: ${certificate.verificationCode}`),
+          signatures,
+          el('p', 'certificate-footnote', 'Registro local de conclusão das atividades de aprendizagem. Não é diploma, credencial ou certificação oficial. O código é gerado nesta página e não possui validação externa.')
         );
       }
       const show = actionButton('Preparar certificado', 'button button-primary', () => {
         const name = input.value.trim();
         if (name.length < 3) { certStatus.textContent = 'Informe um nome com pelo menos 3 caracteres.'; input.focus(); return; }
-        state.certificates[course.course_id] = { ...state.certificates[course.course_id], name };
-        persist('Nome do certificado salvo neste navegador.');
-        updatePaper();
+        recordCompletionDates();
+        const current = state.certificates[course.course_id] || {};
+        const certificate = {
+          ...current,
+          name,
+          completedAt: current.completedAt || new Date().toISOString(),
+          verificationCode: current.verificationCode || verificationCode(),
+          prepared: true,
+          preparedAt: new Date().toISOString(),
+        };
+        state.certificates[course.course_id] = certificate;
+        persist('Registro de conclusão preparado neste navegador.');
+        updatePaper(certificate);
         paper.classList.remove('hidden');
-        certStatus.textContent = 'Certificado preparado. Use “Imprimir / salvar em PDF” para guardar uma cópia.';
+        print.classList.remove('hidden');
+        certStatus.textContent = 'Certificado preparado. Agora você pode imprimir ou salvar em PDF.';
       });
-      const print = actionButton('Imprimir / salvar em PDF', 'button button-secondary', () => window.print());
-      form.append(label, input, el('p', 'field-help', 'O nome é usado apenas nesta página e fica neste navegador.'), el('div', 'actions-row no-print'));
+      input.addEventListener('input', () => {
+        const current = state.certificates[course.course_id] || {};
+        state.certificates[course.course_id] = { ...current, name: input.value, verificationCode: '', prepared: false };
+        paper.classList.add('hidden');
+        print.classList.add('hidden');
+        certStatus.textContent = 'O nome foi alterado. Prepare novamente o certificado atualizado.';
+        persist();
+      });
+      form.append(label, input, el('p', 'field-help', `O nome fica neste navegador. A carga horária é estimada em ${Number(course.estimated_workload_hours) || 7} horas, considerando uma hora por módulo.`), el('div', 'actions-row no-print'));
       form.querySelector('.actions-row').append(show, print);
       form.appendChild(certStatus);
       wrap.append(form, paper);
-      if (state.certificates[course.course_id]?.name) {
-        input.value = state.certificates[course.course_id].name;
+      const savedCertificate = state.certificates[course.course_id];
+      if (savedCertificate?.prepared && savedCertificate.name && savedCertificate.verificationCode) {
+        updatePaper(savedCertificate);
+        paper.classList.remove('hidden');
+        print.classList.remove('hidden');
+        certStatus.textContent = 'Certificado preparado. Você pode imprimir ou salvar em PDF.';
       }
     }
     const nav = el('div', 'actions-row no-print');

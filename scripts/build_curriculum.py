@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIR = ROOT / "data" / "cursos-completos"
@@ -43,11 +44,29 @@ def normalize_assessment(course: dict, source: Path) -> dict:
     return {**assessment, "rubric": normalized}
 
 
+def validate_references(module: dict, source: Path, module_number: int) -> None:
+    references = module.get("references", [])
+    if not isinstance(references, list):
+        raise ValueError(f"{source.name}, módulo {module_number}: references deve ser uma lista")
+    for reference in references:
+        if not isinstance(reference, dict):
+            raise ValueError(f"{source.name}, módulo {module_number}: referência inválida")
+        for field in ("label", "url", "description"):
+            if not isinstance(reference.get(field), str) or not reference[field].strip():
+                raise ValueError(f"{source.name}, módulo {module_number}: referência sem {field}")
+        parsed = urlparse(reference["url"])
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError(f"{source.name}, módulo {module_number}: referência deve usar URL HTTPS")
+
+
 def validate_course(course: dict, source: Path) -> dict:
     required = ("course_id", "title", "summary", "objective", "modules", "final_assessment")
     missing = [key for key in required if not course.get(key)]
     if missing:
         raise ValueError(f"{source.name}: campos ausentes: {', '.join(missing)}")
+    workload = course.get("estimated_workload_hours")
+    if type(workload) not in (int, float) or workload <= 0:
+        raise ValueError(f"{source.name}: estimated_workload_hours deve ser um número positivo")
     if len(course["modules"]) != 7:
         raise ValueError(f"{source.name}: esperado exatamente sete módulos")
     for expected_number, module in enumerate(course["modules"], start=1):
@@ -62,10 +81,13 @@ def validate_course(course: dict, source: Path) -> dict:
         options = quiz.get("options")
         if not isinstance(options, list) or len(options) != 4 or len(set(options)) != 4:
             raise ValueError(f"{source.name}, módulo {expected_number}: quiz precisa ter quatro alternativas distintas")
+        if not all(isinstance(option, str) and option.strip() for option in options):
+            raise ValueError(f"{source.name}, módulo {expected_number}: alternativa vazia/inválida")
         if not isinstance(quiz.get("answer_index"), int) or quiz["answer_index"] not in range(4):
             raise ValueError(f"{source.name}, módulo {expected_number}: answer_index inválido")
         if not isinstance(quiz.get("explanation"), str) or not quiz["explanation"].strip():
             raise ValueError(f"{source.name}, módulo {expected_number}: explicação do quiz ausente")
+        validate_references(module, source, expected_number)
     return normalize_assessment(course, source)
 
 
@@ -95,6 +117,7 @@ def main() -> None:
             "title": course["title"],
             "summary": course["summary"],
             "objective": course["objective"],
+            "estimated_workload_hours": course["estimated_workload_hours"],
             "final_assessment": final_assessment,
             "module_files": module_files,
         })

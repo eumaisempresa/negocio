@@ -9,9 +9,9 @@
     "question": "Qual característica torna um padrão de trabalho útil sem engessar a operação?",
     "options": [
       "Ser curto, testável e indicar critérios de conclusão e quando escalar exceções.",
-      "Descrever uma única forma correta de agir, sem exceções ou revisão posterior.",
-      "Ser escrito apenas pela liderança, sem observar ocorrências reais nem ouvir executores.",
-      "Incluir o máximo possível de detalhes, mesmo que não seja consultado durante a rotina."
+      "Descrever uma única forma de agir, sem exceções nem revisão posterior.",
+      "Ser escrito apenas pela liderança, sem observar casos reais nem ouvir executores.",
+      "Incluir muitos detalhes, mesmo que ninguém o consulte durante a rotina."
     ],
     "answer_index": 0,
     "explanation": "Um padrão útil reduz variação evitável, mas preserva julgamento ao explicitar limites, exceções e o momento de pedir ajuda; seu uso deve ser testado e revisado."

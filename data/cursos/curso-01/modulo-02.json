@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Uma queda nas vendas foi percebida, mas ainda há pouca informação. Qual é a postura mais adequada no diagnóstico 360°?",
     "options": [
-      "Registrar fatos, hipóteses, evidências e lacunas nas seis dimensões antes de prescrever uma solução.",
-      "Escolher a ferramenta de divulgação mais popular e medir apenas as vendas depois.",
-      "Concluir que a equipe é a causa porque o atendimento é uma das dimensões.",
-      "Descartar os dados financeiros e investigar somente a percepção de clientes."
+      "Registrar fatos, hipóteses, evidências e lacunas nas seis dimensões antes de agir.",
+      "Escolher a ferramenta de divulgação mais popular e acompanhar somente as vendas depois.",
+      "Concluir que a equipe é a causa porque o atendimento integra as seis dimensões.",
+      "Deixar os dados financeiros de lado e investigar apenas a percepção dos clientes."
     ],
     "answer_index": 0,
     "explanation": "O diagnóstico 360° evita prescrição precoce: organiza o que se sabe, o que se supõe e o que falta verificar em proposta de valor, clientes, operação, equipe, finanças e dados."

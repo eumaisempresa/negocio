@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Uma equipe quer executar três iniciativas estratégicas, mas todas dependem da mesma pessoa já sobrecarregada. Qual ajuste é mais coerente?",
     "options": [
-      "Manter as três como prioridade e aumentar a cobrança sobre a pessoa.",
-      "Adicionar mais tarefas à equipe sem definir critérios de conclusão.",
+      "Manter as três como prioridade e cobrar mais da pessoa, sem rever escopo, sequência ou capacidade disponível.",
+      "Adicionar tarefas à equipe e iniciar tudo ao mesmo tempo, sem definir responsáveis, sequência ou critérios de conclusão.",
       "Reduzir ou sequenciar o escopo, explicitar a restrição e proteger recursos e pontos de controle realistas.",
-      "Eliminar o objetivo estratégico inteiro sem investigar alternativas de capacidade."
+      "Eliminar o objetivo estratégico inteiro, sem investigar alternativas de capacidade, apoio ou priorização para a equipe."
     ],
     "answer_index": 2,
     "explanation": "Execução estratégica exige capacidade real; sequenciar, reduzir escopo e tornar a restrição visível protege a prioridade sem transformar o plano em uma lista inviável."

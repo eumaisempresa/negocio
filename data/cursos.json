@@ -5,6 +5,7 @@
     "title": "Raio-X da Gestão: diagnóstico do negócio ativo",
     "summary": "Aprenda a compreender o funcionamento real do negócio antes de propor mudanças, reunindo evidências sobre proposta de valor, clientes, operação, equipe, finanças e dados.",
     "objective": "Construir um diagnóstico integrado e priorizado do negócio em operação, distinguindo fatos, hipóteses e lacunas e identificando o gargalo que mais limita resultados no momento.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Mini-prova: diagnóstico integrado e prioridade de gestão",
       "challenge": "Use os sete registros do Book para produzir um diagnóstico aplicado do negócio ativo (ou de um caso de negócio em operação escolhido para estudo). Conecte o mapa do sistema, a visão 360°, a cadeia de valor, a linha de base, as escutas e a hipótese de gargalo; em seguida, escolha uma prioridade provisória de confirmação ou correção. Não crie um pitch nem proponha um novo empreendimento: mostre como uma decisão de gestão pode ser tomada com evidências, incertezas e limites explícitos.",
@@ -31,6 +32,7 @@
     "title": "Estratégia e Modelo de Negócio",
     "summary": "Transforme o diagnóstico do negócio ativo em escolhas estratégicas explícitas sobre posicionamento, valor, prioridades, recursos e adaptação.",
     "objective": "Definir prioridades e escolhas coerentes para evoluir um negócio já em operação, conectando posicionamento, modelo de negócio, objetivos, capacidades e revisão estratégica.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Plano de gestão estratégica aplicada do próximo ciclo",
       "challenge": "Usando o diagnóstico, o posicionamento, a proposta de valor, o painel, a matriz de portfólio e o quadro de execução construídos ao longo do curso, escolha um negócio ativo e prepare uma decisão integrada para o próximo ciclo de gestão. Não faça um pitch nem proponha a criação de uma startup: mostre como o negócio em operação fará uma escolha, protegerá recursos, acompanhará sinais e aprenderá com a execução. Se não tiver acesso a um negócio, trabalhe com um caso em operação e identifique as limitações das evidências.",
@@ -57,6 +59,7 @@
     "title": "Clientes e Experiência",
     "summary": "Entenda necessidades e jornadas de clientes atuais para reduzir atritos, melhorar a entrega e fortalecer relacionamento e retenção.",
     "objective": "Mapear segmentos, necessidades, jornadas e pontos de contato do cliente e desenhar melhorias de experiência que possam ser observadas e ajustadas.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Ciclo aplicado de melhoria da experiência",
       "challenge": "Escolha uma oferta ativa e um segmento prioritário. A partir das evidências e da jornada construídas no curso, selecione um momento crítico, proponha uma melhoria pequena e reversível, planeje sua execução e defina como aprenderá com a primeira rodada. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e deixe explícitas as suposições.",
@@ -83,6 +86,7 @@
     "title": "Marketing e Posicionamento",
     "summary": "Organize mensagem, presença e canais de marketing para tornar a oferta compreensível, relevante e mensurável no mercado atendido.",
     "objective": "Planejar marketing para um negócio ativo com posicionamento claro, comunicação coerente, canais adequados, orçamento proporcional e ciclos de aprendizado.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Plano aplicado de marketing e posicionamento",
       "challenge": "Escolha uma oferta que o negócio ativo já entrega e, usando os registros dos sete módulos, monte um ciclo integrado de gestão de marketing para um período curto e realista. O plano deve conectar posicionamento, público prioritário, mensagem e evidências, conteúdo, canais, campanha, orçamento ou limite de esforço, jornada de atendimento, métricas, experimento, critérios de pausa e ritual de revisão. Não crie um novo projeto nem um pitch: trabalhe sobre uma operação existente e explicite fatos, hipóteses, limites e fontes. Se não houver acesso a um negócio ativo, use um caso em operação escolhido para estudo e sinalize as informações que precisam ser confirmadas.",
@@ -109,6 +113,7 @@
     "title": "Vendas e Gestão de Receita",
     "summary": "Estruture uma rotina comercial que conecte prospecção, diagnóstico, oferta, acompanhamento, previsão e relacionamento pós-venda.",
     "objective": "Gerenciar um processo de vendas previsível e ético, melhorando conversão, qualidade de previsão e produtividade comercial sem perder foco na necessidade do cliente.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Plano aplicado de vendas e gestão de receita",
       "challenge": "Use evidências do negócio ativo para diagnosticar o processo comercial, escolher um gargalo prioritário e desenhar uma rotina integrada que conecte pipeline, acompanhamento, previsão e pós-venda. A entrega deve apoiar decisões reais de gestão e melhoria da operação, não ser um pitch de startup. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e identifique claramente as hipóteses.",
@@ -135,6 +140,7 @@
     "title": "Finanças, Caixa e Rentabilidade",
     "summary": "Use informações financeiras essenciais para proteger liquidez, entender margem, tomar decisões de preço e alocar recursos com mais clareza.",
     "objective": "Interpretar os principais sinais financeiros de um negócio ativo e criar rotinas simples para acompanhar caixa, custos, margem, orçamento e cenários.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Painel integrado e plano de decisão financeira do negócio",
       "challenge": "Use os registros dos sete módulos para escolher uma decisão de gestão que o negócio ativo precisa tomar agora, como proteger liquidez, ajustar uma oferta, controlar gastos ou preparar um compromisso. Integre fatos, fontes, lacunas, fluxo de caixa, margem, orçamento, cenários e rotina de indicadores. Não trate estimativas como fatos e, em dúvidas contábeis, tributárias, jurídicas ou de conformidade, documente a pergunta, consulte fonte oficial e indique quando buscar apoio profissional.",
@@ -161,6 +167,7 @@
     "title": "Operações e Produtividade",
     "summary": "Melhore a entrega cotidiana mapeando processos, reduzindo retrabalho, equilibrando capacidade e elevando qualidade com mudanças proporcionais.",
     "objective": "Desenhar e melhorar operações de um negócio ativo, tornando o fluxo de trabalho mais claro, eficiente, confiável e sustentável para clientes e equipe.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Plano aplicado de melhoria operacional",
       "challenge": "Escolha uma entrega recorrente do negócio ativo e, usando os sete registros do Book, identifique uma restrição ou falha relevante e conduza um ciclo curto de melhoria. A mini-prova deve sintetizar fluxo, padrão, capacidade, desperdício, qualidade, dependências e sustentação; não é um pitch nem um plano para criar um novo projeto. Se não houver acesso a negócio ativo, aplique o trabalho a um caso de negócio em operação escolhido para estudo, distinguindo evidências do caso de hipóteses.",
@@ -187,6 +194,7 @@
     "title": "Pessoas, Liderança e Organização",
     "summary": "Alinhe papéis, capacidade, desenvolvimento e comunicação para que pessoas e equipes entreguem resultados sem depender de improviso constante.",
     "objective": "Organizar responsabilidades, desenvolvimento, delegação, feedback e rituais de equipe de forma justa, clara e adequada ao porte e à maturidade do negócio.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Painel de gestão aplicada e cadência de melhoria",
       "challenge": "Use o seu negócio ativo (ou um caso de negócio em operação escolhido para estudo) para integrar os sete registros do Book em uma intervenção de gestão para as próximas duas semanas. Escolha um fluxo recorrente que envolva pessoas e organização; conecte mapa de papéis, capacidade, desenvolvimento, delegação, feedback, comunicação e sustentabilidade. Declare as evidências atuais, as hipóteses ainda não verificadas, os riscos e o que ficará fora do escopo.",
@@ -213,6 +221,7 @@
     "title": "Dados, Tecnologia e IA Aplicada",
     "summary": "Use dados, ferramentas digitais, automação e IA para reduzir esforço e melhorar decisões, mantendo qualidade, segurança e supervisão humana.",
     "objective": "Identificar e implementar usos proporcionais de dados, tecnologia e IA em um negócio ativo, com critérios de qualidade, privacidade, responsabilidade e revisão humana.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Mini-prova: ciclo de melhoria digital responsável",
       "challenge": "Escolha uma rotina real de um negócio ativo e proponha um ciclo curto de melhoria que conecte diagnóstico, indicador, painel, priorização, automação ou IA e governança. A entrega deve ser de gestão aplicada, não um pitch de startup, e explicitar limites, riscos, revisão humana e próximos passos. Se ainda não tiver acesso a um negócio ativo, use um caso em operação escolhido para estudo.",
@@ -239,6 +248,7 @@
     "title": "Governança, Riscos e Crescimento Sustentável",
     "summary": "Integre responsabilidades, controles, riscos, continuidade e capacidade para evoluir o negócio sem crescer além do que sua operação consegue sustentar.",
     "objective": "Construir uma rotina de governança e um plano integrado de otimização e crescimento, com decisões rastreáveis, riscos priorizados, limites claros e aprendizagem por etapas.",
+    "estimated_workload_hours": 7,
     "final_assessment": {
       "title": "Mini-prova: plano de gestão aplicada para 90 dias",
       "challenge": "Use os sete registros do Book para transformar evidências do seu negócio ativo em uma decisão de gestão executável: escolha até três prioridades que reduzam uma exposição relevante, removam um gargalo ou aumentem a capacidade de entregar sem perder controle. Não produza um pitch de startup; mostre como a operação atual será estabilizada, testada e revisada.",

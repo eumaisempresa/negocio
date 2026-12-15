@@ -8,14 +8,31 @@
   "quiz": {
     "question": "Ao priorizar um processo para digitalização, qual conclusão é mais proporcional?",
     "options": [
-      "Escolher sempre a rotina mais estratégica.",
-      "Analisar impacto, frequência, esforço, risco e prontidão, com escopo e revisão definidos.",
-      "Automatizar integralmente qualquer processo em papel.",
-      "Presumir que tecnologia resolve responsabilidades indefinidas."
+      "Escolher a rotina mais estratégica, mesmo que rara e complexa.",
+      "Pesar impacto, frequência, esforço e dados; testar o escopo e o risco.",
+      "Automatizar todo processo em papel antes de avaliar suas causas.",
+      "Esperar que tecnologia resolva responsabilidades ainda indefinidas."
     ],
     "answer_index": 1,
     "explanation": "A priorização compara benefício, custo, risco e capacidade. Um piloto delimitado permite aprender sem presumir que tecnologia resolve causas de processo."
   },
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

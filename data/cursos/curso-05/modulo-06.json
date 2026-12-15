@@ -8,10 +8,10 @@
   "quiz": {
     "question": "O que diferencia uma previsão de vendas baseada em evidências de uma meta desejada?",
     "options": [
-      "Usar uma taxa de conversão padrão do setor mesmo quando o negócio não tem histórico comparável.",
-      "Somar todas as oportunidades abertas para mostrar o potencial máximo.",
-      "Separar níveis de evidência, explicitar premissas e riscos e definir uma data para revisar contra o realizado.",
-      "Escolher o número que melhor motiva a equipe e ajustá-lo apenas no fim do período."
+      "Usar taxa de conversão padrão do setor, mesmo sem histórico comparável no negócio atual.",
+      "Somar todas as oportunidades abertas para mostrar o potencial máximo de vendas.",
+      "Separar níveis de evidência, explicitar premissas, riscos e data de revisão contra o realizado.",
+      "Escolher um número que motiva a equipe e ajustá-lo apenas no fim do período."
     ],
     "answer_index": 2,
     "explanation": "A previsão é uma estimativa revisável. Evidências, incertezas e comparação posterior com o realizado ajudam a calibrar o processo sem falsa precisão."

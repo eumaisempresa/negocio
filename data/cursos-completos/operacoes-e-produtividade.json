@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Ao mapear uma entrega ponta a ponta, qual prática produz um diagnóstico mais confiável para decidir melhorias?",
         "options": [
-          "Descrever apenas as tarefas da pessoa mais experiente, pois ela conhece o processo inteiro.",
+          "Descrever as tarefas da pessoa mais experiente, porque ela conhece todo o processo.",
           "Registrar etapas, esperas, responsáveis e evidências, separando fatos observados de hipóteses.",
-          "Eliminar imediatamente toda etapa que não seja percebida diretamente pelo cliente.",
-          "Escolher uma ferramenta de automação antes de investigar como o fluxo ocorre."
+          "Eliminar toda etapa não percebida pelo cliente, sem investigar sua função no fluxo.",
+          "Escolher uma automação antes de investigar como o fluxo realmente acontece."
         ],
         "answer_index": 1,
         "explanation": "O mapa deve tornar o fluxo visível sem confundir suposições com fatos; assim, esperas e oportunidades podem ser investigadas antes de qualquer mudança."
@@ -35,9 +35,9 @@
         "question": "Qual característica torna um padrão de trabalho útil sem engessar a operação?",
         "options": [
           "Ser curto, testável e indicar critérios de conclusão e quando escalar exceções.",
-          "Descrever uma única forma correta de agir, sem exceções ou revisão posterior.",
-          "Ser escrito apenas pela liderança, sem observar ocorrências reais nem ouvir executores.",
-          "Incluir o máximo possível de detalhes, mesmo que não seja consultado durante a rotina."
+          "Descrever uma única forma de agir, sem exceções nem revisão posterior.",
+          "Ser escrito apenas pela liderança, sem observar casos reais nem ouvir executores.",
+          "Incluir muitos detalhes, mesmo que ninguém o consulte durante a rotina."
         ],
         "answer_index": 0,
         "explanation": "Um padrão útil reduz variação evitável, mas preserva julgamento ao explicitar limites, exceções e o momento de pedir ajuda; seu uso deve ser testado e revisado."
@@ -53,10 +53,10 @@
       "quiz": {
         "question": "Diante de uma fila crescente, qual é a resposta inicial mais consistente com uma gestão responsável da capacidade?",
         "options": [
-          "Aumentar o horário de funcionamento antes de identificar o ponto que limita o fluxo.",
-          "Distribuir todas as tarefas igualmente, mesmo que isso esconda a etapa restritiva.",
-          "Contar itens e idade da fila, observar entradas, saídas e interrupções e testar uma ação reversível na restrição.",
-          "Concluir que a equipe trabalha devagar com base em uma observação isolada."
+          "Ampliar o horário de funcionamento antes de localizar a etapa que limita o fluxo",
+          "Distribuir as tarefas igualmente antes de identificar qual etapa restringe o fluxo",
+          "Contar itens e idade da fila, observar entradas e saídas, testar ação reversível",
+          "Concluir que a equipe trabalha devagar após observar apenas um período"
         ],
         "answer_index": 2,
         "explanation": "Medir a fila e comparar a evidência com a experiência de quem executa ajuda a localizar a restrição e a testar equilíbrio sem sobrecarregar a equipe."
@@ -72,10 +72,10 @@
       "quiz": {
         "question": "Como priorizar um experimento de melhoria enxuta sem transformar a atividade em palpite?",
         "options": [
-          "Escolher a ideia mais sofisticada e aplicá-la em todas as etapas ao mesmo tempo.",
-          "Focar apenas no custo interno, ignorando efeitos na entrega e no cliente.",
-          "Esperar dados perfeitos antes de qualquer mudança, ainda que o problema seja recorrente.",
-          "Selecionar um desperdício recorrente, explicitar a hipótese, mudar pouco e comparar evidências antes e depois."
+          "Aplicar a ideia mais sofisticada em todas as etapas ao mesmo tempo",
+          "Considerar somente o custo interno, ignorando efeitos na entrega ao cliente",
+          "Esperar dados perfeitos antes de agir, mesmo com problema recorrente",
+          "Testar uma mudança pequena e comparar evidências antes e depois."
         ],
         "answer_index": 3,
         "explanation": "Um experimento pequeno e delimitado permite aprender com menor risco, usando a frequência e o impacto percebido para escolher o problema e verificando efeitos colaterais."
@@ -92,9 +92,9 @@
         "question": "Qual distinção orienta melhor a resposta a uma falha operacional?",
         "options": [
           "Contenção protege a entrega atual; prevenção altera o processo para reduzir recorrência, após investigar evidências.",
-          "Contenção e prevenção são sinônimos, portanto basta uma inspeção final.",
-          "Prevenção significa identificar e responsabilizar imediatamente quem executou a tarefa.",
-          "A qualidade deve ser definida apenas pela equipe interna, sem critérios para o cliente ou a próxima etapa."
+          "Contenção e prevenção são equivalentes; basta uma inspeção final e um registro da falha.",
+          "Prevenção significa identificar e responsabilizar imediatamente quem executou a tarefa, sem investigar o processo.",
+          "A qualidade deve considerar critérios do cliente, da equipe e da próxima etapa."
         ],
         "answer_index": 0,
         "explanation": "Conter reduz o dano imediato, enquanto prevenir busca diminuir a repetição; separar fatos de hipóteses evita culpar pessoas sem examinar método, informação e contexto."
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "Ao avaliar uma dependência operacional crítica, qual registro apoia uma decisão proporcional?",
         "options": [
-          "Uma classificação de risco sem justificativa, para acelerar a decisão.",
-          "A promessa de que a dependência nunca falhará, desde que exista um fornecedor conhecido.",
-          "O que ela habilita, sinais observados de confiabilidade, impacto da indisponibilidade, alternativa e responsável.",
-          "A contratação imediata de uma segunda fonte, mesmo sem conhecer causa, viabilidade ou impacto."
+          "Classificar o risco sem justificativa factual para decidir mais rapidamente",
+          "Prometer que a dependência nunca falhará porque há fornecedor conhecido",
+          "Registrar o que habilita, sinais de confiabilidade, impacto, alternativa e responsável",
+          "Contratar segunda fonte sem avaliar causa, viabilidade ou impacto"
         ],
         "answer_index": 2,
         "explanation": "Esse conjunto torna a dependência monitorável e permite comparar prevenção, alternativas e esforço sem inventar certezas ou assumir compromissos desnecessários."
@@ -129,10 +129,10 @@
       "quiz": {
         "question": "Depois de testar uma mudança, qual decisão sustenta melhor a melhoria contínua?",
         "options": [
-          "Manter a mudança automaticamente, pois qualquer resultado local positivo prova que o fluxo melhorou.",
-          "Comparar a hipótese com evidências e efeitos colaterais e então manter, adaptar, interromper ou investigar, atualizando o padrão se adotada.",
-          "Descartar o teste se ele não produzir ganho financeiro imediato, mesmo que revele uma causa importante.",
-          "Delegar a decisão a uma ferramenta de IA para evitar que percepções da equipe influenciem o resultado."
+          "Manter a mudança automaticamente porque qualquer ganho local prova melhoria",
+          "Comparar hipótese, evidências e efeitos; decidir e atualizar o padrão se adotada",
+          "Descartar o teste sem ganho financeiro imediato, mesmo revelando uma causa",
+          "Delegar a decisão à IA para evitar percepções da equipe"
         ],
         "answer_index": 1,
         "explanation": "O ciclo fecha com uma decisão baseada em evidências e efeitos no fluxo; quando a mudança permanece, padrão, responsável e revisão tornam a prática sustentável."
@@ -148,5 +148,6 @@
       "Ação proporcional: defini um teste reversível ou uma mudança aplicável, com responsável, critérios de qualidade, prevenção, dependências e acompanhamento, sem inventar dados nem assumir aconselhamento jurídico, tributário ou financeiro individualizado?",
       "Aprendizado e sustentação: registrei o resultado e efeitos colaterais, tomei uma decisão justificável, atualizei ou descartei o padrão quando necessário e deixei uma próxima revisão e melhoria priorizada?"
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

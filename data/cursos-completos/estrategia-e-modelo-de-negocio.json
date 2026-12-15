@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Ao analisar um negócio ativo antes de escolher uma prioridade estratégica, qual procedimento produz uma base mais confiável para a decisão?",
         "options": [
-          "Começar pela meta de crescimento desejada e adaptar o diagnóstico para justificá-la.",
-          "Mapear como o negócio funciona, separar fatos de hipóteses e evidências e explicitar as renúncias de cada escolha.",
-          "Listar todas as ideias de novos produtos para garantir que nenhuma oportunidade seja perdida.",
-          "Escolher o canal mais popular do setor e replicar sua estratégia sem alterar o modelo atual."
+          "Definir a meta de crescimento desejada e ajustar o diagnóstico para confirmar essa decisão, ignorando sinais contrários.",
+          "Mapear o funcionamento do negócio, separar fatos, hipóteses e evidências e explicitar as renúncias de cada escolha.",
+          "Listar novas ideias de produtos, avaliar oportunidades e revisar o modelo atual antes de escolher uma prioridade.",
+          "Escolher o canal mais popular do setor e replicar estratégia sem revisar o modelo atual nem capacidade."
         ],
         "answer_index": 1,
         "explanation": "O diagnóstico explícito distingue o que é observado do que precisa ser investigado e conecta prioridade a renúncia, evitando decisões baseadas apenas em desejos ou imitação."
@@ -34,10 +34,10 @@
       "quiz": {
         "question": "Qual declaração demonstra melhor um posicionamento estratégico útil e verificável?",
         "options": [
-          "Somos a melhor opção para todos os clientes, com excelência em tudo.",
-          "Queremos crescer rapidamente e atender qualquer demanda que aparecer.",
-          "Para pequenos frotistas que precisam reduzir falhas, priorizamos manutenção preventiva agendada porque documentamos diagnósticos; não priorizamos urgências sem planejamento para preservar previsibilidade.",
-          "Nossa marca é inovadora, premium e diferenciada no mercado."
+          "Prometer excelência a todos, oferecendo qualquer serviço com rapidez e flexibilidade, sem definir segmento, benefício, capacidade ou renúncia de foco.",
+          "Buscar crescimento rápido, aceitar toda demanda e ajustar a operação a cada pedido, sem priorizar segmento, problema, capacidade ou critério de foco.",
+          "Para pequenos frotistas, agendamos manutenção preventiva; recusamos urgências sem planejamento para preservar previsibilidade.",
+          "Apresentar a marca como inovadora, premium e diferenciada, sem indicar cliente prioritário, benefício, capacidade demonstrável ou limite verificável de atendimento."
         ],
         "answer_index": 2,
         "explanation": "A declaração identifica cliente e necessidade, explicita uma capacidade demonstrável e registra uma renúncia que protege o critério de foco."
@@ -53,9 +53,9 @@
       "quiz": {
         "question": "Uma empresa afirma que sua oferta 'economiza tempo', mas ainda não tem registros que mostrem esse efeito. Qual é a ação mais adequada?",
         "options": [
-          "Retirar a alegação imediatamente, pois toda hipótese é inválida.",
-          "Tratá-la como fato, já que a equipe conhece bem o próprio serviço.",
-          "Substituí-la por uma promessa mais forte para compensar a falta de dados.",
+          "Retirar imediatamente a alegação, pois uma hipótese ainda não comprovada não pode orientar nenhuma comunicação ou decisão comercial.",
+          "Tratá-la como fato, pois a equipe conhece o serviço e pode confirmar seus benefícios pela experiência interna.",
+          "Substituí-la por uma promessa mais forte, usando linguagem convincente para compensar a ausência de dados.",
           "Classificá-la como hipótese e definir uma demonstração simples, observando o efeito no atendimento ou na entrega."
         ],
         "answer_index": 3,
@@ -72,10 +72,10 @@
       "quiz": {
         "question": "Qual combinação torna um indicador realmente útil para orientar uma escolha estratégica?",
         "options": [
-          "Definição clara, fonte, periodicidade, responsável e uma regra que relacione o resultado a uma decisão.",
-          "Grande quantidade de métricas, mesmo que nenhuma altere a rotina de gestão.",
-          "Uma meta numérica escolhida antes de verificar capacidade, dados disponíveis ou sazonalidade.",
-          "Apenas um indicador de resultado, sem registrar como a operação pode influenciá-lo."
+          "Definição clara, fonte, periodicidade, responsável e regra que conecte o resultado a uma decisão.",
+          "Muitas métricas, mesmo que nenhuma altere a rotina ou apoie decisões concretas da gestão.",
+          "Uma meta numérica escolhida antes de verificar capacidade, dados disponíveis e efeitos da sazonalidade.",
+          "Apenas um indicador de resultado, sem registrar como a operação pode influenciar seu desempenho."
         ],
         "answer_index": 0,
         "explanation": "Um indicador serve à gestão quando pode ser interpretado no contexto e aciona uma investigação ou decisão; seus metadados tornam a leitura consistente."
@@ -91,10 +91,10 @@
       "quiz": {
         "question": "Ao priorizar o portfólio, por que não basta ordenar as ofertas pela receita bruta?",
         "options": [
-          "Porque receita nunca deve ser considerada em decisões de portfólio.",
-          "Porque uma oferta pode ter papel estratégico, como atrair ou gerar recorrência, e também consumir capacidade ou dispersar o posicionamento.",
-          "Porque toda oferta com receita alta deve ser pausada para reduzir risco.",
-          "Porque o portfólio deve conter somente ofertas novas e experimentais."
+          "Porque receita não deve ser considerada isoladamente; é preciso avaliar custos, capacidade e papel estratégico de cada oferta.",
+          "Porque uma oferta pode atrair clientes ou gerar recorrência, mas também consumir capacidade e dispersar o posicionamento.",
+          "Porque toda oferta com receita alta deve ser pausada para reduzir riscos, liberar capacidade e preservar foco.",
+          "Porque o portfólio deve conter somente ofertas novas e experimentais, evitando serviços conhecidos e pouco diferenciados."
         ],
         "answer_index": 1,
         "explanation": "O papel da oferta, sua contribuição para o posicionamento, esforço, dependências e evidência de valor precisam ser vistos em conjunto; receita isolada não mostra a coerência do modelo."
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "Uma equipe quer executar três iniciativas estratégicas, mas todas dependem da mesma pessoa já sobrecarregada. Qual ajuste é mais coerente?",
         "options": [
-          "Manter as três como prioridade e aumentar a cobrança sobre a pessoa.",
-          "Adicionar mais tarefas à equipe sem definir critérios de conclusão.",
+          "Manter as três como prioridade e cobrar mais da pessoa, sem rever escopo, sequência ou capacidade disponível.",
+          "Adicionar tarefas à equipe e iniciar tudo ao mesmo tempo, sem definir responsáveis, sequência ou critérios de conclusão.",
           "Reduzir ou sequenciar o escopo, explicitar a restrição e proteger recursos e pontos de controle realistas.",
-          "Eliminar o objetivo estratégico inteiro sem investigar alternativas de capacidade."
+          "Eliminar o objetivo estratégico inteiro, sem investigar alternativas de capacidade, apoio ou priorização para a equipe."
         ],
         "answer_index": 2,
         "explanation": "Execução estratégica exige capacidade real; sequenciar, reduzir escopo e tornar a restrição visível protege a prioridade sem transformar o plano em uma lista inviável."
@@ -129,9 +129,9 @@
       "quiz": {
         "question": "Após uma semana atípica, um indicador piora e a equipe considera redesenhar toda a estratégia. Qual resposta demonstra boa revisão estratégica?",
         "options": [
-          "Ignorar o indicador para preservar o plano original.",
-          "Mudar imediatamente todas as ofertas e canais para mostrar reação rápida.",
-          "Escolher a alternativa mais popular entre concorrentes e adotá-la sem análise.",
+          "Ignorar o indicador por enquanto, preservando o plano original até que surjam dados mais estáveis.",
+          "Mudar imediatamente todas as ofertas e canais para demonstrar reação rápida, sem investigar causas ou contexto.",
+          "Escolher a alternativa mais popular entre concorrentes e adotá-la sem analisar evidências, capacidade ou contexto.",
           "Reunir evidências do ciclo, separar possíveis causas e decidir proporcionalmente entre manter, ajustar, interromper ou testar."
         ],
         "answer_index": 3,
@@ -148,5 +148,6 @@
       "Gestão executável: o plano define prioridades limitadas, responsáveis, recursos protegidos, riscos, indicadores, fontes e critérios de decisão compatíveis com a capacidade observada.",
       "Aprendizagem e responsabilidade: a entrega distingue fatos, hipóteses e evidências, explicita incertezas e prevê revisão proporcional, documentação de fontes e apoio profissional quando apropriado."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

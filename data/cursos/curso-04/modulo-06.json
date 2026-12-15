@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual desenho reduz o risco de uma campanha de marketing para um negócio com capacidade limitada?",
     "options": [
-      "Investir o máximo possível antes de definir objetivo e critérios de pausa.",
+      "Investir o máximo possível antes de definir objetivo, duração, orçamento e critérios de pausa.",
       "Usar vários públicos, ofertas e canais ao mesmo tempo para acelerar o aprendizado.",
-      "Atribuir toda venda ocorrida no período à campanha, mesmo com outros contatos envolvidos.",
-      "Testar uma oferta para um público em um canal, com orçamento ou esforço limitado, duração e critérios de pausa definidos."
+      "Atribuir toda venda do período à campanha, mesmo com outros contatos envolvidos.",
+      "Testar uma oferta para um público e canal, com limite de orçamento, duração e pausa definidos."
     ],
     "answer_index": 3,
     "explanation": "Um experimento controlado limita exposição, torna a leitura mais clara e permite interromper a ação se houver custo, confusão ou falta de capacidade."

@@ -8,9 +8,9 @@
   "quiz": {
     "question": "Uma empresa afirma que sua oferta 'economiza tempo', mas ainda não tem registros que mostrem esse efeito. Qual é a ação mais adequada?",
     "options": [
-      "Retirar a alegação imediatamente, pois toda hipótese é inválida.",
-      "Tratá-la como fato, já que a equipe conhece bem o próprio serviço.",
-      "Substituí-la por uma promessa mais forte para compensar a falta de dados.",
+      "Retirar imediatamente a alegação, pois uma hipótese ainda não comprovada não pode orientar nenhuma comunicação ou decisão comercial.",
+      "Tratá-la como fato, pois a equipe conhece o serviço e pode confirmar seus benefícios pela experiência interna.",
+      "Substituí-la por uma promessa mais forte, usando linguagem convincente para compensar a ausência de dados.",
       "Classificá-la como hipótese e definir uma demonstração simples, observando o efeito no atendimento ou na entrega."
     ],
     "answer_index": 3,

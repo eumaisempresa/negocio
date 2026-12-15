@@ -9,9 +9,9 @@
     "question": "Qual distinção orienta melhor a resposta a uma falha operacional?",
     "options": [
       "Contenção protege a entrega atual; prevenção altera o processo para reduzir recorrência, após investigar evidências.",
-      "Contenção e prevenção são sinônimos, portanto basta uma inspeção final.",
-      "Prevenção significa identificar e responsabilizar imediatamente quem executou a tarefa.",
-      "A qualidade deve ser definida apenas pela equipe interna, sem critérios para o cliente ou a próxima etapa."
+      "Contenção e prevenção são equivalentes; basta uma inspeção final e um registro da falha.",
+      "Prevenção significa identificar e responsabilizar imediatamente quem executou a tarefa, sem investigar o processo.",
+      "A qualidade deve considerar critérios do cliente, da equipe e da próxima etapa."
     ],
     "answer_index": 0,
     "explanation": "Conter reduz o dano imediato, enquanto prevenir busca diminuir a repetição; separar fatos de hipóteses evita culpar pessoas sem examinar método, informação e contexto."

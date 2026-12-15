@@ -8,14 +8,31 @@
   "quiz": {
     "question": "Qual característica mostra que um painel está apoiando uma decisão, e não apenas exibindo dados?",
     "options": [
-      "Reunir muitos gráficos e cores.",
-      "Mostrar somente o total acumulado.",
-      "Esconder exceções para simplificar.",
-      "Partir de uma decisão concreta, informar contexto e apontar quem age e qual próximo passo é possível."
+      "Reunir gráficos variados para permitir exploração ampla dos dados.",
+      "Destacar o total acumulado para resumir o desempenho geral.",
+      "Ocultar exceções para manter uma leitura simples e rápida.",
+      "Começar pela decisão, dar contexto e indicar responsável e próximo passo."
     ],
     "answer_index": 3,
     "explanation": "Um painel útil seleciona indicadores relevantes, informa contexto e conecta a leitura a uma ação e a um responsável."
   },
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

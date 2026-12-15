@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Qual formulação melhor representa um posicionamento responsável para um negócio ativo?",
         "options": [
-          "Atendemos todo mundo com a melhor qualidade e resolvemos qualquer problema imediatamente.",
-          "Para pequenos comércios que precisam reduzir interrupções, oferecemos manutenção com prazo combinado e registros de atendimento.",
-          "Somos uma empresa inovadora, completa e líder, sem necessidade de detalhar público ou prova.",
-          "Prometemos o resultado máximo, mesmo quando ele depende de fatores fora do controle do negócio."
+          "Atendemos qualquer negócio com qualidade máxima e resolvemos problemas sem considerar limites.",
+          "Para pequenos comércios, oferecemos manutenção com prazo combinado e registros de atendimento.",
+          "Somos inovadores e completos, mas não detalhamos público, prova ou capacidade.",
+          "Prometemos resultado máximo, mesmo quando depende de fatores fora do controle."
         ],
         "answer_index": 1,
         "explanation": "A segunda opção define público, necessidade, solução e uma forma verificável de entrega sem prometer o que o negócio não controla."
@@ -34,10 +34,10 @@
       "quiz": {
         "question": "Qual objetivo de marketing é mais útil para orientar uma decisão no próximo ciclo?",
         "options": [
-          "Ficar mais conhecido e vender mais.",
-          "Publicar bastante em todas as redes sociais.",
-          "Melhorar a imagem da marca de forma geral.",
-          "Até o fim do mês, gerar 12 pedidos de orçamento qualificados da oferta de manutenção, registrados no formulário de atendimento."
+          "Aumentar o reconhecimento da marca e elevar as vendas sem definir período ou indicador.",
+          "Publicar conteúdos frequentes em todas as redes, sem escolher público ou métrica.",
+          "Melhorar a imagem da marca de modo geral, sem indicar sinal ou prazo.",
+          "Até o fim do mês, gerar 12 pedidos qualificados de manutenção, registrados no formulário."
         ],
         "answer_index": 3,
         "explanation": "A quarta opção define período, sinal observável, oferta, público implícito e fonte de acompanhamento, tornando o objetivo verificável."
@@ -54,9 +54,9 @@
         "question": "Ao comunicar uma oferta, qual prática aumenta a confiabilidade sem transformar um caso isolado em garantia?",
         "options": [
           "Relacionar a promessa a evidências com fonte, contexto e limite de interpretação.",
-          "Substituir provas por adjetivos como excepcional e incomparável.",
-          "Usar o maior resultado já obtido como expectativa para todos os clientes.",
-          "Listar o maior número possível de características técnicas, sem explicar benefícios."
+          "Substituir provas verificáveis por adjetivos como excepcional e incomparável.",
+          "Usar o maior resultado obtido como expectativa para todos os clientes.",
+          "Listar muitas características técnicas, sem explicar benefícios ou apresentar provas."
         ],
         "answer_index": 0,
         "explanation": "Evidências contextualizadas permitem avaliar a afirmação com honestidade e deixam claro onde ela não pode ser generalizada."
@@ -72,10 +72,10 @@
       "quiz": {
         "question": "Qual é o melhor ponto de partida para um sistema editorial enxuto?",
         "options": [
-          "Copiar tendências de conteúdo, independentemente das dúvidas dos clientes.",
-          "Escolher o formato mais sofisticado disponível e publicar diariamente.",
-          "Reunir perguntas e objeções reais, agrupá-las em temas e conectá-las a uma oferta e a um próximo passo.",
-          "Produzir apenas conteúdo de alcance, sem relação com atendimento ou decisão de compra."
+          "Pressionar a pessoa a comprar para obter resposta imediata",
+          "Fazer perguntas abertas, pedir consentimento e separar falas de comportamentos",
+          "Explicar a resposta esperada antes de iniciar a pergunta",
+          "Registrar apenas elogios para proteger a proposta inicial"
         ],
         "answer_index": 2,
         "explanation": "Perguntas reais revelam necessidades e permitem criar conteúdo útil, sustentável e ligado ao posicionamento e às metas do negócio."
@@ -91,10 +91,10 @@
       "quiz": {
         "question": "Ao escolher canais para o próximo ciclo, qual decisão é mais coerente com a gestão de um negócio ativo?",
         "options": [
-          "Abrir perfis em todas as plataformas para não perder nenhuma oportunidade.",
-          "Priorizar um canal com público e capacidade de resposta compatíveis, mantendo um canal de apoio se necessário.",
-          "Escolher exclusivamente o canal de maior alcance, mesmo sem conseguir responder nele.",
-          "Trocar de canal sempre que uma publicação tiver pouco alcance, sem revisar contexto."
+          "Abrir perfis em todas as plataformas para alcançar oportunidades, mesmo sem capacidade de manutenção.",
+          "Priorizar um canal compatível com público e resposta, mantendo apoio quando necessário.",
+          "Escolher o canal de maior alcance, mesmo sem conseguir responder às pessoas.",
+          "Trocar de canal após pouco alcance, sem revisar contexto, público ou objetivo."
         ],
         "answer_index": 1,
         "explanation": "A segunda opção considera público, oferta, esforço, capacidade operacional e possibilidade de acompanhamento, em vez de perseguir presença indiscriminada."
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "Qual desenho reduz o risco de uma campanha de marketing para um negócio com capacidade limitada?",
         "options": [
-          "Investir o máximo possível antes de definir objetivo e critérios de pausa.",
+          "Investir o máximo possível antes de definir objetivo, duração, orçamento e critérios de pausa.",
           "Usar vários públicos, ofertas e canais ao mesmo tempo para acelerar o aprendizado.",
-          "Atribuir toda venda ocorrida no período à campanha, mesmo com outros contatos envolvidos.",
-          "Testar uma oferta para um público em um canal, com orçamento ou esforço limitado, duração e critérios de pausa definidos."
+          "Atribuir toda venda do período à campanha, mesmo com outros contatos envolvidos.",
+          "Testar uma oferta para um público e canal, com limite de orçamento, duração e pausa definidos."
         ],
         "answer_index": 3,
         "explanation": "Um experimento controlado limita exposição, torna a leitura mais clara e permite interromper a ação se houver custo, confusão ou falta de capacidade."
@@ -129,10 +129,10 @@
       "quiz": {
         "question": "Como transformar métricas de marketing em uma decisão de otimização mais confiável?",
         "options": [
-          "Escolher a métrica mais alta e ignorar contexto e qualidade das conversas.",
-          "Mudar várias variáveis ao mesmo tempo para obter mais dados rapidamente.",
-          "Registrar hipótese, linha de base, fonte, resultado, incertezas e decidir manter, ajustar, interromper ou testar novamente.",
-          "Considerar que qualquer aumento após uma ação prova que ela causou o resultado."
+          "Escolher a métrica mais alta e ignorar contexto e origem",
+          "Mudar várias variáveis simultaneamente sem isolar aprendizados confiáveis no experimento atual",
+          "Registrar hipótese, linha de base, fonte, resultado e incertezas para decidir a ação",
+          "Considerar qualquer aumento como prova de causa, sem avaliar outros fatores"
         ],
         "answer_index": 2,
         "explanation": "Esse registro conecta dados a uma hipótese e explicita contexto e incerteza, evitando confundir correlação com causa e apoiando uma decisão revisável."
@@ -148,5 +148,6 @@
       "Qualidade da gestão e das evidências: objetivos, métricas, fontes, orçamento ou esforço, critérios de pausa e experimento são claros, proporcionais e suficientes para orientar decisões sem inventar resultados.",
       "Execução e aprendizado: a entrega tem responsáveis, prazos, materiais editáveis e rituais de revisão; registra limites, incertezas e próximos ajustes de forma que outra pessoa consiga acompanhar o ciclo."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

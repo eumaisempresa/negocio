@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual linha de base oferece a evidência mais útil para comparar a operação ao longo do tempo?",
     "options": [
-      "Entregamos bem e quase nunca atrasamos.",
-      "12 entregas no prazo em 20, na planilha de abril, com a limitação de não registrar cancelamentos.",
-      "A meta ideal seria entregar 100% no prazo, mesmo sem dados atuais.",
-      "A estimativa da equipe é que cerca de 60% das entregas chegam no prazo."
+      "Entregamos bem e quase nunca atrasamos, segundo a percepção geral da equipe.",
+      "12 entregas no prazo em 20, na planilha de abril, com cancelamentos não registrados.",
+      "A meta ideal é entregar 100% no prazo, mesmo sem dados atuais disponíveis.",
+      "A equipe estima que cerca de 60% das entregas chegam no prazo."
     ],
     "answer_index": 1,
     "explanation": "A segunda opção define numerador, denominador, período e fonte, além de declarar uma limitação; isso torna a comparação mais auditável sem inventar dados."

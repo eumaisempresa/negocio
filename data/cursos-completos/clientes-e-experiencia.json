@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Ao segmentar clientes de uma oferta ativa, qual abordagem produz um mapa mais útil para orientar a próxima investigação?",
         "options": [
-          "Separar clientes apenas por idade ou tamanho, pois essas categorias são fáceis de medir.",
+          "Separar clientes por idade ou tamanho, usando categorias simples para orientar decisões gerais da oferta.",
           "Agrupar clientes por necessidades e contextos de uso semelhantes, distinguindo fatos, hipóteses e lacunas.",
-          "Escolher um cliente considerado típico e generalizar suas preferências para os demais.",
-          "Priorizar somente o segmento que reclama mais, descartando os que já têm boa experiência."
+          "Escolher um cliente típico e generalizar suas preferências, tratando-as como referência para os demais.",
+          "Priorizar o segmento que mais reclama, deixando de investigar clientes com experiência já satisfatória."
         ],
         "answer_index": 1,
         "explanation": "Segmentos úteis conectam necessidades e contextos de uso a evidências, deixando explícito o que ainda precisa ser confirmado."
@@ -34,10 +34,10 @@
       "quiz": {
         "question": "Uma empresa reuniu mensagens de clientes, registros de atrasos e uma reclamação intensa. Qual é a melhor forma de transformar esse material em decisão de melhoria?",
         "options": [
-          "Tratar a reclamação intensa como prova de que todos os clientes enfrentam o mesmo problema.",
-          "Descartar as falas e usar apenas os números, pois comportamentos são sempre objetivos.",
-          "Registrar fonte, contexto e fato separadamente da interpretação, procurar temas recorrentes e formular perguntas de confirmação.",
-          "Aplicar imediatamente a solução sugerida pelo cliente que escreveu a mensagem mais detalhada."
+          "Tratar a reclamação intensa como evidência de um problema comum a todos os clientes.",
+          "Descartar as falas e usar apenas números, supondo que comportamentos sejam sempre objetivos e suficientes.",
+          "Registrar fonte, contexto e fato separadamente da interpretação, buscar temas recorrentes e formular perguntas de confirmação.",
+          "Aplicar imediatamente a solução sugerida pelo cliente que enviou a mensagem mais detalhada, sem validar o padrão."
         ],
         "answer_index": 2,
         "explanation": "Cruzar falas e comportamentos, preservando contexto e incerteza, permite identificar padrões sem confundir um caso com uma regra geral."
@@ -53,10 +53,10 @@
       "quiz": {
         "question": "Ao mapear a jornada de uma assistência técnica, por que “aguardar orçamento” deve ser considerado uma etapa própria?",
         "options": [
-          "Porque toda fila interna precisa aparecer no mapa, mesmo sem efeito para o cliente.",
-          "Porque o cliente pode vivenciar espera, incerteza e esforço nessa etapa, ainda que internamente ela pareça apenas uma fila.",
-          "Porque a etapa permite eliminar automaticamente qualquer espera do processo.",
-          "Porque somente etapas posteriores à compra influenciam a experiência."
+          "Porque toda fila interna precisa aparecer no mapa, mesmo quando não produz efeito percebido pelo cliente.",
+          "Porque o cliente pode vivenciar espera, incerteza e esforço, embora internamente pareça apenas uma fila.",
+          "Porque mapear a etapa permite eliminar automaticamente qualquer espera e reduzir todos os custos do atendimento.",
+          "Porque somente etapas posteriores à compra influenciam a experiência e a confiança do cliente final."
         ],
         "answer_index": 1,
         "explanation": "A jornada deve refletir a experiência externa; espera e incerteza podem alterar confiança e continuidade e precisam ser observadas."
@@ -72,10 +72,10 @@
       "quiz": {
         "question": "Qual definição representa melhor um padrão de serviço aplicável a uma melhoria de experiência?",
         "options": [
-          "Uma promessa ampla de que a equipe sempre atenderá bem, sem indicar condições.",
-          "Um procedimento extenso que elimina toda variação, independentemente da capacidade do negócio.",
-          "Uma meta financeira anual para medir se a experiência foi bem desenhada.",
-          "Uma orientação observável que define situação, ação, responsável ou condição e sinal mínimo de qualidade."
+          "Uma promessa ampla de cordialidade, sem indicar condições, responsáveis ou sinais mínimos de qualidade.",
+          "Um procedimento detalhado para eliminar variações, mesmo além da capacidade atual do negócio.",
+          "Uma meta financeira anual para julgar a qualidade da experiência e sua execução.",
+          "Uma orientação observável que define situação, ação, responsável, condição e sinal mínimo de qualidade."
         ],
         "answer_index": 3,
         "explanation": "Um padrão útil transforma intenção em comportamento repetível, considerando recursos, responsáveis, exceções e um sinal observável de qualidade."
@@ -91,10 +91,10 @@
       "quiz": {
         "question": "Diante de uma falha recente, qual sequência favorece uma recuperação responsável e aprendizado de processo?",
         "options": [
-          "Reconhecer o ocorrido, esclarecer o próximo passo, oferecer correção possível e registrar a causa provável para prevenção.",
-          "Oferecer uma compensação ampla antes de entender o impacto, para encerrar rapidamente o caso.",
+          "Reconhecer a falha, combinar o próximo passo, corrigir o possível e registrar o aprendizado.",
+          "Oferecer compensação ampla antes de entender o impacto, para encerrar rapidamente o caso sem investigar causas.",
           "Explicar que a equipe seguiu o processo e pedir ao cliente que evite repetir o erro.",
-          "Corrigir silenciosamente o problema e não registrar o caso para proteger a imagem da operação."
+          "Corrigir silenciosamente o problema e não registrar o caso, protegendo a imagem da operação no curto prazo."
         ],
         "answer_index": 0,
         "explanation": "A recuperação reduz incerteza e respeita limites; o registro separado de fato, impacto e hipótese ajuda a prevenir recorrências sem culpar o cliente."
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "Qual ação de relacionamento contínuo é mais coerente com confiança e capacidade de execução?",
         "options": [
-          "Enviar mensagens frequentes a toda a base, mesmo sem um motivo específico, para manter a marca presente.",
-          "Criar um programa complexo de benefícios antes de verificar se a equipe consegue mantê-lo.",
+          "Enviar mensagens frequentes a toda a base, mesmo sem motivo específico, para manter a marca presente.",
+          "Criar programa complexo de benefícios antes de verificar se a equipe consegue mantê-lo com consistência.",
           "Escolher um contato útil e proporcional, com finalidade, responsável e critério claro para não enviar.",
-          "Coletar o máximo de dados possível para personalizar qualquer interação futura."
+          "Coletar o máximo de dados possível para personalizar interações futuras, mesmo sem finalidade definida."
         ],
         "answer_index": 2,
         "explanation": "Relacionamento sustentável entrega valor real, respeita a capacidade do negócio e limita contatos e dados ao necessário."
@@ -129,10 +129,10 @@
       "quiz": {
         "question": "Qual ficha de experimento permite avaliar uma melhoria de experiência sem atribuir causalidade indevida?",
         "options": [
-          "Definir apenas uma meta de satisfação e declarar sucesso se houver qualquer comentário positivo.",
-          "Escrever hipótese, público, mudança, período, medidas de resultado e processo, linha de base e critério de decisão.",
-          "Alterar vários pontos da jornada ao mesmo tempo para acelerar a transformação.",
-          "Esperar dados perfeitos antes de testar, evitando qualquer decisão com incerteza."
+          "Definir uma meta de satisfação e declarar sucesso após qualquer comentário positivo isolado.",
+          "Registrar hipótese, público, mudança, período, medidas, linha de base e critério de decisão.",
+          "Alterar vários pontos da jornada simultaneamente, sem comparar efeitos ou isolar aprendizados.",
+          "Esperar dados perfeitos antes de testar, adiando decisões enquanto houver incerteza relevante."
         ],
         "answer_index": 1,
         "explanation": "Uma hipótese delimitada, medidas complementares, comparação possível e critério explícito tornam o teste interpretável, ainda que limitado."
@@ -157,5 +157,6 @@
         "description": "O experimento tem hipótese, medidas de resultado e processo, linha de base ou limitação declarada, período e critério de decisão que orientam o próximo passo."
       }
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

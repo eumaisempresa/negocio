@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Como priorizar um experimento de melhoria enxuta sem transformar a atividade em palpite?",
     "options": [
-      "Escolher a ideia mais sofisticada e aplicá-la em todas as etapas ao mesmo tempo.",
-      "Focar apenas no custo interno, ignorando efeitos na entrega e no cliente.",
-      "Esperar dados perfeitos antes de qualquer mudança, ainda que o problema seja recorrente.",
-      "Selecionar um desperdício recorrente, explicitar a hipótese, mudar pouco e comparar evidências antes e depois."
+      "Aplicar a ideia mais sofisticada em todas as etapas ao mesmo tempo",
+      "Considerar somente o custo interno, ignorando efeitos na entrega ao cliente",
+      "Esperar dados perfeitos antes de agir, mesmo com problema recorrente",
+      "Testar uma mudança pequena e comparar evidências antes e depois."
     ],
     "answer_index": 3,
     "explanation": "Um experimento pequeno e delimitado permite aprender com menor risco, usando a frequência e o impacto percebido para escolher o problema e verificando efeitos colaterais."

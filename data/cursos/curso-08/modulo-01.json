@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Uma pequena equipe percebe retrabalho porque duas pessoas assumem que a outra decidirá sobre reposição. Qual ação aplica melhor o princípio de clareza de responsabilidades?",
     "options": [
-      "Criar novos cargos formais para separar imediatamente todas as tarefas",
-      "Escolher uma pessoa responsável pelo avanço, explicitar quem executa e definir a decisão e a evidência de conclusão",
-      "Deixar a equipe resolver informalmente para evitar burocracia",
-      "Transferir toda decisão à liderança e retirar a participação das demais pessoas"
+      "Ampliar cargos formais para separar todas as tarefas e eliminar dúvidas de responsabilidade",
+      "Definir responsável pelo avanço, registrar executores e combinar decisão e evidência de conclusão",
+      "Deixar a equipe negociar informalmente cada reposição para preservar agilidade e evitar burocracia",
+      "Concentrar decisões na liderança e limitar a participação das demais pessoas nas reposições"
     ],
     "answer_index": 1,
     "explanation": "A clareza exige tornar visíveis responsabilidade pelo resultado, participação, limites de decisão e evidência de conclusão, sem exigir uma estrutura pesada."

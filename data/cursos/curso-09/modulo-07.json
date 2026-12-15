@@ -8,14 +8,36 @@
   "quiz": {
     "question": "Quando há dúvida sobre uma obrigação regulatória específica, qual conduta é mais responsável?",
     "options": [
-      "Aplicar uma regra de postagem não confirmada.",
-      "Ignorar até ocorrer incidente.",
-      "Registrar a pergunta, limitar o uso enquanto necessário e consultar fonte oficial ou profissional habilitado.",
-      "Compartilhar todas as informações para alguém responder."
+      "Aplicar uma regra encontrada em postagem, sem confirmar sua validade oficial.",
+      "Adiar a análise até surgir um incidente concreto ou cobrança externa.",
+      "Registrar a dúvida, limitar o uso e consultar fonte oficial ou profissional habilitado.",
+      "Compartilhar todas as informações para obter uma resposta rápida e completa."
     ],
     "answer_index": 2,
     "explanation": "Dúvidas de conformidade não devem ser resolvidas por suposição. Documentação, redução de exposição e consulta qualificada melhoram a governança."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de Segurança da Informação para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-vf.pdf",
+      "description": "Guia oficial da ANPD com orientações de segurança da informação dirigidas a agentes de tratamento de pequeno porte."
+    },
+    {
+      "label": "Lei Geral de Proteção de Dados Pessoais (LGPD)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial para consultar princípios e responsabilidades aplicáveis ao tratamento de dados pessoais."
+    },
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Uma líder quer delegar a organização das rotas, mas teme perda de controle. Qual acordo oferece autonomia responsável?",
     "options": [
-      "Definir resultado, limites de decisão, recursos, riscos e um marco de acompanhamento com status, bloqueio e próximo passo",
-      "Repassar a tarefa e intervir a cada pequeno detalhe para garantir o resultado",
-      "Autorizar qualquer decisão e avaliar somente no final, sem critérios prévios",
-      "Manter a responsabilidade na liderança e pedir apenas sugestões à pessoa"
+      "Definir resultado, limites, recursos, riscos e marcos de acompanhamento",
+      "Repassar tarefa e revisar continuamente cada detalhe da execução",
+      "Autorizar qualquer decisão sem critérios, limites ou marcos prévios",
+      "Manter responsabilidade na liderança e pedir somente sugestões durante o processo"
     ],
     "answer_index": 0,
     "explanation": "Delegação transfere responsabilidade com contexto e autoridade proporcionais, limites claros e acompanhamento baseado em evidências, não em vigilância contínua."

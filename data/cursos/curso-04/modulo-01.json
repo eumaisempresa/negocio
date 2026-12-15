@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual formulação melhor representa um posicionamento responsável para um negócio ativo?",
     "options": [
-      "Atendemos todo mundo com a melhor qualidade e resolvemos qualquer problema imediatamente.",
-      "Para pequenos comércios que precisam reduzir interrupções, oferecemos manutenção com prazo combinado e registros de atendimento.",
-      "Somos uma empresa inovadora, completa e líder, sem necessidade de detalhar público ou prova.",
-      "Prometemos o resultado máximo, mesmo quando ele depende de fatores fora do controle do negócio."
+      "Atendemos qualquer negócio com qualidade máxima e resolvemos problemas sem considerar limites.",
+      "Para pequenos comércios, oferecemos manutenção com prazo combinado e registros de atendimento.",
+      "Somos inovadores e completos, mas não detalhamos público, prova ou capacidade.",
+      "Prometemos resultado máximo, mesmo quando depende de fatores fora do controle."
     ],
     "answer_index": 1,
     "explanation": "A segunda opção define público, necessidade, solução e uma forma verificável de entrega sem prometer o que o negócio não controla."

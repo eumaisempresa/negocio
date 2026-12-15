@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Uma operação recebe mais pedidos, mas o diagnóstico ainda varia entre atendentes e os prazos não são visíveis. Qual decisão está mais alinhada ao crescimento por maturidade?",
     "options": [
-      "Aumentar a divulgação imediatamente para aproveitar a demanda.",
-      "Adicionar várias pessoas antes de medir o fluxo, pois capacidade sempre se resolve com contratação.",
-      "Aceitar qualquer volume e corrigir reclamações apenas depois que surgirem.",
-      "Padronizar e testar o diagnóstico, medir tempo e qualidade, definir limite e só então decidir se amplia."
+      "Aumentar a divulgação para aproveitar a demanda, antes de medir a operação.",
+      "Contratar várias pessoas antes de medir o fluxo, pois capacidade exige equipe.",
+      "Aceitar qualquer volume e corrigir reclamações somente depois que surgirem na operação.",
+      "Padronizar o diagnóstico, medir tempo e qualidade, definir limite e depois ampliar."
     ],
     "answer_index": 3,
     "explanation": "Crescimento sustentável requer processo compreendido e repetível, além de limites e sinais de saturação. Um teste controlado produz evidência para avançar, pausar ou recuar."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

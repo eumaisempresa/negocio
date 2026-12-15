@@ -8,14 +8,31 @@
   "quiz": {
     "question": "Ao diagnosticar a maturidade digital de uma rotina, qual abordagem produz uma prioridade mais útil?",
     "options": [
-      "Comprar a ferramenta mais completa disponível.",
-      "Observar o fluxo real, separar fatos de hipóteses e priorizar uma lacuna proporcional ao contexto.",
-      "Classificar o negócio apenas pela quantidade de sistemas.",
-      "Substituir todos os registros manuais antes de entender as decisões."
+      "Escolher uma ferramenta completa antes de compreender a rotina real.",
+      "Observar o fluxo, separar fatos de hipóteses e priorizar uma lacuna relevante.",
+      "Classificar o negócio apenas pela quantidade de sistemas instalados e ativos.",
+      "Trocar registros manuais antes de mapear decisões, problemas e causas."
     ],
     "answer_index": 1,
     "explanation": "Maturidade depende do uso adequado no trabalho real. Observar o fluxo, separar evidência de hipótese e considerar capacidade, complexidade e risco evita soluções desproporcionais."
   },
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

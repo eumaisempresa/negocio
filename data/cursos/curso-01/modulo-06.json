@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual ação testa melhor uma hipótese de gargalo antes de uma mudança ampla?",
     "options": [
-      "Comprar um sistema novo para resolver qualquer possível causa.",
-      "Contratar mais pessoas para a área mais visível, sem observar o fluxo.",
-      "Padronizar definitivamente o processo antes de medir o efeito.",
-      "Acompanhar uma amostra de casos, medir tempos e verificar se a dependência apontada aparece de forma consistente."
+      "Comprar sistema novo para cobrir qualquer causa possível do diagnóstico.",
+      "Contratar pessoas para a área mais visível, sem observar o fluxo completo.",
+      "Padronizar o processo antes de medir qualquer efeito da mudança.",
+      "Acompanhar uma amostra, medir tempos e verificar a dependência de modo consistente."
     ],
     "answer_index": 3,
     "explanation": "Observar uma amostra e medir o fluxo é um teste pequeno e reversível que pode confirmar ou enfraquecer a hipótese antes de comprometer a operação com uma mudança ampla."

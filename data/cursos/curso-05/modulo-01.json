@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao mapear o processo comercial atual, qual registro ajuda mais a decidir o que melhorar primeiro?",
     "options": [
-      "Descrever as etapas reais, seus critérios de passagem e evidências, separando fatos de hipóteses.",
-      "Adotar imediatamente um CRM sofisticado com etapas padrão do mercado.",
-      "Escolher a etapa com maior aparência de urgência, mesmo sem dados de perdas ou espera.",
-      "Substituir o processo atual por um funil ideal antes de ouvir quem o executa."
+      "Descrever etapas reais, critérios de passagem e evidências, separando fatos de hipóteses.",
+      "Adotar um CRM sofisticado com etapas padrão antes de observar o processo atual.",
+      "Escolher a etapa mais urgente sem dados confiáveis sobre perdas, esperas ou causas.",
+      "Substituir o processo atual por um funil ideal antes de ouvir a equipe."
     ],
     "answer_index": 0,
     "explanation": "O mapa deve tornar o fluxo real visível e comparável. Separar evidência, hipótese e lacuna evita investir em uma melhoria baseada apenas em impressão."

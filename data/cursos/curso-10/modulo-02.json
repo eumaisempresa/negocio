@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Ao desenhar controles para um processo crítico, qual combinação oferece a evidência mais útil para acompanhamento?",
     "options": [
-      "Uma lista extensa de regras, mesmo que ninguém saiba quem as verifica.",
-      "Um registro único no fim do mês, sem relação com as etapas do processo.",
-      "Apenas a assinatura da pessoa que executou, sem critério de conferência.",
-      "Para cada etapa, risco reduzido, responsável, evidência mínima e frequência de verificação."
+      "Manter regras detalhadas, mesmo sem responsável ou rotina de conferência.",
+      "Registrar o processo apenas no fim do mês, sem acompanhar suas etapas.",
+      "Exigir assinatura de quem executou, sem definir critério para conferência.",
+      "Relacionar etapa, risco, responsável, evidência mínima e frequência de conferência."
     ],
     "answer_index": 3,
     "explanation": "O controle é útil quando liga a etapa ao risco, define execução e deixa uma evidência que outra pessoa pode conferir em frequência adequada. Quantidade de registros, sozinha, não garante controle."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

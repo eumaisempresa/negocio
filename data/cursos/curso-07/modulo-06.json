@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao avaliar uma dependência operacional crítica, qual registro apoia uma decisão proporcional?",
     "options": [
-      "Uma classificação de risco sem justificativa, para acelerar a decisão.",
-      "A promessa de que a dependência nunca falhará, desde que exista um fornecedor conhecido.",
-      "O que ela habilita, sinais observados de confiabilidade, impacto da indisponibilidade, alternativa e responsável.",
-      "A contratação imediata de uma segunda fonte, mesmo sem conhecer causa, viabilidade ou impacto."
+      "Classificar o risco sem justificativa factual para decidir mais rapidamente",
+      "Prometer que a dependência nunca falhará porque há fornecedor conhecido",
+      "Registrar o que habilita, sinais de confiabilidade, impacto, alternativa e responsável",
+      "Contratar segunda fonte sem avaliar causa, viabilidade ou impacto"
     ],
     "answer_index": 2,
     "explanation": "Esse conjunto torna a dependência monitorável e permite comparar prevenção, alternativas e esforço sem inventar certezas ou assumir compromissos desnecessários."

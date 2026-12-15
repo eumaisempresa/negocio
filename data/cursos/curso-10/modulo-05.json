@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Qual elemento torna um plano de continuidade testável e útil durante uma interrupção plausível?",
     "options": [
-      "Uma descrição ampla de todos os desastres possíveis, sem responsáveis definidos.",
-      "Funções essenciais, gatilho, responsável, ações iniciais, comunicação, critério de retomada e teste de mesa.",
-      "A promessa de que a equipe improvisará, pois planos ficam desatualizados.",
-      "A compra antecipada de ferramentas, mesmo sem identificar dependências ou prioridades."
+      "Descrever todos os desastres possíveis, sem indicar responsáveis ou ações iniciais.",
+      "Definir funções, gatilho, responsável, ações iniciais, comunicação, critério de retomada e teste.",
+      "Confiar que a equipe improvisará, pois planos extensos ficam desatualizados.",
+      "Comprar ferramentas antecipadamente, sem mapear dependências, prioridades ou responsáveis."
     ],
     "answer_index": 1,
     "explanation": "Um plano operacional precisa orientar decisões nas primeiras horas e indicar quando retomar. Um teste de mesa revela lacunas com baixo custo antes de uma interrupção real."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

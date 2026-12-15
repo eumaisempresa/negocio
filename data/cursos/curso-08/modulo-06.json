@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Uma equipe recebe muitas mensagens sobre o mesmo assunto e sai de reuniões sem saber o que foi decidido. Qual ajuste é mais adequado?",
     "options": [
-      "Adicionar mais reuniões e incluir toda a equipe em todas elas",
-      "Definir canal e prazo de resposta, usar pauta curta e registrar decisões, hipóteses, responsáveis e prazos em um local oficial",
-      "Permitir que cada pessoa escolha seu canal e mantenha seus próprios registros",
-      "Evitar registrar divergências para preservar o relacionamento"
+      "Adicionar reuniões frequentes e incluir toda a equipe para discutir cada assunto recorrente",
+      "Definir canal e prazo, usar pauta curta e registrar decisões, responsáveis e prazos no local oficial",
+      "Permitir que cada pessoa escolha o canal e mantenha registros próprios de cada decisão",
+      "Evitar registrar divergências para preservar relacionamento e reduzir exposição entre colegas nas reuniões da equipe"
     ],
     "answer_index": 1,
     "explanation": "Um protocolo enxuto reduz incerteza ao combinar canal, expectativa de resposta e registro comum, distinguindo decisões de hipóteses e encaminhamentos."

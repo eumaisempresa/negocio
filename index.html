@@ -24,7 +24,16 @@
       <a href="#volume" data-nav="volume">Meu volume</a>
     </nav>
   </header>
-  <div class="save-strip" aria-live="polite" role="status"><span id="save-status">Seu progresso fica salvo neste navegador.</span><button id="export-backup" type="button" class="text-button">Baixar cópia</button><button id="clear-data" type="button" class="text-button">Apagar meus dados</button></div>
+  <div class="save-strip">
+    <span id="save-status" aria-live="polite" role="status">Seu progresso fica salvo neste navegador.</span>
+    <details class="save-menu">
+      <summary>Dados locais</summary>
+      <div class="save-menu-actions">
+        <button id="export-backup" type="button" class="text-button">Baixar cópia</button>
+        <button id="clear-data" type="button" class="text-button">Apagar meus dados</button>
+      </div>
+    </details>
+  </div>
   <main id="app" tabindex="-1">
     <section class="loading-panel" aria-live="polite">
       <p class="eyebrow">EU+ NEGÓCIO</p>
@@ -33,8 +42,9 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="footer-hierarchy"><span>Ecossistema EU+</span><span aria-hidden="true">›</span><strong>EU+ Negócio</strong></div>
+    <div class="footer-hierarchy"><a href="https://www.eumaisempresa.com.br">Ecossistema EU+</a><span aria-hidden="true">›</span><strong>EU+ Negócio</strong></div>
     <p>Mais controle. Mais clareza. Mais gestão.</p>
+    <p class="footer-signature">EU+ Empresa · Bruno Vieira, Administrador · CRA: número a preencher</p>
     <small>Sem cadastro ou sincronização: seu progresso e os Books permanecem neste navegador até que um backend seja definido.</small>
   </footer>
 </body>

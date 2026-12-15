@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Uma empresa vende parcelado e paga fornecedores à vista. Qual leitura ajuda melhor a explicar por que o saldo disponível caiu mesmo com vendas estáveis?",
     "options": [
-      "Comparar recebimentos e pagamentos por data, separando-os das vendas registradas e dos compromissos futuros.",
-      "Considerar todo o valor vendido como caixa já disponível.",
-      "Concluir que a margem é positiva e, portanto, não há risco financeiro.",
-      "Substituir os registros por uma estimativa baseada na memória da equipe."
+      "Comparar recebimentos e pagamentos por data, separando vendas e compromissos futuros.",
+      "Tratar toda venda registrada como caixa disponível naquele mesmo período.",
+      "Concluir que margem positiva elimina qualquer risco financeiro imediato.",
+      "Substituir registros conferidos por estimativas baseadas apenas na memória."
     ],
     "answer_index": 0,
     "explanation": "Vendas e caixa seguem momentos diferentes. Comparar as datas de recebimentos, pagamentos e compromissos revela o descompasso de liquidez."
   },
+  "references": [
+    {
+      "label": "Banco Central — Caderno de Educação Financeira",
+      "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+      "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+    },
+    {
+      "label": "Sebrae — Gestão financeira para pequenos negócios",
+      "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+      "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+    }
+  ],
   "course_id": "curso-06",
   "course_title": "Finanças, Caixa e Rentabilidade"
 }

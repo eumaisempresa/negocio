@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual ficha de experimento permite avaliar uma melhoria de experiência sem atribuir causalidade indevida?",
     "options": [
-      "Definir apenas uma meta de satisfação e declarar sucesso se houver qualquer comentário positivo.",
-      "Escrever hipótese, público, mudança, período, medidas de resultado e processo, linha de base e critério de decisão.",
-      "Alterar vários pontos da jornada ao mesmo tempo para acelerar a transformação.",
-      "Esperar dados perfeitos antes de testar, evitando qualquer decisão com incerteza."
+      "Definir uma meta de satisfação e declarar sucesso após qualquer comentário positivo isolado.",
+      "Registrar hipótese, público, mudança, período, medidas, linha de base e critério de decisão.",
+      "Alterar vários pontos da jornada simultaneamente, sem comparar efeitos ou isolar aprendizados.",
+      "Esperar dados perfeitos antes de testar, adiando decisões enquanto houver incerteza relevante."
     ],
     "answer_index": 1,
     "explanation": "Uma hipótese delimitada, medidas complementares, comparação possível e critério explícito tornam o teste interpretável, ainda que limitado."

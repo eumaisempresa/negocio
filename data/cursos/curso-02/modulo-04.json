@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual combinação torna um indicador realmente útil para orientar uma escolha estratégica?",
     "options": [
-      "Definição clara, fonte, periodicidade, responsável e uma regra que relacione o resultado a uma decisão.",
-      "Grande quantidade de métricas, mesmo que nenhuma altere a rotina de gestão.",
-      "Uma meta numérica escolhida antes de verificar capacidade, dados disponíveis ou sazonalidade.",
-      "Apenas um indicador de resultado, sem registrar como a operação pode influenciá-lo."
+      "Definição clara, fonte, periodicidade, responsável e regra que conecte o resultado a uma decisão.",
+      "Muitas métricas, mesmo que nenhuma altere a rotina ou apoie decisões concretas da gestão.",
+      "Uma meta numérica escolhida antes de verificar capacidade, dados disponíveis e efeitos da sazonalidade.",
+      "Apenas um indicador de resultado, sem registrar como a operação pode influenciar seu desempenho."
     ],
     "answer_index": 0,
     "explanation": "Um indicador serve à gestão quando pode ser interpretado no contexto e aciona uma investigação ou decisão; seus metadados tornam a leitura consistente."

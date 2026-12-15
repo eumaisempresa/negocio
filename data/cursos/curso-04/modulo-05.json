@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao escolher canais para o próximo ciclo, qual decisão é mais coerente com a gestão de um negócio ativo?",
     "options": [
-      "Abrir perfis em todas as plataformas para não perder nenhuma oportunidade.",
-      "Priorizar um canal com público e capacidade de resposta compatíveis, mantendo um canal de apoio se necessário.",
-      "Escolher exclusivamente o canal de maior alcance, mesmo sem conseguir responder nele.",
-      "Trocar de canal sempre que uma publicação tiver pouco alcance, sem revisar contexto."
+      "Abrir perfis em todas as plataformas para alcançar oportunidades, mesmo sem capacidade de manutenção.",
+      "Priorizar um canal compatível com público e resposta, mantendo apoio quando necessário.",
+      "Escolher o canal de maior alcance, mesmo sem conseguir responder às pessoas.",
+      "Trocar de canal após pouco alcance, sem revisar contexto, público ou objetivo."
     ],
     "answer_index": 1,
     "explanation": "A segunda opção considera público, oferta, esforço, capacidade operacional e possibilidade de acompanhamento, em vez de perseguir presença indiscriminada."

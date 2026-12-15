@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Uma pequena empresa identifica dependência de um fornecedor, mas não possui histórico suficiente para estimar a chance de interrupção. Qual é a resposta mais adequada?",
     "options": [
-      "Registrar a dependência como fato, tratar a chance como hipótese e criar um sinal, uma mitigação proporcional e uma data de revisão.",
-      "Classificar imediatamente o risco como alto e contratar uma solução cara para eliminá-lo.",
-      "Ignorar o risco até ocorrer um atraso, pois sem probabilidade calculada não há decisão possível.",
-      "Usar uma porcentagem genérica de mercado para produzir uma pontuação objetiva."
+      "Registrar dependência como fato, tratar chance como hipótese e definir sinal, mitigação e revisão.",
+      "Classificar o risco como alto e contratar uma solução cara antes de reunir evidências.",
+      "Ignorar o risco até surgir atraso, pois sem probabilidade calculada não há decisão.",
+      "Usar porcentagem genérica de mercado para produzir uma pontuação objetiva para decisão."
     ],
     "answer_index": 0,
     "explanation": "A ausência de dados é uma incerteza a registrar, não motivo para paralisar ou simular precisão. O negócio pode acompanhar sinais e testar uma mitigação compatível enquanto busca evidências."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

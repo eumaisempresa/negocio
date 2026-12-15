@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Ao mapear o processo comercial atual, qual registro ajuda mais a decidir o que melhorar primeiro?",
         "options": [
-          "Descrever as etapas reais, seus critérios de passagem e evidências, separando fatos de hipóteses.",
-          "Adotar imediatamente um CRM sofisticado com etapas padrão do mercado.",
-          "Escolher a etapa com maior aparência de urgência, mesmo sem dados de perdas ou espera.",
-          "Substituir o processo atual por um funil ideal antes de ouvir quem o executa."
+          "Descrever etapas reais, critérios de passagem e evidências, separando fatos de hipóteses.",
+          "Adotar um CRM sofisticado com etapas padrão antes de observar o processo atual.",
+          "Escolher a etapa mais urgente sem dados confiáveis sobre perdas, esperas ou causas.",
+          "Substituir o processo atual por um funil ideal antes de ouvir a equipe."
         ],
         "answer_index": 0,
         "explanation": "O mapa deve tornar o fluxo real visível e comparável. Separar evidência, hipótese e lacuna evita investir em uma melhoria baseada apenas em impressão."
@@ -34,10 +34,10 @@
       "quiz": {
         "question": "Qual abordagem qualifica melhor um contato sem transformar um perfil ou pontuação em certeza?",
         "options": [
-          "Enviar a mesma oferta a todos os contatos que se parecem com o público-alvo.",
-          "Confirmar contexto, necessidade, urgência, decisão e próximo passo em uma conversa respeitosa.",
-          "Priorizar quem respondeu mais rápido, independentemente do problema que enfrenta.",
-          "Desconsiderar recusas e insistir até obter uma reunião."
+          "Enviar a mesma oferta a contatos semelhantes, sem confirmar contexto ou necessidade.",
+          "Confirmar contexto, necessidade, urgência, decisão e próximo passo em conversa respeitosa.",
+          "Priorizar quem responde rápido, sem verificar o problema que enfrenta.",
+          "Ignorar recusas e insistir até conseguir uma reunião com o contato."
         ],
         "answer_index": 1,
         "explanation": "Qualificação transforma sinais em informação confirmada. Perguntar sobre contexto e decisão permite avançar, pausar ou encaminhar com respeito."
@@ -53,10 +53,10 @@
       "quiz": {
         "question": "Depois de um diagnóstico, como apresentar uma oferta com maior aderência?",
         "options": [
-          "Listar todos os recursos disponíveis para aumentar a percepção de valor.",
-          "Usar a mesma proposta para todas as oportunidades comparáveis.",
-          "Conectar apenas os elementos pertinentes à necessidade confirmada e explicitar escopo, limites e próximo passo.",
-          "Omitir premissas e condições para reduzir dúvidas antes da decisão."
+          "Listar recursos disponíveis para ampliar a percepção de valor da oferta apresentada.",
+          "Usar a mesma proposta para oportunidades parecidas, sem adaptar escopo ou condições.",
+          "Conectar a necessidade confirmada à oferta, esclarecendo escopo, limites e próximos passos.",
+          "Omitir premissas e condições para reduzir dúvidas antes da decisão do cliente."
         ],
         "answer_index": 2,
         "explanation": "Uma oferta coerente responde ao diagnóstico e deixa claro o que será entregue, o que fica fora e de que depende a decisão, reduzindo desalinhamentos."
@@ -72,9 +72,9 @@
       "quiz": {
         "question": "Qual combinação torna um pipeline confiável para acompanhamento e previsão?",
         "options": [
-          "Manter todas as oportunidades abertas até que o cliente responda, sem registrar pausas.",
-          "Atualizar apenas o valor estimado, pois a etapa já indica o restante.",
-          "Usar a ausência de resposta como evidência de aprovação e agendar cobranças automáticas.",
+          "Manter todas as oportunidades abertas até resposta do cliente, sem registrar pausas.",
+          "Atualizar apenas o valor estimado, pois a etapa já indica as demais informações.",
+          "Tratar silêncio como aprovação e agendar cobranças automáticas para todas as oportunidades.",
           "Registrar fatos, responsável, evidência, próximo passo datado e motivo de pausa ou perda."
         ],
         "answer_index": 3,
@@ -91,10 +91,10 @@
       "quiz": {
         "question": "Diante de uma objeção de preço, qual é o primeiro movimento mais responsável?",
         "options": [
-          "Investigar qual resultado, risco ou condição está por trás da preocupação antes de conceder desconto.",
-          "Reduzir o preço imediatamente para impedir que a conversa termine.",
-          "Comparar a proposta com um concorrente desconhecido para vencer a objeção.",
-          "Criar urgência artificial e limitar o tempo de decisão."
+          "Investigar resultado, risco ou condição por trás da preocupação antes de conceder desconto.",
+          "Reduzir o preço imediatamente para evitar que a conversa termine sem acordo.",
+          "Comparar a proposta com concorrente desconhecido para responder rapidamente à objeção apresentada.",
+          "Criar urgência artificial e limitar o tempo disponível para a decisão do cliente."
         ],
         "answer_index": 0,
         "explanation": "A objeção pode ser sobre valor, risco, prioridade ou decisão. Investigar permite ajustar escopo ou esclarecer evidências sem prometer nem conceder automaticamente."
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "O que diferencia uma previsão de vendas baseada em evidências de uma meta desejada?",
         "options": [
-          "Usar uma taxa de conversão padrão do setor mesmo quando o negócio não tem histórico comparável.",
-          "Somar todas as oportunidades abertas para mostrar o potencial máximo.",
-          "Separar níveis de evidência, explicitar premissas e riscos e definir uma data para revisar contra o realizado.",
-          "Escolher o número que melhor motiva a equipe e ajustá-lo apenas no fim do período."
+          "Usar taxa de conversão padrão do setor, mesmo sem histórico comparável no negócio atual.",
+          "Somar todas as oportunidades abertas para mostrar o potencial máximo de vendas.",
+          "Separar níveis de evidência, explicitar premissas, riscos e data de revisão contra o realizado.",
+          "Escolher um número que motiva a equipe e ajustá-lo apenas no fim do período."
         ],
         "answer_index": 2,
         "explanation": "A previsão é uma estimativa revisável. Evidências, incertezas e comparação posterior com o realizado ajudam a calibrar o processo sem falsa precisão."
@@ -129,9 +129,9 @@
       "quiz": {
         "question": "Quando uma oportunidade de expansão no pós-venda é mais saudável?",
         "options": [
-          "Quando há uma lista de produtos adicionais, mesmo sem contato recente com o cliente.",
-          "Quando uma necessidade observada foi confirmada e existe capacidade de entregar sem comprometer a qualidade.",
-          "Quando a equipe precisa atingir a meta e o cliente ainda não concluiu a entrega atual.",
+          "Quando existe uma lista de produtos adicionais, mesmo sem contato recente com o cliente.",
+          "Quando a necessidade observada foi confirmada e há capacidade de entrega sem comprometer qualidade.",
+          "Quando a equipe precisa da meta e o cliente ainda não concluiu a entrega atual.",
           "Quando uma mensagem genérica pode ser enviada para toda a base ao mesmo tempo."
         ],
         "answer_index": 1,
@@ -148,5 +148,6 @@
       "Aplicação à operação: conecta processo, diagnóstico, pipeline, previsão e pós-venda a uma decisão ou melhoria executável no negócio ativo.",
       "Responsabilidade e aprendizagem: define limites, respeita capacidade e contexto do cliente, evita promessas indevidas e estabelece revisão para aprender com os resultados."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

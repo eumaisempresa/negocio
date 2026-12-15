@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Depois de testar uma mudança, qual decisão sustenta melhor a melhoria contínua?",
     "options": [
-      "Manter a mudança automaticamente, pois qualquer resultado local positivo prova que o fluxo melhorou.",
-      "Comparar a hipótese com evidências e efeitos colaterais e então manter, adaptar, interromper ou investigar, atualizando o padrão se adotada.",
-      "Descartar o teste se ele não produzir ganho financeiro imediato, mesmo que revele uma causa importante.",
-      "Delegar a decisão a uma ferramenta de IA para evitar que percepções da equipe influenciem o resultado."
+      "Manter a mudança automaticamente porque qualquer ganho local prova melhoria",
+      "Comparar hipótese, evidências e efeitos; decidir e atualizar o padrão se adotada",
+      "Descartar o teste sem ganho financeiro imediato, mesmo revelando uma causa",
+      "Delegar a decisão à IA para evitar percepções da equipe"
     ],
     "answer_index": 1,
     "explanation": "O ciclo fecha com uma decisão baseada em evidências e efeitos no fluxo; quando a mudança permanece, padrão, responsável e revisão tornam a prática sustentável."

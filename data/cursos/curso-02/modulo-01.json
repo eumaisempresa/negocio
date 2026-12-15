@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao analisar um negócio ativo antes de escolher uma prioridade estratégica, qual procedimento produz uma base mais confiável para a decisão?",
     "options": [
-      "Começar pela meta de crescimento desejada e adaptar o diagnóstico para justificá-la.",
-      "Mapear como o negócio funciona, separar fatos de hipóteses e evidências e explicitar as renúncias de cada escolha.",
-      "Listar todas as ideias de novos produtos para garantir que nenhuma oportunidade seja perdida.",
-      "Escolher o canal mais popular do setor e replicar sua estratégia sem alterar o modelo atual."
+      "Definir a meta de crescimento desejada e ajustar o diagnóstico para confirmar essa decisão, ignorando sinais contrários.",
+      "Mapear o funcionamento do negócio, separar fatos, hipóteses e evidências e explicitar as renúncias de cada escolha.",
+      "Listar novas ideias de produtos, avaliar oportunidades e revisar o modelo atual antes de escolher uma prioridade.",
+      "Escolher o canal mais popular do setor e replicar estratégia sem revisar o modelo atual nem capacidade."
     ],
     "answer_index": 1,
     "explanation": "O diagnóstico explícito distingue o que é observado do que precisa ser investigado e conecta prioridade a renúncia, evitando decisões baseadas apenas em desejos ou imitação."

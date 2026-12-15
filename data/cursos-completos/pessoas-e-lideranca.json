@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Uma pequena equipe percebe retrabalho porque duas pessoas assumem que a outra decidirá sobre reposição. Qual ação aplica melhor o princípio de clareza de responsabilidades?",
         "options": [
-          "Criar novos cargos formais para separar imediatamente todas as tarefas",
-          "Escolher uma pessoa responsável pelo avanço, explicitar quem executa e definir a decisão e a evidência de conclusão",
-          "Deixar a equipe resolver informalmente para evitar burocracia",
-          "Transferir toda decisão à liderança e retirar a participação das demais pessoas"
+          "Ampliar cargos formais para separar todas as tarefas e eliminar dúvidas de responsabilidade",
+          "Definir responsável pelo avanço, registrar executores e combinar decisão e evidência de conclusão",
+          "Deixar a equipe negociar informalmente cada reposição para preservar agilidade e evitar burocracia",
+          "Concentrar decisões na liderança e limitar a participação das demais pessoas nas reposições"
         ],
         "answer_index": 1,
         "explanation": "A clareza exige tornar visíveis responsabilidade pelo resultado, participação, limites de decisão e evidência de conclusão, sem exigir uma estrutura pesada."
@@ -34,10 +34,10 @@
       "quiz": {
         "question": "Ao planejar a próxima semana, a soma das entregas supera o tempo disponível e há interrupções frequentes. Qual decisão é mais consistente com o planejamento de capacidade?",
         "options": [
-          "Preencher toda a agenda e compensar o excesso com horas extras não planejadas",
-          "Manter todas as prioridades, pois retirar itens reduz o compromisso da equipe",
-          "Declarar as premissas de capacidade, priorizar resultados e adiar ou simplificar itens que excedem a capacidade, reservando folga",
-          "Usar uma ferramenta digital para estimar disponibilidade sem consultar registros ou restrições"
+          "Preencher agenda semanal, manter prioridades e compensar excesso com horas extras não planejadas",
+          "Manter todas as entregas previstas, pois retirar itens sinaliza menor compromisso da equipe",
+          "Registrar a capacidade real, priorizar resultados, adiar excessos e reservar folga para interrupções",
+          "Usar ferramenta digital para estimar disponibilidade, sem consultar registros, interrupções ou restrições"
         ],
         "answer_index": 2,
         "explanation": "Planejamento realista compara demanda com capacidade e restrições, explicita hipóteses, protege alguma folga e torna visíveis os adiamentos necessários."
@@ -53,10 +53,10 @@
       "quiz": {
         "question": "Qual evidência melhor demonstra que uma pessoa está desenvolvendo autonomia em uma função?",
         "options": [
-          "Concluiu um curso genérico sobre o tema",
-          "Diz sentir-se motivada e demonstra iniciativa em uma conversa",
-          "Recebeu uma descrição extensa da função, sem prática observada",
-          "Executou uma entrega real com qualidade definida, após prática acompanhada, e precisou de menos apoio na revisão"
+          "Concluir curso genérico sobre o tema, sem demonstrar aplicação prática na rotina diária da função",
+          "Relatar motivação e iniciativa durante conversa sobre expectativas, desafios e rotina da função",
+          "Receber descrição detalhada da função, sem realizar prática acompanhada ou revisão de entregas reais",
+          "Executar entrega real com qualidade definida, após prática acompanhada e revisão com apoio reduzido"
         ],
         "answer_index": 3,
         "explanation": "Autonomia inicial deve ser observável no trabalho real: entrega, padrão de qualidade, prática acompanhada e redução verificável da necessidade de apoio."
@@ -72,10 +72,10 @@
       "quiz": {
         "question": "Uma líder quer delegar a organização das rotas, mas teme perda de controle. Qual acordo oferece autonomia responsável?",
         "options": [
-          "Definir resultado, limites de decisão, recursos, riscos e um marco de acompanhamento com status, bloqueio e próximo passo",
-          "Repassar a tarefa e intervir a cada pequeno detalhe para garantir o resultado",
-          "Autorizar qualquer decisão e avaliar somente no final, sem critérios prévios",
-          "Manter a responsabilidade na liderança e pedir apenas sugestões à pessoa"
+          "Definir resultado, limites, recursos, riscos e marcos de acompanhamento",
+          "Repassar tarefa e revisar continuamente cada detalhe da execução",
+          "Autorizar qualquer decisão sem critérios, limites ou marcos prévios",
+          "Manter responsabilidade na liderança e pedir somente sugestões durante o processo"
         ],
         "answer_index": 0,
         "explanation": "Delegação transfere responsabilidade com contexto e autoridade proporcionais, limites claros e acompanhamento baseado em evidências, não em vigilância contínua."
@@ -91,10 +91,10 @@
       "quiz": {
         "question": "Em uma conversa sobre um erro no atendimento, qual formulação favorece feedback e coaching baseados em fatos?",
         "options": [
-          "Você é desorganizado e precisa demonstrar mais comprometimento",
-          "Todos já perceberam que você não tem perfil para atender",
-          "Às 15h, o procedimento não foi consultado, a informação faltou ao cliente; como você entendeu a situação e que acordo testaremos até sexta?",
-          "Se isso acontecer novamente, a única solução será aumentar a cobrança"
+          "Você é desorganizado e precisa demonstrar mais comprometimento nos próximos atendimentos ao cliente",
+          "Todos já perceberam que você não tem perfil adequado para atender clientes neste negócio",
+          "Às 15h, faltou informação ao cliente; como entendeu o ocorrido e que acordo testaremos até sexta?",
+          "Se isso acontecer novamente, a solução será aumentar a cobrança e acompanhar cada atendimento de perto"
         ],
         "answer_index": 2,
         "explanation": "A formulação descreve situação e impacto observáveis, abre espaço para escuta e propõe um próximo acordo verificável, sem transformar o fato em rótulo pessoal."
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "Uma equipe recebe muitas mensagens sobre o mesmo assunto e sai de reuniões sem saber o que foi decidido. Qual ajuste é mais adequado?",
         "options": [
-          "Adicionar mais reuniões e incluir toda a equipe em todas elas",
-          "Definir canal e prazo de resposta, usar pauta curta e registrar decisões, hipóteses, responsáveis e prazos em um local oficial",
-          "Permitir que cada pessoa escolha seu canal e mantenha seus próprios registros",
-          "Evitar registrar divergências para preservar o relacionamento"
+          "Adicionar reuniões frequentes e incluir toda a equipe para discutir cada assunto recorrente",
+          "Definir canal e prazo, usar pauta curta e registrar decisões, responsáveis e prazos no local oficial",
+          "Permitir que cada pessoa escolha o canal e mantenha registros próprios de cada decisão",
+          "Evitar registrar divergências para preservar relacionamento e reduzir exposição entre colegas nas reuniões da equipe"
         ],
         "answer_index": 1,
         "explanation": "Um protocolo enxuto reduz incerteza ao combinar canal, expectativa de resposta e registro comum, distinguindo decisões de hipóteses e encaminhamentos."
@@ -129,10 +129,10 @@
       "quiz": {
         "question": "A equipe relata cansaço e atrasos, mas a liderança quer lançar uma campanha motivacional. Qual primeiro passo é mais responsável?",
         "options": [
-          "Tratar os relatos como falta de engajamento individual e aumentar a cobrança",
-          "Escolher um indicador de entusiasmo e usá-lo como diagnóstico definitivo",
-          "Prometer benefícios futuros para compensar a sobrecarga atual",
-          "Examinar sinais do trabalho, ouvir a equipe sobre carga e obstáculos e testar uma ação pequena com revisão"
+          "Tratar os relatos como falta de engajamento individual e aumentar a cobrança por resultados imediatos",
+          "Escolher um indicador de entusiasmo e usá-lo como diagnóstico definitivo da equipe inteira",
+          "Prometer benefícios futuros para compensar a sobrecarga atual e manter o ritmo operacional",
+          "Examinar sinais, ouvir equipe sobre carga e obstáculos e testar ação pequena com revisão posterior"
         ],
         "answer_index": 3,
         "explanation": "Engajamento sustentável depende também de condições de execução. Sinais são evidências parciais; é preciso investigar contexto, ouvir pessoas e revisar uma intervenção concreta."
@@ -148,5 +148,6 @@
       "Base em evidências e aprendizagem: distingui fatos, hipóteses e decisões, considerei capacidade e contexto, e defini práticas de revisão que permitam ajustar o plano com o que for observado?",
       "Sustentabilidade e responsabilidade: a proposta protege qualidade, carga e respeito às pessoas, explicita canais e apoio necessário e transforma a gestão em acordos verificáveis, sem prometer resultados que não posso sustentar?"
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

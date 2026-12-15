@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Por que as interfaces da cadeia de valor merecem atenção especial?",
     "options": [
-      "Porque toda interface é necessariamente uma atividade que agrega valor ao cliente.",
-      "Porque mapear interfaces permite eliminar todos os responsáveis intermediários.",
-      "Porque uma interface só importa quando envolve um sistema digital.",
-      "Porque nas passagens entre pessoas, funções ou sistemas podem ocorrer perdas de informação, esperas e retrabalho."
+      "Porque toda interface representa uma atividade que agrega valor diretamente ao cliente.",
+      "Porque mapear interfaces permite retirar os responsáveis intermediários do processo.",
+      "Porque uma interface só merece atenção quando envolve algum sistema digital.",
+      "Porque nas passagens entre pessoas, funções ou sistemas surgem perdas, esperas e retrabalho."
     ],
     "answer_index": 3,
     "explanation": "Interfaces são pontos de passagem; nelas entradas podem chegar incompletas ou tarde, gerando espera, retrabalho e perda de continuidade no fluxo."

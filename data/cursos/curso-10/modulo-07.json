@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Qual plano de 90 dias melhor integra governança, riscos e capacidade em vez de apenas listar intenções?",
     "options": [
-      "Até três prioridades com responsáveis, marcos, indicadores, controles, riscos, dependências, critérios de decisão e revisões quinzenais.",
-      "Uma lista de todas as melhorias desejadas, ordenada pela urgência percebida da direção.",
-      "Uma meta de crescimento sem explicitar o que ficará fora ou quais limites operacionais existem.",
-      "Um calendário fixo de tarefas, mesmo que não contenha evidências esperadas nem critérios de parar."
+      "Priorizar ações com responsáveis, marcos, riscos, controles e revisões.",
+      "Listar todas as melhorias desejadas, ordenadas pela urgência percebida pela direção, sem priorização.",
+      "Definir uma meta de crescimento sem explicitar limites operacionais ou itens fora do ciclo.",
+      "Fixar um calendário de tarefas sem registrar evidências, dependências ou critérios claros para parar."
     ],
     "answer_index": 0,
     "explanation": "A integração aparece quando poucas prioridades têm dono, evidência esperada, marcos, riscos, controles, dependências e critérios de continuar ou parar. Revisões permitem ajustar o plano ao aprendizado real."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

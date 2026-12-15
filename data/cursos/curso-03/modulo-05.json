@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Diante de uma falha recente, qual sequência favorece uma recuperação responsável e aprendizado de processo?",
     "options": [
-      "Reconhecer o ocorrido, esclarecer o próximo passo, oferecer correção possível e registrar a causa provável para prevenção.",
-      "Oferecer uma compensação ampla antes de entender o impacto, para encerrar rapidamente o caso.",
+      "Reconhecer a falha, combinar o próximo passo, corrigir o possível e registrar o aprendizado.",
+      "Oferecer compensação ampla antes de entender o impacto, para encerrar rapidamente o caso sem investigar causas.",
       "Explicar que a equipe seguiu o processo e pedir ao cliente que evite repetir o erro.",
-      "Corrigir silenciosamente o problema e não registrar o caso para proteger a imagem da operação."
+      "Corrigir silenciosamente o problema e não registrar o caso, protegendo a imagem da operação no curto prazo."
     ],
     "answer_index": 0,
     "explanation": "A recuperação reduz incerteza e respeita limites; o registro separado de fato, impacto e hipótese ajuda a prevenir recorrências sem culpar o cliente."

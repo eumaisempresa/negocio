@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual declaração demonstra melhor um posicionamento estratégico útil e verificável?",
     "options": [
-      "Somos a melhor opção para todos os clientes, com excelência em tudo.",
-      "Queremos crescer rapidamente e atender qualquer demanda que aparecer.",
-      "Para pequenos frotistas que precisam reduzir falhas, priorizamos manutenção preventiva agendada porque documentamos diagnósticos; não priorizamos urgências sem planejamento para preservar previsibilidade.",
-      "Nossa marca é inovadora, premium e diferenciada no mercado."
+      "Prometer excelência a todos, oferecendo qualquer serviço com rapidez e flexibilidade, sem definir segmento, benefício, capacidade ou renúncia de foco.",
+      "Buscar crescimento rápido, aceitar toda demanda e ajustar a operação a cada pedido, sem priorizar segmento, problema, capacidade ou critério de foco.",
+      "Para pequenos frotistas, agendamos manutenção preventiva; recusamos urgências sem planejamento para preservar previsibilidade.",
+      "Apresentar a marca como inovadora, premium e diferenciada, sem indicar cliente prioritário, benefício, capacidade demonstrável ou limite verificável de atendimento."
     ],
     "answer_index": 2,
     "explanation": "A declaração identifica cliente e necessidade, explicita uma capacidade demonstrável e registra uma renúncia que protege o critério de foco."

@@ -8,9 +8,9 @@
   "quiz": {
     "question": "Qual combinação torna um pipeline confiável para acompanhamento e previsão?",
     "options": [
-      "Manter todas as oportunidades abertas até que o cliente responda, sem registrar pausas.",
-      "Atualizar apenas o valor estimado, pois a etapa já indica o restante.",
-      "Usar a ausência de resposta como evidência de aprovação e agendar cobranças automáticas.",
+      "Manter todas as oportunidades abertas até resposta do cliente, sem registrar pausas.",
+      "Atualizar apenas o valor estimado, pois a etapa já indica as demais informações.",
+      "Tratar silêncio como aprovação e agendar cobranças automáticas para todas as oportunidades.",
       "Registrar fatos, responsável, evidência, próximo passo datado e motivo de pausa ou perda."
     ],
     "answer_index": 3,

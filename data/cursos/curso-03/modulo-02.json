@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Uma empresa reuniu mensagens de clientes, registros de atrasos e uma reclamação intensa. Qual é a melhor forma de transformar esse material em decisão de melhoria?",
     "options": [
-      "Tratar a reclamação intensa como prova de que todos os clientes enfrentam o mesmo problema.",
-      "Descartar as falas e usar apenas os números, pois comportamentos são sempre objetivos.",
-      "Registrar fonte, contexto e fato separadamente da interpretação, procurar temas recorrentes e formular perguntas de confirmação.",
-      "Aplicar imediatamente a solução sugerida pelo cliente que escreveu a mensagem mais detalhada."
+      "Tratar a reclamação intensa como evidência de um problema comum a todos os clientes.",
+      "Descartar as falas e usar apenas números, supondo que comportamentos sejam sempre objetivos e suficientes.",
+      "Registrar fonte, contexto e fato separadamente da interpretação, buscar temas recorrentes e formular perguntas de confirmação.",
+      "Aplicar imediatamente a solução sugerida pelo cliente que enviou a mensagem mais detalhada, sem validar o padrão."
     ],
     "answer_index": 2,
     "explanation": "Cruzar falas e comportamentos, preservando contexto e incerteza, permite identificar padrões sem confundir um caso com uma regra geral."

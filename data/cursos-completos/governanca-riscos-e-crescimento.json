@@ -15,14 +15,26 @@
       "quiz": {
         "question": "Qual prática torna uma decisão recorrente mais rastreável sem criar burocracia desproporcional?",
         "options": [
-          "Concentrar todas as decisões na pessoa proprietária para evitar divergências.",
-          "Registrar responsável, limite, informação usada, alternativa considerada e data de revisão.",
-          "Criar uma reunião fixa para aprovar qualquer decisão, independentemente do impacto.",
-          "Delegar a decisão e dispensar registros quando a pessoa responsável tiver experiência."
+          "Concentrar todas as decisões na pessoa proprietária para reduzir divergências.",
+          "Registrar responsável, limite, informação, alternativa e data de revisão.",
+          "Exigir reunião fixa para aprovar qualquer decisão, mesmo de baixo impacto.",
+          "Delegar a decisão e dispensar registros quando houver experiência comprovada."
         ],
         "answer_index": 1,
         "explanation": "Uma decisão rastreável combina autoridade e limite com contexto, responsável e revisão. Isso preserva agilidade e permite aprender ou corrigir sem depender apenas da memória ou da hierarquia."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 2,
@@ -34,14 +46,26 @@
       "quiz": {
         "question": "Ao desenhar controles para um processo crítico, qual combinação oferece a evidência mais útil para acompanhamento?",
         "options": [
-          "Uma lista extensa de regras, mesmo que ninguém saiba quem as verifica.",
-          "Um registro único no fim do mês, sem relação com as etapas do processo.",
-          "Apenas a assinatura da pessoa que executou, sem critério de conferência.",
-          "Para cada etapa, risco reduzido, responsável, evidência mínima e frequência de verificação."
+          "Manter regras detalhadas, mesmo sem responsável ou rotina de conferência.",
+          "Registrar o processo apenas no fim do mês, sem acompanhar suas etapas.",
+          "Exigir assinatura de quem executou, sem definir critério para conferência.",
+          "Relacionar etapa, risco, responsável, evidência mínima e frequência de conferência."
         ],
         "answer_index": 3,
         "explanation": "O controle é útil quando liga a etapa ao risco, define execução e deixa uma evidência que outra pessoa pode conferir em frequência adequada. Quantidade de registros, sozinha, não garante controle."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 3,
@@ -53,14 +77,26 @@
       "quiz": {
         "question": "Uma pequena empresa identifica dependência de um fornecedor, mas não possui histórico suficiente para estimar a chance de interrupção. Qual é a resposta mais adequada?",
         "options": [
-          "Registrar a dependência como fato, tratar a chance como hipótese e criar um sinal, uma mitigação proporcional e uma data de revisão.",
-          "Classificar imediatamente o risco como alto e contratar uma solução cara para eliminá-lo.",
-          "Ignorar o risco até ocorrer um atraso, pois sem probabilidade calculada não há decisão possível.",
-          "Usar uma porcentagem genérica de mercado para produzir uma pontuação objetiva."
+          "Registrar dependência como fato, tratar chance como hipótese e definir sinal, mitigação e revisão.",
+          "Classificar o risco como alto e contratar uma solução cara antes de reunir evidências.",
+          "Ignorar o risco até surgir atraso, pois sem probabilidade calculada não há decisão.",
+          "Usar porcentagem genérica de mercado para produzir uma pontuação objetiva para decisão."
         ],
         "answer_index": 0,
         "explanation": "A ausência de dados é uma incerteza a registrar, não motivo para paralisar ou simular precisão. O negócio pode acompanhar sinais e testar uma mitigação compatível enquanto busca evidências."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 4,
@@ -72,14 +108,36 @@
       "quiz": {
         "question": "Diante de uma dúvida sobre tratamento de dados e regras aplicáveis ao canal digital, qual procedimento demonstra diligência?",
         "options": [
-          "Adotar a primeira resposta encontrada em uma busca e arquivar a página.",
+          "Adotar a primeira resposta encontrada e arquivar a página consultada como referência.",
           "Pedir à IA uma conclusão definitiva e tratá-la como autorização para operar.",
-          "Formular a pergunta, registrar fatos e hipóteses, consultar fonte oficial e encaminhar a análise especializada quando necessário.",
-          "Copiar uma lista de conformidade de outra empresa, mesmo com atividade e jurisdição diferentes."
+          "Registrar fatos e hipóteses, consultar fonte oficial e buscar especialista se necessário.",
+          "Copiar uma lista de outra empresa, ignorando diferenças de atividade e jurisdição."
         ],
         "answer_index": 2,
         "explanation": "Conformidade exige perguntas verificáveis, fonte oficial, contexto e registro do que está confirmado ou pendente. Questões que demandam interpretação profissional devem ser encaminhadas com os documentos relevantes."
-      }
+      },
+      "references": [
+        {
+          "label": "Portal do Empreendedor — Quero ser MEI",
+          "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei",
+          "description": "Orientações oficiais sobre requisitos, formalização, direitos e obrigações do MEI."
+        },
+        {
+          "label": "Receita Federal — Simples Nacional e Simei",
+          "url": "https://www.gov.br/receitafederal/pt-br/portais/simples-nacional",
+          "description": "Portal oficial para opção pelo Simples Nacional, PGMEI/DASMEI e consulta de optantes do Simples Nacional e Simei."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 5,
@@ -91,14 +149,26 @@
       "quiz": {
         "question": "Qual elemento torna um plano de continuidade testável e útil durante uma interrupção plausível?",
         "options": [
-          "Uma descrição ampla de todos os desastres possíveis, sem responsáveis definidos.",
-          "Funções essenciais, gatilho, responsável, ações iniciais, comunicação, critério de retomada e teste de mesa.",
-          "A promessa de que a equipe improvisará, pois planos ficam desatualizados.",
-          "A compra antecipada de ferramentas, mesmo sem identificar dependências ou prioridades."
+          "Descrever todos os desastres possíveis, sem indicar responsáveis ou ações iniciais.",
+          "Definir funções, gatilho, responsável, ações iniciais, comunicação, critério de retomada e teste.",
+          "Confiar que a equipe improvisará, pois planos extensos ficam desatualizados.",
+          "Comprar ferramentas antecipadamente, sem mapear dependências, prioridades ou responsáveis."
         ],
         "answer_index": 1,
         "explanation": "Um plano operacional precisa orientar decisões nas primeiras horas e indicar quando retomar. Um teste de mesa revela lacunas com baixo custo antes de uma interrupção real."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 6,
@@ -110,14 +180,26 @@
       "quiz": {
         "question": "Uma operação recebe mais pedidos, mas o diagnóstico ainda varia entre atendentes e os prazos não são visíveis. Qual decisão está mais alinhada ao crescimento por maturidade?",
         "options": [
-          "Aumentar a divulgação imediatamente para aproveitar a demanda.",
-          "Adicionar várias pessoas antes de medir o fluxo, pois capacidade sempre se resolve com contratação.",
-          "Aceitar qualquer volume e corrigir reclamações apenas depois que surgirem.",
-          "Padronizar e testar o diagnóstico, medir tempo e qualidade, definir limite e só então decidir se amplia."
+          "Aumentar a divulgação para aproveitar a demanda, antes de medir a operação.",
+          "Contratar várias pessoas antes de medir o fluxo, pois capacidade exige equipe.",
+          "Aceitar qualquer volume e corrigir reclamações somente depois que surgirem na operação.",
+          "Padronizar o diagnóstico, medir tempo e qualidade, definir limite e depois ampliar."
         ],
         "answer_index": 3,
         "explanation": "Crescimento sustentável requer processo compreendido e repetível, além de limites e sinais de saturação. Um teste controlado produz evidência para avançar, pausar ou recuar."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 7,
@@ -129,14 +211,26 @@
       "quiz": {
         "question": "Qual plano de 90 dias melhor integra governança, riscos e capacidade em vez de apenas listar intenções?",
         "options": [
-          "Até três prioridades com responsáveis, marcos, indicadores, controles, riscos, dependências, critérios de decisão e revisões quinzenais.",
-          "Uma lista de todas as melhorias desejadas, ordenada pela urgência percebida da direção.",
-          "Uma meta de crescimento sem explicitar o que ficará fora ou quais limites operacionais existem.",
-          "Um calendário fixo de tarefas, mesmo que não contenha evidências esperadas nem critérios de parar."
+          "Priorizar ações com responsáveis, marcos, riscos, controles e revisões.",
+          "Listar todas as melhorias desejadas, ordenadas pela urgência percebida pela direção, sem priorização.",
+          "Definir uma meta de crescimento sem explicitar limites operacionais ou itens fora do ciclo.",
+          "Fixar um calendário de tarefas sem registrar evidências, dependências ou critérios claros para parar."
         ],
         "answer_index": 0,
         "explanation": "A integração aparece quando poucas prioridades têm dono, evidência esperada, marcos, riscos, controles, dependências e critérios de continuar ou parar. Revisões permitem ajustar o plano ao aprendizado real."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     }
   ],
   "final_assessment": {
@@ -148,5 +242,6 @@
       "Proporcionalidade e segurança: defini limites de capacidade, respostas praticáveis, continuidade e critérios de avançar ou parar sem inventar números ou tratar dúvidas regulatórias como certezas.",
       "Aplicabilidade e aprendizagem: o plano cabe na operação atual, tem marcos executáveis, revisão quinzenal, registro de hipóteses e um modo claro de ajustar ou interromper o que não funcionar."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

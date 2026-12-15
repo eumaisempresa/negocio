@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao segmentar clientes de uma oferta ativa, qual abordagem produz um mapa mais útil para orientar a próxima investigação?",
     "options": [
-      "Separar clientes apenas por idade ou tamanho, pois essas categorias são fáceis de medir.",
+      "Separar clientes por idade ou tamanho, usando categorias simples para orientar decisões gerais da oferta.",
       "Agrupar clientes por necessidades e contextos de uso semelhantes, distinguindo fatos, hipóteses e lacunas.",
-      "Escolher um cliente considerado típico e generalizar suas preferências para os demais.",
-      "Priorizar somente o segmento que reclama mais, descartando os que já têm boa experiência."
+      "Escolher um cliente típico e generalizar suas preferências, tratando-as como referência para os demais.",
+      "Priorizar o segmento que mais reclama, deixando de investigar clientes com experiência já satisfatória."
     ],
     "answer_index": 1,
     "explanation": "Segmentos úteis conectam necessidades e contextos de uso a evidências, deixando explícito o que ainda precisa ser confirmado."

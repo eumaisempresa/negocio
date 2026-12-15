@@ -1,23 +1,66 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { courseProgress } = require('../progress.js');
+const {
+  BOOK_MIN_CHARS,
+  ASSESSMENT_MIN_CHARS,
+  ASSESSMENT_JUSTIFICATION_MIN_CHARS,
+  shuffleOptionOrder,
+  shuffleQuizOptions,
+  isValidOptionOrder,
+  courseProgress,
+} = require('../progress.js');
 
 const course = {
   course_id: 'curso-01',
-  modules: Array.from({ length: 7 }, (_, i) => ({ number: i + 1 })),
+  modules: Array.from({ length: 7 }, (_, index) => ({ number: index + 1 })),
+  final_assessment: { rubric: ['Critério 1', 'Critério 2', 'Critério 3'] },
 };
 
 function fullState() {
   return {
-    modules: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(i + 1), { passed: true }])) },
-    books: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(i + 1), `Registro ${i + 1}`])) },
-    assessments: { 'curso-01': { completed: true } },
+    modules: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, index) => [String(index + 1), { passed: true }])) },
+    books: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, index) => [String(index + 1), 'x'.repeat(BOOK_MIN_CHARS)])) },
+    assessments: { 'curso-01': {
+      text: 'x'.repeat(ASSESSMENT_MIN_CHARS),
+      justification: 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS),
+      rubric: { '0': true, '1': true, '2': true },
+      completed: true,
+    } },
   };
 }
 
-test('certificado só é liberado após 7 testes, 7 respostas no Book e mini-prova', () => {
+test('certificado só é liberado após sete testes, sete Books e mini-prova escrita completa', () => {
   const result = courseProgress(course, fullState());
   assert.deepEqual(result, { modules: 7, books: 7, total: 7, assessment: true, complete: true });
+});
+
+test('resposta do Book abaixo do mínimo impede conclusão sem apagar o texto', () => {
+  const state = fullState();
+  state.books['curso-01']['4'] = 'x'.repeat(BOOK_MIN_CHARS - 1);
+  const result = courseProgress(course, state);
+  assert.equal(result.books, 6);
+  assert.equal(result.complete, false);
+  assert.equal(state.books['curso-01']['4'].length, BOOK_MIN_CHARS - 1);
+});
+
+test('mini-prova abaixo do mínimo impede conclusão mesmo com critérios marcados', () => {
+  const state = fullState();
+  state.assessments['curso-01'].text = 'x'.repeat(ASSESSMENT_MIN_CHARS - 1);
+  assert.equal(courseProgress(course, state).assessment, false);
+  assert.equal(courseProgress(course, state).complete, false);
+});
+
+test('justificativa abaixo do mínimo impede concluir a mini-prova', () => {
+  const state = fullState();
+  state.assessments['curso-01'].justification = 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS - 1);
+  assert.equal(courseProgress(course, state).assessment, false);
+  assert.equal(courseProgress(course, state).complete, false);
+});
+
+test('entrega e justificativa escritas com tamanho mínimo permitem conclusão', () => {
+  const state = fullState();
+  assert.equal(state.assessments['curso-01'].justification.length, ASSESSMENT_JUSTIFICATION_MIN_CHARS);
+  assert.equal(courseProgress(course, state).complete, true);
 });
 
 test('um teste pendente impede a conclusão', () => {
@@ -26,23 +69,33 @@ test('um teste pendente impede a conclusão', () => {
   assert.equal(courseProgress(course, state).complete, false);
 });
 
-test('uma resposta vazia no Book impede a conclusão', () => {
+test('rubrica incompleta impede a mini-prova concluída', () => {
   const state = fullState();
-  state.books['curso-01']['4'] = '   ';
-  const result = courseProgress(course, state);
-  assert.equal(result.books, 6);
-  assert.equal(result.complete, false);
+  state.assessments['curso-01'].rubric['1'] = false;
+  assert.equal(courseProgress(course, state).assessment, false);
 });
 
-test('mini-prova não concluída impede a conclusão', () => {
+test('dados antigos são preservados, mas não contam sem evidência mínima', () => {
   const state = fullState();
-  state.assessments['curso-01'].completed = false;
-  assert.equal(courseProgress(course, state).complete, false);
+  state.assessments['curso-01'] = { completed: true, text: 'rascunho antigo' };
+  assert.equal(courseProgress(course, state).assessment, false);
+  assert.equal(state.assessments['curso-01'].text, 'rascunho antigo');
 });
 
-test('estado vazio não libera certificado', () => {
-  const result = courseProgress(course, {});
-  assert.equal(result.complete, false);
-  assert.equal(result.modules, 0);
-  assert.equal(result.books, 0);
+test('embaralhamento produz uma permutação válida', () => {
+  const order = shuffleOptionOrder(4, () => 0);
+  assert.deepEqual(order, [1, 2, 3, 0]);
+  assert.equal(isValidOptionOrder(order, 4), true);
+  assert.equal(isValidOptionOrder([0, 0, 2, 3], 4), false);
+});
+
+test('embaralhamento mantém cada alternativa associada ao seu índice original', () => {
+  const original = ['A', 'B', 'C', 'D'];
+  const shuffled = shuffleQuizOptions(original, () => 0);
+  assert.deepEqual(shuffled, [
+    { text: 'B', originalIndex: 1 },
+    { text: 'C', originalIndex: 2 },
+    { text: 'D', originalIndex: 3 },
+    { text: 'A', originalIndex: 0 },
+  ]);
 });

@@ -15,10 +15,10 @@
       "quiz": {
         "question": "Ao mapear um negócio ativo como sistema, qual registro melhor separa observação de interpretação?",
         "options": [
-          "A equipe é desorganizada, então o problema está no treinamento.",
-          "O atendimento é ruim porque os clientes parecem impacientes.",
-          "Há 18 pedidos aguardando na fila às 14h, conforme o registro de hoje.",
-          "A operação deveria adotar um novo sistema imediatamente."
+          "A equipe parece desorganizada, então o problema deve estar no treinamento.",
+          "Os clientes parecem impacientes, então o atendimento provavelmente é ruim.",
+          "O registro mostra 18 pedidos aguardando na fila às 14h.",
+          "A operação precisa adotar um sistema novo para resolver a situação."
         ],
         "answer_index": 2,
         "explanation": "A terceira alternativa descreve um fato observável, com quantidade, horário e fonte implícita, sem transformar a observação em causa ou solução."
@@ -34,10 +34,10 @@
       "quiz": {
         "question": "Uma queda nas vendas foi percebida, mas ainda há pouca informação. Qual é a postura mais adequada no diagnóstico 360°?",
         "options": [
-          "Registrar fatos, hipóteses, evidências e lacunas nas seis dimensões antes de prescrever uma solução.",
-          "Escolher a ferramenta de divulgação mais popular e medir apenas as vendas depois.",
-          "Concluir que a equipe é a causa porque o atendimento é uma das dimensões.",
-          "Descartar os dados financeiros e investigar somente a percepção de clientes."
+          "Registrar fatos, hipóteses, evidências e lacunas nas seis dimensões antes de agir.",
+          "Escolher a ferramenta de divulgação mais popular e acompanhar somente as vendas depois.",
+          "Concluir que a equipe é a causa porque o atendimento integra as seis dimensões.",
+          "Deixar os dados financeiros de lado e investigar apenas a percepção dos clientes."
         ],
         "answer_index": 0,
         "explanation": "O diagnóstico 360° evita prescrição precoce: organiza o que se sabe, o que se supõe e o que falta verificar em proposta de valor, clientes, operação, equipe, finanças e dados."
@@ -53,10 +53,10 @@
       "quiz": {
         "question": "Por que as interfaces da cadeia de valor merecem atenção especial?",
         "options": [
-          "Porque toda interface é necessariamente uma atividade que agrega valor ao cliente.",
-          "Porque mapear interfaces permite eliminar todos os responsáveis intermediários.",
-          "Porque uma interface só importa quando envolve um sistema digital.",
-          "Porque nas passagens entre pessoas, funções ou sistemas podem ocorrer perdas de informação, esperas e retrabalho."
+          "Porque toda interface representa uma atividade que agrega valor diretamente ao cliente.",
+          "Porque mapear interfaces permite retirar os responsáveis intermediários do processo.",
+          "Porque uma interface só merece atenção quando envolve algum sistema digital.",
+          "Porque nas passagens entre pessoas, funções ou sistemas surgem perdas, esperas e retrabalho."
         ],
         "answer_index": 3,
         "explanation": "Interfaces são pontos de passagem; nelas entradas podem chegar incompletas ou tarde, gerando espera, retrabalho e perda de continuidade no fluxo."
@@ -72,10 +72,10 @@
       "quiz": {
         "question": "Qual linha de base oferece a evidência mais útil para comparar a operação ao longo do tempo?",
         "options": [
-          "Entregamos bem e quase nunca atrasamos.",
-          "12 entregas no prazo em 20, na planilha de abril, com a limitação de não registrar cancelamentos.",
-          "A meta ideal seria entregar 100% no prazo, mesmo sem dados atuais.",
-          "A estimativa da equipe é que cerca de 60% das entregas chegam no prazo."
+          "Entregamos bem e quase nunca atrasamos, segundo a percepção geral da equipe.",
+          "12 entregas no prazo em 20, na planilha de abril, com cancelamentos não registrados.",
+          "A meta ideal é entregar 100% no prazo, mesmo sem dados atuais disponíveis.",
+          "A equipe estima que cerca de 60% das entregas chegam no prazo."
         ],
         "answer_index": 1,
         "explanation": "A segunda opção define numerador, denominador, período e fonte, além de declarar uma limitação; isso torna a comparação mais auditável sem inventar dados."
@@ -92,8 +92,8 @@
         "question": "Como interpretar corretamente o fato de clientes elogiarem o prazo enquanto a equipe relata horas extras para cumpri-lo?",
         "options": [
           "Como prova de que a equipe é ineficiente e precisa ser substituída.",
-          "Como opinião contraditória que deve ser descartada até surgir uma média estatística.",
-          "Como uma divergência relevante, que indica uma tensão a investigar sem atribuir culpa automaticamente.",
+          "Como opinião contraditória, descartada até surgir uma média estatística confiável.",
+          "Como divergência relevante, que indica uma tensão a investigar sem atribuir culpa.",
           "Como confirmação de que o prazo é o único indicador necessário."
         ],
         "answer_index": 2,
@@ -110,10 +110,10 @@
       "quiz": {
         "question": "Qual ação testa melhor uma hipótese de gargalo antes de uma mudança ampla?",
         "options": [
-          "Comprar um sistema novo para resolver qualquer possível causa.",
-          "Contratar mais pessoas para a área mais visível, sem observar o fluxo.",
-          "Padronizar definitivamente o processo antes de medir o efeito.",
-          "Acompanhar uma amostra de casos, medir tempos e verificar se a dependência apontada aparece de forma consistente."
+          "Comprar sistema novo para cobrir qualquer causa possível do diagnóstico.",
+          "Contratar pessoas para a área mais visível, sem observar o fluxo completo.",
+          "Padronizar o processo antes de medir qualquer efeito da mudança.",
+          "Acompanhar uma amostra, medir tempos e verificar a dependência de modo consistente."
         ],
         "answer_index": 3,
         "explanation": "Observar uma amostra e medir o fluxo é um teste pequeno e reversível que pode confirmar ou enfraquecer a hipótese antes de comprometer a operação com uma mudança ampla."
@@ -129,10 +129,10 @@
       "quiz": {
         "question": "Ao priorizar ações de gestão, qual combinação justifica melhor um próximo passo?",
         "options": [
-          "Impacto esperado no gargalo, esforço, risco e qualidade da evidência, com dependências e revisão registradas.",
-          "A ação mais moderna, independentemente da evidência e da capacidade da equipe.",
-          "A ação mais barata, mesmo que não tenha relação com o gargalo.",
-          "A ação que promete maior resultado, sem registrar responsável ou data de revisão."
+          "Impacto no gargalo, esforço, risco e evidência, com dependências e revisão registradas.",
+          "A ação mais moderna, mesmo sem evidência suficiente ou capacidade da equipe.",
+          "A ação mais barata, mesmo sem relação direta com o gargalo atual.",
+          "A ação que promete maior resultado, sem responsável ou data de revisão."
         ],
         "answer_index": 0,
         "explanation": "Priorizar exige comparar impacto, esforço, risco e evidência no contexto real, além de explicitar dependências, responsável e quando a decisão será revisada."
@@ -148,5 +148,6 @@
       "Integração diagnóstica: conecta fluxo, interfaces, indicadores, escutas e dependências a uma hipótese de gargalo plausível, indicando um teste de confirmação de baixo risco.",
       "Decisão aplicável: apresenta backlog ordenado por impacto, esforço, risco e evidência, com responsável, próximo passo e revisão definidos para a continuidade da operação."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

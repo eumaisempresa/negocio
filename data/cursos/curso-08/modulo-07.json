@@ -8,10 +8,10 @@
   "quiz": {
     "question": "A equipe relata cansaço e atrasos, mas a liderança quer lançar uma campanha motivacional. Qual primeiro passo é mais responsável?",
     "options": [
-      "Tratar os relatos como falta de engajamento individual e aumentar a cobrança",
-      "Escolher um indicador de entusiasmo e usá-lo como diagnóstico definitivo",
-      "Prometer benefícios futuros para compensar a sobrecarga atual",
-      "Examinar sinais do trabalho, ouvir a equipe sobre carga e obstáculos e testar uma ação pequena com revisão"
+      "Tratar os relatos como falta de engajamento individual e aumentar a cobrança por resultados imediatos",
+      "Escolher um indicador de entusiasmo e usá-lo como diagnóstico definitivo da equipe inteira",
+      "Prometer benefícios futuros para compensar a sobrecarga atual e manter o ritmo operacional",
+      "Examinar sinais, ouvir equipe sobre carga e obstáculos e testar ação pequena com revisão posterior"
     ],
     "answer_index": 3,
     "explanation": "Engajamento sustentável depende também de condições de execução. Sinais são evidências parciais; é preciso investigar contexto, ouvir pessoas e revisar uma intervenção concreta."

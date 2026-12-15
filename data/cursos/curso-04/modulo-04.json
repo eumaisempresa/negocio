@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual é o melhor ponto de partida para um sistema editorial enxuto?",
     "options": [
-      "Copiar tendências de conteúdo, independentemente das dúvidas dos clientes.",
-      "Escolher o formato mais sofisticado disponível e publicar diariamente.",
-      "Reunir perguntas e objeções reais, agrupá-las em temas e conectá-las a uma oferta e a um próximo passo.",
-      "Produzir apenas conteúdo de alcance, sem relação com atendimento ou decisão de compra."
+      "Pressionar a pessoa a comprar para obter resposta imediata",
+      "Fazer perguntas abertas, pedir consentimento e separar falas de comportamentos",
+      "Explicar a resposta esperada antes de iniciar a pergunta",
+      "Registrar apenas elogios para proteger a proposta inicial"
     ],
     "answer_index": 2,
     "explanation": "Perguntas reais revelam necessidades e permitem criar conteúdo útil, sustentável e ligado ao posicionamento e às metas do negócio."

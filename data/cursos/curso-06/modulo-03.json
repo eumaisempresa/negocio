@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Ao comparar ofertas, qual cálculo apoia melhor uma decisão sobre contribuição antes das despesas comuns da estrutura?",
     "options": [
-      "Faturamento total menos qualquer gasto do negócio, sem distinguir sua natureza.",
-      "Receita da oferta menos os custos diretamente atribuíveis, deixando premissas e rateios visíveis.",
-      "Preço praticado menos o aluguel, mesmo que o aluguel não varie com a oferta.",
-      "Número de unidades vendidas, sem considerar custos ou perdas."
+      "Subtrair todo gasto do negócio do faturamento, sem distinguir sua natureza.",
+      "Comparar receita e custos diretamente atribuíveis, mantendo premissas e rateios visíveis.",
+      "Subtrair o aluguel do preço, mesmo sem ligação com a oferta.",
+      "Usar unidades vendidas como medida, ignorando custos, perdas e receita."
     ],
     "answer_index": 1,
     "explanation": "A margem de contribuição relaciona a receita da oferta aos custos diretamente ligados à entrega. Despesas comuns e incertezas são tratadas separadamente."
   },
+  "references": [
+    {
+      "label": "Banco Central — Caderno de Educação Financeira",
+      "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+      "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+    },
+    {
+      "label": "Sebrae — Gestão financeira para pequenos negócios",
+      "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+      "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+    }
+  ],
   "course_id": "curso-06",
   "course_title": "Finanças, Caixa e Rentabilidade"
 }

@@ -8,9 +8,9 @@
   "quiz": {
     "question": "Após uma semana atípica, um indicador piora e a equipe considera redesenhar toda a estratégia. Qual resposta demonstra boa revisão estratégica?",
     "options": [
-      "Ignorar o indicador para preservar o plano original.",
-      "Mudar imediatamente todas as ofertas e canais para mostrar reação rápida.",
-      "Escolher a alternativa mais popular entre concorrentes e adotá-la sem análise.",
+      "Ignorar o indicador por enquanto, preservando o plano original até que surjam dados mais estáveis.",
+      "Mudar imediatamente todas as ofertas e canais para demonstrar reação rápida, sem investigar causas ou contexto.",
+      "Escolher a alternativa mais popular entre concorrentes e adotá-la sem analisar evidências, capacidade ou contexto.",
       "Reunir evidências do ciclo, separar possíveis causas e decidir proporcionalmente entre manter, ajustar, interromper ou testar."
     ],
     "answer_index": 3,

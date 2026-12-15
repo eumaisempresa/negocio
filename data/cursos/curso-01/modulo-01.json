@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao mapear um negócio ativo como sistema, qual registro melhor separa observação de interpretação?",
     "options": [
-      "A equipe é desorganizada, então o problema está no treinamento.",
-      "O atendimento é ruim porque os clientes parecem impacientes.",
-      "Há 18 pedidos aguardando na fila às 14h, conforme o registro de hoje.",
-      "A operação deveria adotar um novo sistema imediatamente."
+      "A equipe parece desorganizada, então o problema deve estar no treinamento.",
+      "Os clientes parecem impacientes, então o atendimento provavelmente é ruim.",
+      "O registro mostra 18 pedidos aguardando na fila às 14h.",
+      "A operação precisa adotar um sistema novo para resolver a situação."
     ],
     "answer_index": 2,
     "explanation": "A terceira alternativa descreve um fato observável, com quantidade, horário e fonte implícita, sem transformar a observação em causa ou solução."

@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Em uma conversa sobre um erro no atendimento, qual formulação favorece feedback e coaching baseados em fatos?",
     "options": [
-      "Você é desorganizado e precisa demonstrar mais comprometimento",
-      "Todos já perceberam que você não tem perfil para atender",
-      "Às 15h, o procedimento não foi consultado, a informação faltou ao cliente; como você entendeu a situação e que acordo testaremos até sexta?",
-      "Se isso acontecer novamente, a única solução será aumentar a cobrança"
+      "Você é desorganizado e precisa demonstrar mais comprometimento nos próximos atendimentos ao cliente",
+      "Todos já perceberam que você não tem perfil adequado para atender clientes neste negócio",
+      "Às 15h, faltou informação ao cliente; como entendeu o ocorrido e que acordo testaremos até sexta?",
+      "Se isso acontecer novamente, a solução será aumentar a cobrança e acompanhar cada atendimento de perto"
     ],
     "answer_index": 2,
     "explanation": "A formulação descreve situação e impacto observáveis, abre espaço para escuta e propõe um próximo acordo verificável, sem transformar o fato em rótulo pessoal."

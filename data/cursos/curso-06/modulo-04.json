@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Uma oferta tem margem maior, mas consome quase toda a capacidade da equipe e exige muito retrabalho. Qual é a melhor próxima decisão?",
     "options": [
-      "Escolhê-la automaticamente, porque a maior margem sempre determina o melhor mix.",
-      "Abandoná-la imediatamente, porque qualquer retrabalho torna a oferta inviável.",
-      "Olhar somente o faturamento para evitar decisões subjetivas.",
-      "Comparar margem com capacidade, esforço, retrabalho, recebimento e demanda, e testar uma mudança controlada se fizer sentido."
+      "Escolher automaticamente, pois a maior margem define sozinha o mix.",
+      "Abandonar imediatamente, pois qualquer retrabalho já torna a oferta inviável.",
+      "Considerar somente o faturamento, sem avaliar os demais fatores.",
+      "Comparar margem, capacidade, esforço, retrabalho, recebimento e demanda antes de testar."
     ],
     "answer_index": 3,
     "explanation": "Rentabilidade precisa ser lida junto com capacidade e qualidade da entrega. Comparação contextual e teste controlado reduzem o risco de decidir por um único indicador."
   },
+  "references": [
+    {
+      "label": "Banco Central — Caderno de Educação Financeira",
+      "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+      "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+    },
+    {
+      "label": "Sebrae — Gestão financeira para pequenos negócios",
+      "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+      "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+    }
+  ],
   "course_id": "curso-06",
   "course_title": "Finanças, Caixa e Rentabilidade"
 }

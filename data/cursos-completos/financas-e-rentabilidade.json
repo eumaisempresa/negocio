@@ -15,14 +15,26 @@
       "quiz": {
         "question": "Uma empresa vende parcelado e paga fornecedores à vista. Qual leitura ajuda melhor a explicar por que o saldo disponível caiu mesmo com vendas estáveis?",
         "options": [
-          "Comparar recebimentos e pagamentos por data, separando-os das vendas registradas e dos compromissos futuros.",
-          "Considerar todo o valor vendido como caixa já disponível.",
-          "Concluir que a margem é positiva e, portanto, não há risco financeiro.",
-          "Substituir os registros por uma estimativa baseada na memória da equipe."
+          "Comparar recebimentos e pagamentos por data, separando vendas e compromissos futuros.",
+          "Tratar toda venda registrada como caixa disponível naquele mesmo período.",
+          "Concluir que margem positiva elimina qualquer risco financeiro imediato.",
+          "Substituir registros conferidos por estimativas baseadas apenas na memória."
         ],
         "answer_index": 0,
         "explanation": "Vendas e caixa seguem momentos diferentes. Comparar as datas de recebimentos, pagamentos e compromissos revela o descompasso de liquidez."
-      }
+      },
+      "references": [
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     },
     {
       "number": 2,
@@ -34,14 +46,31 @@
       "quiz": {
         "question": "Qual prática torna uma projeção de fluxo de caixa mais útil para decidir sobre um compromisso próximo?",
         "options": [
-          "Projetar apenas o saldo de hoje, pois previsões sempre são incertas.",
-          "Misturar entradas confirmadas e possíveis sem indicar a diferença.",
-          "Separar entradas e saídas por data, fonte e grau de certeza, atualizando a projeção quando surgirem mudanças.",
+          "Projetar somente o saldo atual, pois previsões sempre serão incertas.",
+          "Misturar entradas confirmadas e possíveis sem indicar suas diferenças.",
+          "Separar entradas e saídas por data, fonte e certeza, atualizando mudanças.",
           "Assumir que todo recebimento ocorrerá na data originalmente combinada."
         ],
         "answer_index": 2,
         "explanation": "Uma projeção útil explicita datas, fontes e incertezas. Assim, é possível antecipar períodos de pressão e revisar decisões quando as premissas mudam."
-      }
+      },
+      "references": [
+        {
+          "label": "Sebrae-SP — Como controlar o fluxo de caixa",
+          "url": "https://sp.loja.sebrae.com.br/como-controlar-o-fluxo-de-caixa-1-2151",
+          "description": "Material do Sebrae para pequenos negócios sobre entradas, saídas, acompanhamento e projeções de caixa."
+        },
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     },
     {
       "number": 3,
@@ -53,14 +82,26 @@
       "quiz": {
         "question": "Ao comparar ofertas, qual cálculo apoia melhor uma decisão sobre contribuição antes das despesas comuns da estrutura?",
         "options": [
-          "Faturamento total menos qualquer gasto do negócio, sem distinguir sua natureza.",
-          "Receita da oferta menos os custos diretamente atribuíveis, deixando premissas e rateios visíveis.",
-          "Preço praticado menos o aluguel, mesmo que o aluguel não varie com a oferta.",
-          "Número de unidades vendidas, sem considerar custos ou perdas."
+          "Subtrair todo gasto do negócio do faturamento, sem distinguir sua natureza.",
+          "Comparar receita e custos diretamente atribuíveis, mantendo premissas e rateios visíveis.",
+          "Subtrair o aluguel do preço, mesmo sem ligação com a oferta.",
+          "Usar unidades vendidas como medida, ignorando custos, perdas e receita."
         ],
         "answer_index": 1,
         "explanation": "A margem de contribuição relaciona a receita da oferta aos custos diretamente ligados à entrega. Despesas comuns e incertezas são tratadas separadamente."
-      }
+      },
+      "references": [
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     },
     {
       "number": 4,
@@ -72,14 +113,26 @@
       "quiz": {
         "question": "Uma oferta tem margem maior, mas consome quase toda a capacidade da equipe e exige muito retrabalho. Qual é a melhor próxima decisão?",
         "options": [
-          "Escolhê-la automaticamente, porque a maior margem sempre determina o melhor mix.",
-          "Abandoná-la imediatamente, porque qualquer retrabalho torna a oferta inviável.",
-          "Olhar somente o faturamento para evitar decisões subjetivas.",
-          "Comparar margem com capacidade, esforço, retrabalho, recebimento e demanda, e testar uma mudança controlada se fizer sentido."
+          "Escolher automaticamente, pois a maior margem define sozinha o mix.",
+          "Abandonar imediatamente, pois qualquer retrabalho já torna a oferta inviável.",
+          "Considerar somente o faturamento, sem avaliar os demais fatores.",
+          "Comparar margem, capacidade, esforço, retrabalho, recebimento e demanda antes de testar."
         ],
         "answer_index": 3,
         "explanation": "Rentabilidade precisa ser lida junto com capacidade e qualidade da entrega. Comparação contextual e teste controlado reduzem o risco de decidir por um único indicador."
-      }
+      },
+      "references": [
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     },
     {
       "number": 5,
@@ -91,14 +144,26 @@
       "quiz": {
         "question": "O que diferencia um orçamento operacional útil de uma lista fixa de cortes?",
         "options": [
-          "Relacionar gastos a finalidade, responsável, prioridade e comparação entre previsto e realizado.",
-          "Cortar todos os gastos variáveis, independentemente do efeito na operação.",
-          "Registrar apenas o total mensal, sem explicar diferenças.",
-          "Delegar a classificação à IA e aceitar suas categorias sem conferência."
+          "Ligar cada gasto à finalidade, responsável, prioridade e ao realizado.",
+          "Cortar gastos variáveis sem avaliar impactos na operação.",
+          "Registrar apenas o total mensal, sem explicar suas diferenças principais.",
+          "Delegar a classificação à IA, sem conferência humana das categorias."
         ],
         "answer_index": 0,
         "explanation": "O orçamento orienta recursos e corrige a rota. Finalidade, responsabilidade e análise das variações ajudam a proteger o que sustenta a operação."
-      }
+      },
+      "references": [
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência introdutória do Banco Central sobre orçamento, registro e acompanhamento financeiro pessoal/familiar; use como complemento, não como regra contábil empresarial."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     },
     {
       "number": 6,
@@ -110,14 +175,26 @@
       "quiz": {
         "question": "Qual é a função mais adequada de cenários financeiros diante de uma decisão incerta?",
         "options": [
-          "Produzir uma previsão exata para eliminar a necessidade de revisão.",
-          "Escolher o cenário favorável para justificar o investimento.",
-          "Comparar hipóteses e identificar sinais ou limites que indiquem quando revisar a decisão.",
-          "Substituir documentos e histórico por números inventados para completar a tabela."
+          "Produzir previsão exata para eliminar qualquer necessidade de revisão.",
+          "Escolher o cenário favorável para justificar o investimento planejado.",
+          "Comparar hipóteses e identificar sinais ou limites para revisar a decisão.",
+          "Substituir documentos e histórico por números inventados na tabela."
         ],
         "answer_index": 2,
         "explanation": "Cenários disciplinam o raciocínio sobre incerteza: mostram como premissas diferentes afetam caixa e margem e definem gatilhos de acompanhamento."
-      }
+      },
+      "references": [
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     },
     {
       "number": 7,
@@ -129,14 +206,26 @@
       "quiz": {
         "question": "Qual conjunto transforma um indicador financeiro em instrumento de gestão, e não apenas em número acompanhado?",
         "options": [
-          "Um número publicado sem definição, fonte ou responsável.",
+          "Publicar um número sem definição, fonte ou responsável pela análise.",
           "Definição, fonte, responsável, frequência, limite de atenção e resposta prevista.",
-          "Muitos indicadores, mesmo que ninguém tenha tempo de revisá-los.",
-          "Um painel automatizado que dispense validação humana."
+          "Usar muitos indicadores, mesmo sem tempo disponível para revisá-los.",
+          "Adotar painel automatizado que dispense validação humana e contexto."
         ],
         "answer_index": 1,
         "explanation": "O indicador ganha utilidade quando interpretação e ação estão combinadas com fonte, frequência e responsabilidade. A validação humana preserva o contexto."
-      }
+      },
+      "references": [
+        {
+          "label": "Banco Central — Caderno de Educação Financeira",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+        },
+        {
+          "label": "Sebrae — Gestão financeira para pequenos negócios",
+          "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+          "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+        }
+      ]
     }
   ],
   "final_assessment": {
@@ -148,5 +237,6 @@
       "Qualidade da decisão: apresenta ação de gestão coerente com os dados, compara riscos e cenários, define indicador ou gatilho e preserva alternativa reversível.",
       "Execução e continuidade: entrega rotina viável com responsáveis, frequência, proteção das informações e data de revisão, incluindo perguntas para fontes oficiais ou apoio profissional quando necessário."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

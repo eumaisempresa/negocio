@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Diante de uma objeção de preço, qual é o primeiro movimento mais responsável?",
     "options": [
-      "Investigar qual resultado, risco ou condição está por trás da preocupação antes de conceder desconto.",
-      "Reduzir o preço imediatamente para impedir que a conversa termine.",
-      "Comparar a proposta com um concorrente desconhecido para vencer a objeção.",
-      "Criar urgência artificial e limitar o tempo de decisão."
+      "Investigar resultado, risco ou condição por trás da preocupação antes de conceder desconto.",
+      "Reduzir o preço imediatamente para evitar que a conversa termine sem acordo.",
+      "Comparar a proposta com concorrente desconhecido para responder rapidamente à objeção apresentada.",
+      "Criar urgência artificial e limitar o tempo disponível para a decisão do cliente."
     ],
     "answer_index": 0,
     "explanation": "A objeção pode ser sobre valor, risco, prioridade ou decisão. Investigar permite ajustar escopo ou esclarecer evidências sem prometer nem conceder automaticamente."

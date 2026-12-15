@@ -8,14 +8,31 @@
   "quiz": {
     "question": "Uma equipe quer acompanhar “vendas do mês”, mas conta pedidos, pagamentos e notas. Qual é o primeiro passo para tornar o indicador confiável?",
     "options": [
-      "Escolher o maior número.",
-      "Criar um gráfico com as três medidas sem definir diferenças.",
-      "Definir a pergunta, o conceito medido e o que entra ou fica fora antes de comparar.",
-      "Aumentar a frequência sem identificar a fonte."
+      "Escolher a medida com maior valor numérico, sem definir o conceito.",
+      "Exibir as três medidas juntas, sem explicar suas diferenças e usos.",
+      "Definir pergunta, conceito medido e critérios de inclusão antes de comparar.",
+      "Aumentar a frequência de coleta sem confirmar fonte, período e unidade."
     ],
     "answer_index": 2,
     "explanation": "Um indicador só é comparável quando definição, regra, período e fonte estão claros. As três medidas podem ser válidas, mas respondem a perguntas diferentes."
   },
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

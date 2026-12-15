@@ -8,14 +8,26 @@
   "quiz": {
     "question": "Qual prática torna uma decisão recorrente mais rastreável sem criar burocracia desproporcional?",
     "options": [
-      "Concentrar todas as decisões na pessoa proprietária para evitar divergências.",
-      "Registrar responsável, limite, informação usada, alternativa considerada e data de revisão.",
-      "Criar uma reunião fixa para aprovar qualquer decisão, independentemente do impacto.",
-      "Delegar a decisão e dispensar registros quando a pessoa responsável tiver experiência."
+      "Concentrar todas as decisões na pessoa proprietária para reduzir divergências.",
+      "Registrar responsável, limite, informação, alternativa e data de revisão.",
+      "Exigir reunião fixa para aprovar qualquer decisão, mesmo de baixo impacto.",
+      "Delegar a decisão e dispensar registros quando houver experiência comprovada."
     ],
     "answer_index": 1,
     "explanation": "Uma decisão rastreável combina autoridade e limite com contexto, responsável e revisão. Isso preserva agilidade e permite aprender ou corrigir sem depender apenas da memória ou da hierarquia."
   },
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

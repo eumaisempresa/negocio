@@ -8,9 +8,9 @@
   "quiz": {
     "question": "Quando uma oportunidade de expansão no pós-venda é mais saudável?",
     "options": [
-      "Quando há uma lista de produtos adicionais, mesmo sem contato recente com o cliente.",
-      "Quando uma necessidade observada foi confirmada e existe capacidade de entregar sem comprometer a qualidade.",
-      "Quando a equipe precisa atingir a meta e o cliente ainda não concluiu a entrega atual.",
+      "Quando existe uma lista de produtos adicionais, mesmo sem contato recente com o cliente.",
+      "Quando a necessidade observada foi confirmada e há capacidade de entrega sem comprometer qualidade.",
+      "Quando a equipe precisa da meta e o cliente ainda não concluiu a entrega atual.",
       "Quando uma mensagem genérica pode ser enviada para toda a base ao mesmo tempo."
     ],
     "answer_index": 1,

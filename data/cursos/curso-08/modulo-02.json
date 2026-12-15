@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao planejar a próxima semana, a soma das entregas supera o tempo disponível e há interrupções frequentes. Qual decisão é mais consistente com o planejamento de capacidade?",
     "options": [
-      "Preencher toda a agenda e compensar o excesso com horas extras não planejadas",
-      "Manter todas as prioridades, pois retirar itens reduz o compromisso da equipe",
-      "Declarar as premissas de capacidade, priorizar resultados e adiar ou simplificar itens que excedem a capacidade, reservando folga",
-      "Usar uma ferramenta digital para estimar disponibilidade sem consultar registros ou restrições"
+      "Preencher agenda semanal, manter prioridades e compensar excesso com horas extras não planejadas",
+      "Manter todas as entregas previstas, pois retirar itens sinaliza menor compromisso da equipe",
+      "Registrar a capacidade real, priorizar resultados, adiar excessos e reservar folga para interrupções",
+      "Usar ferramenta digital para estimar disponibilidade, sem consultar registros, interrupções ou restrições"
     ],
     "answer_index": 2,
     "explanation": "Planejamento realista compara demanda com capacidade e restrições, explicita hipóteses, protege alguma folga e torna visíveis os adiamentos necessários."

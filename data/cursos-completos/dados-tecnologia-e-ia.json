@@ -15,14 +15,31 @@
       "quiz": {
         "question": "Ao diagnosticar a maturidade digital de uma rotina, qual abordagem produz uma prioridade mais útil?",
         "options": [
-          "Comprar a ferramenta mais completa disponível.",
-          "Observar o fluxo real, separar fatos de hipóteses e priorizar uma lacuna proporcional ao contexto.",
-          "Classificar o negócio apenas pela quantidade de sistemas.",
-          "Substituir todos os registros manuais antes de entender as decisões."
+          "Escolher uma ferramenta completa antes de compreender a rotina real.",
+          "Observar o fluxo, separar fatos de hipóteses e priorizar uma lacuna relevante.",
+          "Classificar o negócio apenas pela quantidade de sistemas instalados e ativos.",
+          "Trocar registros manuais antes de mapear decisões, problemas e causas."
         ],
         "answer_index": 1,
         "explanation": "Maturidade depende do uso adequado no trabalho real. Observar o fluxo, separar evidência de hipótese e considerar capacidade, complexidade e risco evita soluções desproporcionais."
-      }
+      },
+      "references": [
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 2,
@@ -34,14 +51,31 @@
       "quiz": {
         "question": "Uma equipe quer acompanhar “vendas do mês”, mas conta pedidos, pagamentos e notas. Qual é o primeiro passo para tornar o indicador confiável?",
         "options": [
-          "Escolher o maior número.",
-          "Criar um gráfico com as três medidas sem definir diferenças.",
-          "Definir a pergunta, o conceito medido e o que entra ou fica fora antes de comparar.",
-          "Aumentar a frequência sem identificar a fonte."
+          "Escolher a medida com maior valor numérico, sem definir o conceito.",
+          "Exibir as três medidas juntas, sem explicar suas diferenças e usos.",
+          "Definir pergunta, conceito medido e critérios de inclusão antes de comparar.",
+          "Aumentar a frequência de coleta sem confirmar fonte, período e unidade."
         ],
         "answer_index": 2,
         "explanation": "Um indicador só é comparável quando definição, regra, período e fonte estão claros. As três medidas podem ser válidas, mas respondem a perguntas diferentes."
-      }
+      },
+      "references": [
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 3,
@@ -53,14 +87,31 @@
       "quiz": {
         "question": "Qual característica mostra que um painel está apoiando uma decisão, e não apenas exibindo dados?",
         "options": [
-          "Reunir muitos gráficos e cores.",
-          "Mostrar somente o total acumulado.",
-          "Esconder exceções para simplificar.",
-          "Partir de uma decisão concreta, informar contexto e apontar quem age e qual próximo passo é possível."
+          "Reunir gráficos variados para permitir exploração ampla dos dados.",
+          "Destacar o total acumulado para resumir o desempenho geral.",
+          "Ocultar exceções para manter uma leitura simples e rápida.",
+          "Começar pela decisão, dar contexto e indicar responsável e próximo passo."
         ],
         "answer_index": 3,
         "explanation": "Um painel útil seleciona indicadores relevantes, informa contexto e conecta a leitura a uma ação e a um responsável."
-      }
+      },
+      "references": [
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 4,
@@ -72,14 +123,31 @@
       "quiz": {
         "question": "Ao priorizar um processo para digitalização, qual conclusão é mais proporcional?",
         "options": [
-          "Escolher sempre a rotina mais estratégica.",
-          "Analisar impacto, frequência, esforço, risco e prontidão, com escopo e revisão definidos.",
-          "Automatizar integralmente qualquer processo em papel.",
-          "Presumir que tecnologia resolve responsabilidades indefinidas."
+          "Escolher a rotina mais estratégica, mesmo que rara e complexa.",
+          "Pesar impacto, frequência, esforço e dados; testar o escopo e o risco.",
+          "Automatizar todo processo em papel antes de avaliar suas causas.",
+          "Esperar que tecnologia resolva responsabilidades ainda indefinidas."
         ],
         "answer_index": 1,
         "explanation": "A priorização compara benefício, custo, risco e capacidade. Um piloto delimitado permite aprender sem presumir que tecnologia resolve causas de processo."
-      }
+      },
+      "references": [
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 5,
@@ -91,14 +159,31 @@
       "quiz": {
         "question": "Qual desenho é mais apropriado para uma automação de baixo risco com responsabilidade humana?",
         "options": [
-          "Definir gatilho, regras, exceções, registro e aprovação antes de ações sensíveis, testando casos normais e incompletos.",
-          "Alterar cadastros e enviar mensagens sem log.",
-          "Definir responsável só após um erro.",
-          "Eliminar exceções para a regra funcionar sempre."
+          "Testar uma amostra, conferir saídas, registrar erros e revisar com a equipe.",
+          "Alterar cadastros e enviar mensagens sem registrar as execuções.",
+          "Definir o responsável somente depois que ocorrer um erro.",
+          "Remover exceções para manter a regra sempre uniforme e previsível."
         ],
         "answer_index": 0,
         "explanation": "Automação segura exige fluxo explícito, exceções, logs, testes e revisão humana proporcional ao impacto."
-      }
+      },
+      "references": [
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        },
+        {
+          "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+        }
+      ]
     },
     {
       "number": 6,
@@ -110,14 +195,36 @@
       "quiz": {
         "question": "Em um experimento com IA generativa, qual prática melhor sustenta uma decisão de uso?",
         "options": [
-          "Aceitar resposta convincente.",
-          "Testar apenas um caso bem-sucedido.",
-          "Fornecer contexto sem critérios.",
-          "Testar uma amostra, conferir cada saída com fontes, registrar erros e manter revisão humana."
+          "Aceitar uma resposta convincente sem verificar suas fontes.",
+          "Testar somente um caso simples que produza resultado positivo.",
+          "Fornecer contexto à ferramenta, mas dispensar critérios de avaliação.",
+          "Testar uma amostra, conferir saídas, registrar erros e manter revisão humana."
         ],
         "answer_index": 3,
         "explanation": "A IA pode produzir conteúdo plausível e incorreto. Amostra, critérios, conferência e registro permitem avaliar benefício e limitações."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Radar Tecnológico sobre Inteligência Artificial Generativa",
+          "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-lanca-versao-ingles-rt-ingles",
+          "description": "Estudo da ANPD sobre IA generativa, riscos à privacidade e proteção de dados pessoais."
+        },
+        {
+          "label": "Lei Geral de Proteção de Dados Pessoais (LGPD)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto oficial da LGPD para consulta das regras sobre tratamento de dados pessoais."
+        },
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        }
+      ]
     },
     {
       "number": 7,
@@ -129,14 +236,36 @@
       "quiz": {
         "question": "Quando há dúvida sobre uma obrigação regulatória específica, qual conduta é mais responsável?",
         "options": [
-          "Aplicar uma regra de postagem não confirmada.",
-          "Ignorar até ocorrer incidente.",
-          "Registrar a pergunta, limitar o uso enquanto necessário e consultar fonte oficial ou profissional habilitado.",
-          "Compartilhar todas as informações para alguém responder."
+          "Aplicar uma regra encontrada em postagem, sem confirmar sua validade oficial.",
+          "Adiar a análise até surgir um incidente concreto ou cobrança externa.",
+          "Registrar a dúvida, limitar o uso e consultar fonte oficial ou profissional habilitado.",
+          "Compartilhar todas as informações para obter uma resposta rápida e completa."
         ],
         "answer_index": 2,
         "explanation": "Dúvidas de conformidade não devem ser resolvidas por suposição. Documentação, redução de exposição e consulta qualificada melhoram a governança."
-      }
+      },
+      "references": [
+        {
+          "label": "ANPD — Guia de Segurança da Informação para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-vf.pdf",
+          "description": "Guia oficial da ANPD com orientações de segurança da informação dirigidas a agentes de tratamento de pequeno porte."
+        },
+        {
+          "label": "Lei Geral de Proteção de Dados Pessoais (LGPD)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "description": "Texto legal oficial para consultar princípios e responsabilidades aplicáveis ao tratamento de dados pessoais."
+        },
+        {
+          "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+          "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+          "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+        },
+        {
+          "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+        }
+      ]
     }
   ],
   "final_assessment": {
@@ -148,5 +277,6 @@
       "Execução responsável: entreguei piloto ou experimento testável, com critérios, exceções, registro, revisão humana e limites claros.",
       "Governança e aprendizagem: identifiquei informações, acessos, responsáveis, riscos, revisão e pendências; registrei aprendizados e próximo passo verificável."
     ]
-  }
+  },
+  "estimated_workload_hours": 7
 }

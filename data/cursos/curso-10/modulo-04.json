@@ -8,14 +8,36 @@
   "quiz": {
     "question": "Diante de uma dúvida sobre tratamento de dados e regras aplicáveis ao canal digital, qual procedimento demonstra diligência?",
     "options": [
-      "Adotar a primeira resposta encontrada em uma busca e arquivar a página.",
+      "Adotar a primeira resposta encontrada e arquivar a página consultada como referência.",
       "Pedir à IA uma conclusão definitiva e tratá-la como autorização para operar.",
-      "Formular a pergunta, registrar fatos e hipóteses, consultar fonte oficial e encaminhar a análise especializada quando necessário.",
-      "Copiar uma lista de conformidade de outra empresa, mesmo com atividade e jurisdição diferentes."
+      "Registrar fatos e hipóteses, consultar fonte oficial e buscar especialista se necessário.",
+      "Copiar uma lista de outra empresa, ignorando diferenças de atividade e jurisdição."
     ],
     "answer_index": 2,
     "explanation": "Conformidade exige perguntas verificáveis, fonte oficial, contexto e registro do que está confirmado ou pendente. Questões que demandam interpretação profissional devem ser encaminhadas com os documentos relevantes."
   },
+  "references": [
+    {
+      "label": "Portal do Empreendedor — Quero ser MEI",
+      "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei",
+      "description": "Orientações oficiais sobre requisitos, formalização, direitos e obrigações do MEI."
+    },
+    {
+      "label": "Receita Federal — Simples Nacional e Simei",
+      "url": "https://www.gov.br/receitafederal/pt-br/portais/simples-nacional",
+      "description": "Portal oficial para opção pelo Simples Nacional, PGMEI/DASMEI e consulta de optantes do Simples Nacional e Simei."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ],
   "course_id": "curso-10",
   "course_title": "Governança, Riscos e Crescimento Sustentável"
 }

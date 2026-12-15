@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual abordagem qualifica melhor um contato sem transformar um perfil ou pontuação em certeza?",
     "options": [
-      "Enviar a mesma oferta a todos os contatos que se parecem com o público-alvo.",
-      "Confirmar contexto, necessidade, urgência, decisão e próximo passo em uma conversa respeitosa.",
-      "Priorizar quem respondeu mais rápido, independentemente do problema que enfrenta.",
-      "Desconsiderar recusas e insistir até obter uma reunião."
+      "Enviar a mesma oferta a contatos semelhantes, sem confirmar contexto ou necessidade.",
+      "Confirmar contexto, necessidade, urgência, decisão e próximo passo em conversa respeitosa.",
+      "Priorizar quem responde rápido, sem verificar o problema que enfrenta.",
+      "Ignorar recusas e insistir até conseguir uma reunião com o contato."
     ],
     "answer_index": 1,
     "explanation": "Qualificação transforma sinais em informação confirmada. Perguntar sobre contexto e decisão permite avançar, pausar ou encaminhar com respeito."

@@ -9,8 +9,8 @@
     "question": "Como interpretar corretamente o fato de clientes elogiarem o prazo enquanto a equipe relata horas extras para cumpri-lo?",
     "options": [
       "Como prova de que a equipe é ineficiente e precisa ser substituída.",
-      "Como opinião contraditória que deve ser descartada até surgir uma média estatística.",
-      "Como uma divergência relevante, que indica uma tensão a investigar sem atribuir culpa automaticamente.",
+      "Como opinião contraditória, descartada até surgir uma média estatística confiável.",
+      "Como divergência relevante, que indica uma tensão a investigar sem atribuir culpa.",
       "Como confirmação de que o prazo é o único indicador necessário."
     ],
     "answer_index": 2,

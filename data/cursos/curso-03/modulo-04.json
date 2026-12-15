@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual definição representa melhor um padrão de serviço aplicável a uma melhoria de experiência?",
     "options": [
-      "Uma promessa ampla de que a equipe sempre atenderá bem, sem indicar condições.",
-      "Um procedimento extenso que elimina toda variação, independentemente da capacidade do negócio.",
-      "Uma meta financeira anual para medir se a experiência foi bem desenhada.",
-      "Uma orientação observável que define situação, ação, responsável ou condição e sinal mínimo de qualidade."
+      "Uma promessa ampla de cordialidade, sem indicar condições, responsáveis ou sinais mínimos de qualidade.",
+      "Um procedimento detalhado para eliminar variações, mesmo além da capacidade atual do negócio.",
+      "Uma meta financeira anual para julgar a qualidade da experiência e sua execução.",
+      "Uma orientação observável que define situação, ação, responsável, condição e sinal mínimo de qualidade."
     ],
     "answer_index": 3,
     "explanation": "Um padrão útil transforma intenção em comportamento repetível, considerando recursos, responsáveis, exceções e um sinal observável de qualidade."

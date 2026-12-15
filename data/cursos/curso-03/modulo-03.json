@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao mapear a jornada de uma assistência técnica, por que “aguardar orçamento” deve ser considerado uma etapa própria?",
     "options": [
-      "Porque toda fila interna precisa aparecer no mapa, mesmo sem efeito para o cliente.",
-      "Porque o cliente pode vivenciar espera, incerteza e esforço nessa etapa, ainda que internamente ela pareça apenas uma fila.",
-      "Porque a etapa permite eliminar automaticamente qualquer espera do processo.",
-      "Porque somente etapas posteriores à compra influenciam a experiência."
+      "Porque toda fila interna precisa aparecer no mapa, mesmo quando não produz efeito percebido pelo cliente.",
+      "Porque o cliente pode vivenciar espera, incerteza e esforço, embora internamente pareça apenas uma fila.",
+      "Porque mapear a etapa permite eliminar automaticamente qualquer espera e reduzir todos os custos do atendimento.",
+      "Porque somente etapas posteriores à compra influenciam a experiência e a confiança do cliente final."
     ],
     "answer_index": 1,
     "explanation": "A jornada deve refletir a experiência externa; espera e incerteza podem alterar confiança e continuidade e precisam ser observadas."

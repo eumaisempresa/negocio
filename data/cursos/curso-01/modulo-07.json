@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao priorizar ações de gestão, qual combinação justifica melhor um próximo passo?",
     "options": [
-      "Impacto esperado no gargalo, esforço, risco e qualidade da evidência, com dependências e revisão registradas.",
-      "A ação mais moderna, independentemente da evidência e da capacidade da equipe.",
-      "A ação mais barata, mesmo que não tenha relação com o gargalo.",
-      "A ação que promete maior resultado, sem registrar responsável ou data de revisão."
+      "Impacto no gargalo, esforço, risco e evidência, com dependências e revisão registradas.",
+      "A ação mais moderna, mesmo sem evidência suficiente ou capacidade da equipe.",
+      "A ação mais barata, mesmo sem relação direta com o gargalo atual.",
+      "A ação que promete maior resultado, sem responsável ou data de revisão."
     ],
     "answer_index": 0,
     "explanation": "Priorizar exige comparar impacto, esforço, risco e evidência no contexto real, além de explicitar dependências, responsável e quando a decisão será revisada."

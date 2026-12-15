@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Como transformar métricas de marketing em uma decisão de otimização mais confiável?",
     "options": [
-      "Escolher a métrica mais alta e ignorar contexto e qualidade das conversas.",
-      "Mudar várias variáveis ao mesmo tempo para obter mais dados rapidamente.",
-      "Registrar hipótese, linha de base, fonte, resultado, incertezas e decidir manter, ajustar, interromper ou testar novamente.",
-      "Considerar que qualquer aumento após uma ação prova que ela causou o resultado."
+      "Escolher a métrica mais alta e ignorar contexto e origem",
+      "Mudar várias variáveis simultaneamente sem isolar aprendizados confiáveis no experimento atual",
+      "Registrar hipótese, linha de base, fonte, resultado e incertezas para decidir a ação",
+      "Considerar qualquer aumento como prova de causa, sem avaliar outros fatores"
     ],
     "answer_index": 2,
     "explanation": "Esse registro conecta dados a uma hipótese e explicita contexto e incerteza, evitando confundir correlação com causa e apoiando uma decisão revisável."

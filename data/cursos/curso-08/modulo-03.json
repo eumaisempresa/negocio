@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual evidência melhor demonstra que uma pessoa está desenvolvendo autonomia em uma função?",
     "options": [
-      "Concluiu um curso genérico sobre o tema",
-      "Diz sentir-se motivada e demonstra iniciativa em uma conversa",
-      "Recebeu uma descrição extensa da função, sem prática observada",
-      "Executou uma entrega real com qualidade definida, após prática acompanhada, e precisou de menos apoio na revisão"
+      "Concluir curso genérico sobre o tema, sem demonstrar aplicação prática na rotina diária da função",
+      "Relatar motivação e iniciativa durante conversa sobre expectativas, desafios e rotina da função",
+      "Receber descrição detalhada da função, sem realizar prática acompanhada ou revisão de entregas reais",
+      "Executar entrega real com qualidade definida, após prática acompanhada e revisão com apoio reduzido"
     ],
     "answer_index": 3,
     "explanation": "Autonomia inicial deve ser observável no trabalho real: entrega, padrão de qualidade, prática acompanhada e redução verificável da necessidade de apoio."

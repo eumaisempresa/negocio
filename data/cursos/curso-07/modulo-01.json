@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao mapear uma entrega ponta a ponta, qual prática produz um diagnóstico mais confiável para decidir melhorias?",
     "options": [
-      "Descrever apenas as tarefas da pessoa mais experiente, pois ela conhece o processo inteiro.",
+      "Descrever as tarefas da pessoa mais experiente, porque ela conhece todo o processo.",
       "Registrar etapas, esperas, responsáveis e evidências, separando fatos observados de hipóteses.",
-      "Eliminar imediatamente toda etapa que não seja percebida diretamente pelo cliente.",
-      "Escolher uma ferramenta de automação antes de investigar como o fluxo ocorre."
+      "Eliminar toda etapa não percebida pelo cliente, sem investigar sua função no fluxo.",
+      "Escolher uma automação antes de investigar como o fluxo realmente acontece."
     ],
     "answer_index": 1,
     "explanation": "O mapa deve tornar o fluxo visível sem confundir suposições com fatos; assim, esperas e oportunidades podem ser investigadas antes de qualquer mudança."

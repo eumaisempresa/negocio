@@ -8,14 +8,31 @@
   "quiz": {
     "question": "Qual prática torna uma projeção de fluxo de caixa mais útil para decidir sobre um compromisso próximo?",
     "options": [
-      "Projetar apenas o saldo de hoje, pois previsões sempre são incertas.",
-      "Misturar entradas confirmadas e possíveis sem indicar a diferença.",
-      "Separar entradas e saídas por data, fonte e grau de certeza, atualizando a projeção quando surgirem mudanças.",
+      "Projetar somente o saldo atual, pois previsões sempre serão incertas.",
+      "Misturar entradas confirmadas e possíveis sem indicar suas diferenças.",
+      "Separar entradas e saídas por data, fonte e certeza, atualizando mudanças.",
       "Assumir que todo recebimento ocorrerá na data originalmente combinada."
     ],
     "answer_index": 2,
     "explanation": "Uma projeção útil explicita datas, fontes e incertezas. Assim, é possível antecipar períodos de pressão e revisar decisões quando as premissas mudam."
   },
+  "references": [
+    {
+      "label": "Sebrae-SP — Como controlar o fluxo de caixa",
+      "url": "https://sp.loja.sebrae.com.br/como-controlar-o-fluxo-de-caixa-1-2151",
+      "description": "Material do Sebrae para pequenos negócios sobre entradas, saídas, acompanhamento e projeções de caixa."
+    },
+    {
+      "label": "Banco Central — Caderno de Educação Financeira",
+      "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+      "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+    },
+    {
+      "label": "Sebrae — Gestão financeira para pequenos negócios",
+      "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+      "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+    }
+  ],
   "course_id": "curso-06",
   "course_title": "Finanças, Caixa e Rentabilidade"
 }

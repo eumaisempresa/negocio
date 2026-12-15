@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual ação de relacionamento contínuo é mais coerente com confiança e capacidade de execução?",
     "options": [
-      "Enviar mensagens frequentes a toda a base, mesmo sem um motivo específico, para manter a marca presente.",
-      "Criar um programa complexo de benefícios antes de verificar se a equipe consegue mantê-lo.",
+      "Enviar mensagens frequentes a toda a base, mesmo sem motivo específico, para manter a marca presente.",
+      "Criar programa complexo de benefícios antes de verificar se a equipe consegue mantê-lo com consistência.",
       "Escolher um contato útil e proporcional, com finalidade, responsável e critério claro para não enviar.",
-      "Coletar o máximo de dados possível para personalizar qualquer interação futura."
+      "Coletar o máximo de dados possível para personalizar interações futuras, mesmo sem finalidade definida."
     ],
     "answer_index": 2,
     "explanation": "Relacionamento sustentável entrega valor real, respeita a capacidade do negócio e limita contatos e dados ao necessário."

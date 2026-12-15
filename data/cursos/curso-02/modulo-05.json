@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Ao priorizar o portfólio, por que não basta ordenar as ofertas pela receita bruta?",
     "options": [
-      "Porque receita nunca deve ser considerada em decisões de portfólio.",
-      "Porque uma oferta pode ter papel estratégico, como atrair ou gerar recorrência, e também consumir capacidade ou dispersar o posicionamento.",
-      "Porque toda oferta com receita alta deve ser pausada para reduzir risco.",
-      "Porque o portfólio deve conter somente ofertas novas e experimentais."
+      "Porque receita não deve ser considerada isoladamente; é preciso avaliar custos, capacidade e papel estratégico de cada oferta.",
+      "Porque uma oferta pode atrair clientes ou gerar recorrência, mas também consumir capacidade e dispersar o posicionamento.",
+      "Porque toda oferta com receita alta deve ser pausada para reduzir riscos, liberar capacidade e preservar foco.",
+      "Porque o portfólio deve conter somente ofertas novas e experimentais, evitando serviços conhecidos e pouco diferenciados."
     ],
     "answer_index": 1,
     "explanation": "O papel da oferta, sua contribuição para o posicionamento, esforço, dependências e evidência de valor precisam ser vistos em conjunto; receita isolada não mostra a coerência do modelo."

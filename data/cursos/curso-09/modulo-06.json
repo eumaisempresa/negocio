@@ -8,14 +8,36 @@
   "quiz": {
     "question": "Em um experimento com IA generativa, qual prática melhor sustenta uma decisão de uso?",
     "options": [
-      "Aceitar resposta convincente.",
-      "Testar apenas um caso bem-sucedido.",
-      "Fornecer contexto sem critérios.",
-      "Testar uma amostra, conferir cada saída com fontes, registrar erros e manter revisão humana."
+      "Aceitar uma resposta convincente sem verificar suas fontes.",
+      "Testar somente um caso simples que produza resultado positivo.",
+      "Fornecer contexto à ferramenta, mas dispensar critérios de avaliação.",
+      "Testar uma amostra, conferir saídas, registrar erros e manter revisão humana."
     ],
     "answer_index": 3,
     "explanation": "A IA pode produzir conteúdo plausível e incorreto. Amostra, critérios, conferência e registro permitem avaliar benefício e limitações."
   },
+  "references": [
+    {
+      "label": "ANPD — Radar Tecnológico sobre Inteligência Artificial Generativa",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-lanca-versao-ingles-rt-ingles",
+      "description": "Estudo da ANPD sobre IA generativa, riscos à privacidade e proteção de dados pessoais."
+    },
+    {
+      "label": "Lei Geral de Proteção de Dados Pessoais (LGPD)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto oficial da LGPD para consulta das regras sobre tratamento de dados pessoais."
+    },
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    }
+  ],
   "course_id": "curso-09",
   "course_title": "Dados, Tecnologia e IA Aplicada"
 }

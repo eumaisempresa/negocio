@@ -8,10 +8,10 @@
   "quiz": {
     "question": "Qual objetivo de marketing é mais útil para orientar uma decisão no próximo ciclo?",
     "options": [
-      "Ficar mais conhecido e vender mais.",
-      "Publicar bastante em todas as redes sociais.",
-      "Melhorar a imagem da marca de forma geral.",
-      "Até o fim do mês, gerar 12 pedidos de orçamento qualificados da oferta de manutenção, registrados no formulário de atendimento."
+      "Aumentar o reconhecimento da marca e elevar as vendas sem definir período ou indicador.",
+      "Publicar conteúdos frequentes em todas as redes, sem escolher público ou métrica.",
+      "Melhorar a imagem da marca de modo geral, sem indicar sinal ou prazo.",
+      "Até o fim do mês, gerar 12 pedidos qualificados de manutenção, registrados no formulário."
     ],
     "answer_index": 3,
     "explanation": "A quarta opção define período, sinal observável, oferta, público implícito e fonte de acompanhamento, tornando o objetivo verificável."
