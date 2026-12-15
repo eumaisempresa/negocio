@@ -273,14 +273,15 @@
       const progress = ensureObject(state, 'modules');
       const courseModules = ensureObject(progress, course.course_id);
       const old = courseModules[String(module.number)] || {};
-      courseModules[String(module.number)] = { ...old, selected, passed: old.passed === true || selected === module.quiz.answer_index };
+      const correct = selected === module.quiz.answer_index;
+      courseModules[String(module.number)] = { ...old, selected, passed: old.passed === true || correct };
       const passed = courseModules[String(module.number)].passed;
-      persist(passed ? 'Teste aprovado e progresso atualizado neste navegador.' : 'Resposta registrada. Revise e tente novamente.');
-      feedback.className = passed ? 'feedback' : 'feedback error';
-      feedback.textContent = passed ? `Resposta adequada. ${module.quiz.explanation}` : 'Ainda não. Revise a microaula, escolha outra opção e tente novamente.';
+      persist(correct ? 'Teste aprovado e progresso atualizado neste navegador.' : 'Resposta registrada. Revise e tente novamente.');
+      feedback.className = correct ? 'feedback' : 'feedback error';
+      feedback.textContent = correct ? `Resposta adequada. ${module.quiz.explanation}` : 'Ainda não. Revise a microaula, escolha outra opção e tente novamente.';
       const index = side.querySelector('.module-status');
       if (index) index.textContent = passed ? 'Módulo concluído' : 'Teste pendente';
-      if (passed) checked.focus();
+      if (correct) checked.focus();
     });
     const submit = form.querySelector('button');
     submit.type = 'submit';
@@ -386,8 +387,10 @@
     const saved = state.assessments[course.course_id] || {};
     panel.appendChild(textAreaField('Sua entrega', saved.text || '', 'Descreva o artefato, a decisão, o teste ou o plano que produziu. Inclua contexto suficiente para você retomar depois.', (value) => {
       const assessment = ensureObject(state, 'assessments');
-      assessment[course.course_id] = { ...assessment[course.course_id], text: value };
+      assessment[course.course_id] = { ...assessment[course.course_id], text: value, completed: false };
       persist();
+      status.textContent = 'Mini-prova alterada. Revise a entrega e os critérios e conclua novamente.';
+      finish.textContent = 'Concluir mini-prova';
     }, `assessment-${course.course_id}`));
     panel.appendChild(el('h3', '', 'Revise sua entrega'));
     panel.appendChild(el('p', '', 'Marque os critérios que sua entrega atende. Você pode voltar, editar e revisar a mini-prova.'));
@@ -402,7 +405,10 @@
         if (!assessment[course.course_id]) assessment[course.course_id] = { text: '', rubric: {}, completed: false };
         if (!assessment[course.course_id].rubric) assessment[course.course_id].rubric = {};
         assessment[course.course_id].rubric[String(index)] = input.checked;
+        assessment[course.course_id].completed = false;
         persist();
+        status.textContent = 'Mini-prova alterada. Revise a entrega e os critérios e conclua novamente.';
+        finish.textContent = 'Concluir mini-prova';
       });
       label.append(input, el('span', '', criterion));
       rubric.appendChild(label);
@@ -594,6 +600,18 @@
     state = emptyState();
     saveStatus.textContent = 'Seus dados locais foram apagados.';
     render();
+  });
+
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('#app textarea, #app input[type="text"]').forEach((field) => {
+      const mirror = el('div', 'print-value', field.value || ' ');
+      field.insertAdjacentElement('afterend', mirror);
+      field.classList.add('print-value-source');
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    document.querySelectorAll('.print-value').forEach((element) => element.remove());
+    document.querySelectorAll('.print-value-source').forEach((field) => field.classList.remove('print-value-source'));
   });
 
   window.addEventListener('hashchange', render);
