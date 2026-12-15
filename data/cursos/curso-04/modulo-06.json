@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Campanhas, orçamento e jornada de aquisição",
+  "outcome": "Desenhar uma campanha proporcional, com orçamento controlado, etapas da jornada, critérios de pausa e registro de aprendizados.",
+  "lesson": "Campanha é um esforço coordenado para um objetivo e período definidos; não é simplesmente impulsionar uma publicação. Desenhe a jornada como sequência: descoberta do problema, consideração da oferta, ação de contato ou compra, atendimento e continuidade. Em cada etapa, mantenha a mesma promessa, adapte a prova e reduza fricções. O orçamento deve partir da capacidade financeira e operacional real, além de incluir o tempo da equipe e os custos já existentes, sem presumir retorno. Quando houver mídia paga, comece com um valor que possa ser tratado como experimento, defina duração e limite de perda antes de iniciar. Use uma versão simples da campanha: um público, uma oferta, uma mensagem, um canal principal e um próximo passo. Registre o que ocorreu e compare com o ponto de partida, sem atribuir toda venda a uma única ação quando há vários contatos. Critérios de pausa protegem o negócio: falta de capacidade, mensagem confusa, custo não sustentável ou evidência de público inadequado. O foco é aprender antes de ampliar.",
+  "activity": "Escolha uma oferta e desenhe uma campanha de até duas semanas em uma página. Registre objetivo, público, mensagem, canal, peças necessárias, caminho até o atendimento, orçamento máximo, tempo da equipe, métrica principal, critérios de pausa e data de revisão. Se não houver verba, planeje uma versão orgânica e contabilize o esforço. Produto observável: um plano de campanha aprovado para execução controlada, com limites e responsáveis.",
+  "book_prompt": "Abra no Book a seção ‘Campanha controlada’. Desenhe para uma oferta ativa uma campanha de até duas semanas com objetivo, público, mensagem, canal, peças, caminho até o atendimento, orçamento máximo ou limite de esforço, tempo da equipe, métrica principal, critérios de pausa, responsáveis e data de revisão. Registre por que a campanha é proporcional à capacidade atual e quais aprendizados serão buscados antes de ampliar. Se usar um caso de negócio, não invente retorno: documente premissas e fontes.",
+  "quiz": {
+    "question": "Qual desenho reduz o risco de uma campanha de marketing para um negócio com capacidade limitada?",
+    "options": [
+      "Investir o máximo possível antes de definir objetivo e critérios de pausa.",
+      "Usar vários públicos, ofertas e canais ao mesmo tempo para acelerar o aprendizado.",
+      "Atribuir toda venda ocorrida no período à campanha, mesmo com outros contatos envolvidos.",
+      "Testar uma oferta para um público em um canal, com orçamento ou esforço limitado, duração e critérios de pausa definidos."
+    ],
+    "answer_index": 3,
+    "explanation": "Um experimento controlado limita exposição, torna a leitura mais clara e permite interromper a ação se houver custo, confusão ou falta de capacidade."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

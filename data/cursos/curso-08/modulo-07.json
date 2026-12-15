@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Engajamento, sustentabilidade e cadência de equipe",
+  "outcome": "Cadência de equipe com revisão periódica de carga, qualidade, aprendizagem e sinais de sustentabilidade.",
+  "lesson": "Engajamento sustentável nasce da combinação entre sentido, clareza, participação, condições de execução e reconhecimento honesto; não de entusiasmo forçado. Antes de criar campanhas, observe sinais do trabalho: atrasos, retrabalho, horas excessivas, concentração de decisões, ausências, qualidade e relatos da equipe. Trate esses sinais como evidências parciais, não como diagnóstico definitivo. Em seguida, estabeleça uma cadência simples: um alinhamento breve para prioridades, uma revisão do trabalho concluído e um espaço periódico para melhorar o modo de operar. Inclua perguntas sobre carga, obstáculos, apoio e o que deve ser preservado. Reconheça contribuições específicas e compartilhe decisões que afetam a equipe, explicando critérios e incertezas. Sustentabilidade também exige limites: capacidade declarada, pausas respeitadas, alternância de tarefas quando possível e revisão de prioridades quando tudo parece urgente. Um negócio maduro pode acompanhar poucos indicadores de saúde operacional; um negócio menor pode começar com uma conversa quinzenal e três sinais anotados. Automatizações e IA podem lembrar rituais e agrupar temas, mas a liderança continua responsável por interpretar contextos e agir com justiça.",
+  "activity": "Agende uma revisão de 30 minutos com a equipe. Colete, de forma aberta, um ponto que funciona, um obstáculo, um sinal de sobrecarga e uma melhoria possível. Escolham uma ação pequena, um responsável e a data de revisão; registre também o que não será mudado agora.",
+  "book_prompt": "Feche o Book com uma página de cadência e sustentabilidade da equipe: registre um ponto que funciona, um obstáculo, um sinal de sobrecarga, uma melhoria possível e os poucos indicadores ou evidências que serão acompanhados. Documente a ação escolhida, responsável, data de revisão e o que não será mudado agora; relacione essa revisão aos mapas, planos e acordos construídos nos módulos anteriores. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "A equipe relata cansaço e atrasos, mas a liderança quer lançar uma campanha motivacional. Qual primeiro passo é mais responsável?",
+    "options": [
+      "Tratar os relatos como falta de engajamento individual e aumentar a cobrança",
+      "Escolher um indicador de entusiasmo e usá-lo como diagnóstico definitivo",
+      "Prometer benefícios futuros para compensar a sobrecarga atual",
+      "Examinar sinais do trabalho, ouvir a equipe sobre carga e obstáculos e testar uma ação pequena com revisão"
+    ],
+    "answer_index": 3,
+    "explanation": "Engajamento sustentável depende também de condições de execução. Sinais são evidências parciais; é preciso investigar contexto, ouvir pessoas e revisar uma intervenção concreta."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

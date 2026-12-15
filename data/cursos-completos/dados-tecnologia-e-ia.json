@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-09",
+  "slug": "dados-tecnologia-e-ia",
+  "title": "Dados, Tecnologia e IA Aplicada",
+  "summary": "Use dados, ferramentas digitais, automação e IA para reduzir esforço e melhorar decisões, mantendo qualidade, segurança e supervisão humana.",
+  "objective": "Identificar e implementar usos proporcionais de dados, tecnologia e IA em um negócio ativo, com critérios de qualidade, privacidade, responsabilidade e revisão humana.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Maturidade digital e fundamentos de dados",
+      "outcome": "Produzir um diagnóstico simples da maturidade digital do negócio, identificando fontes de dados, usos atuais, lacunas e uma prioridade de melhoria.",
+      "lesson": "Maturidade digital não é ter muitas ferramentas; é conseguir usar tecnologia e dados de modo adequado ao trabalho real. Um negócio pode ter um sistema caro e ainda depender de mensagens dispersas e memória. Comece observando como pedidos, clientes, estoque, agenda ou atendimento são registrados, consultados e compartilhados. Diferencie dado, informação e decisão: o valor aparece quando um registro confiável ajuda alguém a agir. Mapeie também o nível de organização: papel ou memória, planilhas, sistemas integrados ou rotinas acompanhadas por indicadores. Não há uma etapa universalmente melhor: a escolha depende do volume, da complexidade, da capacidade da equipe e do risco de erro. Registre fatos observados, hipóteses sobre causas e evidências disponíveis. Por exemplo, se entregas atrasam, o fato é o atraso registrado; a hipótese pode ser falta de visibilidade da agenda. O diagnóstico evita comprar tecnologia antes de entender o problema e prepara uma melhoria proporcional.",
+      "activity": "Em 30–60 minutos, desenhe um mapa de uma rotina importante do negócio: entradas, registros, ferramentas, responsáveis, saída e decisão gerada. Classifique cada ponto como manual, digital ou integrado e anote uma lacuna observável. Entregável: uma página com o mapa, nível atual, fatos, hipóteses e uma prioridade justificada.",
+      "book_prompt": "Registre o ponto de partida digital do seu negócio ativo: escolha uma rotina real, descreva onde cada informação nasce, quem a usa e qual decisão ela apoia. Anote um fato observado, uma hipótese sobre a principal lacuna e a melhoria que você priorizaria, com justificativa. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Ao diagnosticar a maturidade digital de uma rotina, qual abordagem produz uma prioridade mais útil?",
+        "options": [
+          "Comprar a ferramenta mais completa disponível.",
+          "Observar o fluxo real, separar fatos de hipóteses e priorizar uma lacuna proporcional ao contexto.",
+          "Classificar o negócio apenas pela quantidade de sistemas.",
+          "Substituir todos os registros manuais antes de entender as decisões."
+        ],
+        "answer_index": 1,
+        "explanation": "Maturidade depende do uso adequado no trabalho real. Observar o fluxo, separar evidência de hipótese e considerar capacidade, complexidade e risco evita soluções desproporcionais."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Qualidade de dados e indicadores confiáveis",
+      "outcome": "Criar uma ficha de indicador com definição, fonte, periodicidade, responsável e verificação de qualidade.",
+      "lesson": "Um indicador confiável precisa responder a uma pergunta concreta e ser calculado sempre do mesmo modo. Qualidade de dados envolve completude, exatidão, consistência, atualidade e rastreabilidade. Antes de comparar números, defina o que entra e o que fica fora. “Vendas do mês”, por exemplo, pode significar pedidos feitos, pagamentos recebidos ou notas emitidas; cada medida apoia uma decisão diferente. Escolha uma fonte principal, registre a data de extração e evite misturar períodos ou unidades. Faça verificações simples: há campos vazios? existem duplicidades? o total bate com uma amostra de registros? mudanças no processo explicam uma variação? Separe fato observado de interpretação e hipótese. Um indicador não precisa ser sofisticado: quantidade de pedidos entregues no prazo pode ser mais útil que dezenas de gráficos. Defina também quem confere e corrige o dado. Assim, a equipe passa a discutir decisões e não apenas disputas sobre números.",
+      "activity": "Escolha um indicador usado ou necessário para uma decisão. Em até 60 minutos, preencha uma ficha com nome, pergunta respondida, fórmula ou regra de contagem, unidade, fonte, período, responsável, data de atualização e três testes de qualidade. Entregável: ficha preenchida e uma lista de correções encontradas.",
+      "book_prompt": "Transforme um dado do seu negócio ativo em uma ficha editável de indicador: escreva a pergunta de gestão, definição do que entra e não entra, regra de contagem ou fórmula, unidade, fonte, período, responsável e data de atualização. Inclua três testes de qualidade e registre uma correção ou dúvida encontrada. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Uma equipe quer acompanhar “vendas do mês”, mas conta pedidos, pagamentos e notas. Qual é o primeiro passo para tornar o indicador confiável?",
+        "options": [
+          "Escolher o maior número.",
+          "Criar um gráfico com as três medidas sem definir diferenças.",
+          "Definir a pergunta, o conceito medido e o que entra ou fica fora antes de comparar.",
+          "Aumentar a frequência sem identificar a fonte."
+        ],
+        "answer_index": 2,
+        "explanation": "Um indicador só é comparável quando definição, regra, período e fonte estão claros. As três medidas podem ser válidas, mas respondem a perguntas diferentes."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Painéis que apoiam decisões concretas",
+      "outcome": "Montar um painel mínimo, legível e ligado a uma decisão, com indicadores, período, fonte e próxima ação definidos.",
+      "lesson": "Painel não é coleção de gráficos: é uma interface para perceber uma situação e decidir o próximo passo. Comece pela decisão: reprogramar a operação, repor um item, acompanhar recebimentos ou revisar atendimento. Selecione poucos indicadores diretamente relacionados, mostre período e unidade e destaque a comparação relevante, como meta definida internamente, período anterior ou limite operacional. Um painel útil permite responder o que aconteceu, onde está a mudança, o que pode explicar e quem age agora. Evite cores decorativas, métricas sem dono e agregações que escondem exceções. Inclua a fonte e a data da última atualização para que a leitura tenha contexto. Quando a informação for insuficiente, sinalize a incerteza em vez de preencher a lacuna com suposição. Uma planilha bem estruturada pode ser suficiente; a ferramenta deve acompanhar a maturidade e a frequência de uso. Teste o painel com uma pessoa que não o construiu e observe onde surgem dúvidas.",
+      "activity": "Escolha uma decisão semanal e crie um painel mínimo em papel ou planilha com até cinco indicadores. Para cada um, inclua período, fonte, data de atualização, interpretação e ação possível. Peça a alguém da equipe para responder à decisão usando apenas o painel. Entregável: painel e registro das dúvidas ou ajustes feitos.",
+      "book_prompt": "Crie a página de painel do seu Book para uma decisão semanal concreta do negócio ativo. Selecione no máximo cinco indicadores, registre fonte, período, atualização, leitura e ação associada, e deixe explícito quem decide o próximo passo. Teste o painel com outra pessoa ou leitura simulada e acrescente dúvidas e ajustes. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Qual característica mostra que um painel está apoiando uma decisão, e não apenas exibindo dados?",
+        "options": [
+          "Reunir muitos gráficos e cores.",
+          "Mostrar somente o total acumulado.",
+          "Esconder exceções para simplificar.",
+          "Partir de uma decisão concreta, informar contexto e apontar quem age e qual próximo passo é possível."
+        ],
+        "answer_index": 3,
+        "explanation": "Um painel útil seleciona indicadores relevantes, informa contexto e conecta a leitura a uma ação e a um responsável."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Seleção de processos para digitalizar",
+      "outcome": "Priorizar um processo para digitalização usando critérios de impacto, esforço, risco, frequência e prontidão dos dados.",
+      "lesson": "Digitalizar significa melhorar uma rotina com apoio de tecnologia, não simplesmente transformar papel em tela. Primeiro descreva o processo atual e seu propósito; depois procure esperas, retrabalho, digitação repetida, erros frequentes e falta de visibilidade. Priorize com critérios explícitos: impacto esperado, frequência, esforço de implantação, dependências, risco de erro e prontidão dos dados. Uma rotina muito frequente e simples pode trazer mais benefício que um processo estratégico, porém raro e cheio de exceções. Verifique se a causa é realmente informacional: tecnologia não resolve uma regra confusa, uma responsabilidade indefinida ou uma capacidade insuficiente. Comece por um trecho controlado, preserve uma saída manual e defina como saber se houve melhoria. Por exemplo, uma agenda compartilhada pode reduzir conflitos antes de adotar um sistema completo. Registre alternativas e limites, incluindo o que não será digitalizado agora. A decisão proporcional protege tempo, dinheiro e confiança da equipe.",
+      "activity": "Liste três processos recorrentes. Em 30–60 minutos, dê notas de 1 a 5 para impacto, frequência, esforço, risco e prontidão dos dados, explicando cada nota em uma frase. Escolha um processo para um piloto curto e registre escopo, exceções e critério de revisão. Entregável: matriz de priorização e ficha do piloto.",
+      "book_prompt": "Documente a escolha de um processo do seu negócio ativo para um piloto de digitalização. Compare três processos recorrentes com notas justificadas de impacto, frequência, esforço, risco e prontidão dos dados; registre o escopo escolhido, exceções, o que ficará fora e o critério de revisão. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Ao priorizar um processo para digitalização, qual conclusão é mais proporcional?",
+        "options": [
+          "Escolher sempre a rotina mais estratégica.",
+          "Analisar impacto, frequência, esforço, risco e prontidão, com escopo e revisão definidos.",
+          "Automatizar integralmente qualquer processo em papel.",
+          "Presumir que tecnologia resolve responsabilidades indefinidas."
+        ],
+        "answer_index": 1,
+        "explanation": "A priorização compara benefício, custo, risco e capacidade. Um piloto delimitado permite aprender sem presumir que tecnologia resolve causas de processo."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Automação proporcional e controle humano",
+      "outcome": "Desenhar uma automação pequena com gatilho, regras, exceções, responsável, registro e ponto explícito de revisão humana.",
+      "lesson": "Automação é uma regra executada por uma ferramenta com pouca intervenção manual. Ela é apropriada quando o gatilho é claro, a tarefa é repetitiva, os dados têm qualidade suficiente e o custo do erro é controlável. Antes de ativar, descreva entrada, transformação, saída e exceções. Diferencie ações reversíveis, como criar um rascunho ou alertar alguém, de ações sensíveis, como enviar mensagem definitiva, alterar cadastro ou movimentar recursos. Nas ações sensíveis, mantenha aprovação humana, limites e possibilidade de interromper. Registre quando a automação rodou, qual dado usou, o resultado e os erros. Teste com casos normais e casos incompletos antes de ampliar. Um exemplo proporcional é gerar uma lista diária de pedidos sem confirmação, deixando a decisão de contato com uma pessoa. A automação deve reduzir esforço sem ocultar responsabilidade. Revise após um período combinado e desative se a qualidade cair ou surgirem efeitos não previstos.",
+      "activity": "Escolha uma tarefa repetitiva de baixo risco. Em até 60 minutos, desenhe o fluxo gatilho–regra–saída–exceção–revisão humana e faça um teste com registros fictícios ou já existentes, sem enviar nada automaticamente. Entregável: fluxograma simples, checklist de aprovação e log dos casos testados.",
+      "book_prompt": "Desenhe no Book uma automação pequena e de baixo risco para o processo priorizado: registre gatilho, regra, entrada, saída, exceções, responsável, aprovação humana e forma de interromper ou corrigir. Faça um teste sem envio ou alteração automática e registre casos, resultados e decisão sobre o próximo ciclo. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Qual desenho é mais apropriado para uma automação de baixo risco com responsabilidade humana?",
+        "options": [
+          "Definir gatilho, regras, exceções, registro e aprovação antes de ações sensíveis, testando casos normais e incompletos.",
+          "Alterar cadastros e enviar mensagens sem log.",
+          "Definir responsável só após um erro.",
+          "Eliminar exceções para a regra funcionar sempre."
+        ],
+        "answer_index": 0,
+        "explanation": "Automação segura exige fluxo explícito, exceções, logs, testes e revisão humana proporcional ao impacto."
+      }
+    },
+    {
+      "number": 6,
+      "title": "IA aplicada com contexto e validação",
+      "outcome": "Executar um experimento controlado com IA, usando contexto adequado, critérios de avaliação, revisão humana e registro das limitações.",
+      "lesson": "IA generativa pode resumir, classificar, comparar, sugerir textos ou apoiar uma análise, mas não conhece automaticamente o contexto do negócio nem garante veracidade. Escolha uma tarefa delimitada e de baixo risco, forneça instruções claras e contexto necessário, e evite inserir dados pessoais ou confidenciais sem avaliar a proteção disponível. Peça uma saída verificável, como uma tabela de pontos e fontes internas usadas, em vez de aceitar uma resposta genérica. Separe conteúdo produzido pela ferramenta de fatos confirmados pela equipe. Avalie precisão, completude, tom, consistência e tempo economizado em uma amostra pequena. Procure omissões, invenções e vieses; uma resposta plausível ainda pode estar errada. A pessoa responsável continua julgando, editando e aprovando o resultado. Registre versão do comando, entrada, saída, correções e decisão de uso. O objetivo do experimento é aprender onde a IA ajuda e onde não deve ser usada, não automatizar tudo de uma vez.",
+      "activity": "Selecione uma tarefa de apoio, como organizar feedbacks ou rascunhar uma resposta. Em 30–60 minutos, prepare um comando com contexto e critérios, teste em cinco casos, confira cada saída com a fonte e registre erros e correções. Entregável: amostra revisada, critérios de avaliação e decisão sobre continuar, ajustar ou interromper.",
+      "book_prompt": "Registre um experimento controlado de IA aplicado a uma tarefa delimitada do seu negócio ativo. Inclua objetivo, contexto, comando, cinco casos de teste, critérios de avaliação, fonte de conferência, erros e correções; conclua com continuar, ajustar ou interromper e limites de uso. Não inclua dados pessoais ou confidenciais sem avaliar a proteção disponível. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Em um experimento com IA generativa, qual prática melhor sustenta uma decisão de uso?",
+        "options": [
+          "Aceitar resposta convincente.",
+          "Testar apenas um caso bem-sucedido.",
+          "Fornecer contexto sem critérios.",
+          "Testar uma amostra, conferir cada saída com fontes, registrar erros e manter revisão humana."
+        ],
+        "answer_index": 3,
+        "explanation": "A IA pode produzir conteúdo plausível e incorreto. Amostra, critérios, conferência e registro permitem avaliar benefício e limitações."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Segurança, privacidade, governança e adoção",
+      "outcome": "Criar um plano enxuto de uso responsável, com classificação de informações, acessos, responsáveis, revisão, resposta a incidentes e orientação à equipe.",
+      "lesson": "Tecnologia sustentável depende de confiança. Comece classificando as informações usadas no processo: públicas, internas, pessoais, confidenciais ou críticas para a operação. Quanto maior o impacto de exposição, alteração ou perda, mais restritos devem ser acesso, compartilhamento, armazenamento e uso em ferramentas externas. Conceda apenas o acesso necessário, use contas individuais quando possível e mantenha cópias ou registros que permitam recuperar e revisar decisões. Defina responsáveis por dado, ferramenta, aprovação e resposta quando algo der errado. Uma rotina de governança simples inclui inventário de ferramentas, revisão periódica de permissões, atualização de procedimentos e canal para relatar incidentes. Ao envolver a equipe, explique o propósito, demonstre a rotina e acolha riscos percebidos; adoção não se sustenta por imposição. Quando houver dúvida sobre obrigação regulatória, registre a pergunta e consulte fonte oficial ou profissional habilitado, sem presumir uma regra. Segurança e privacidade entram no desenho inicial, não como correção posterior.",
+      "activity": "Em até 60 minutos, faça uma ficha de governança para o piloto escolhido: tipos de informação, quem acessa, onde fica, finalidade, responsável, prazo de revisão, sinais de incidente e primeira ação. Compartilhe a ficha com a equipe envolvida e registre duas dúvidas ou melhorias. Entregável: ficha aprovada para o próximo ciclo e lista de pendências.",
+      "book_prompt": "Feche o Book com uma ficha de governança para o piloto: classifique informações, finalidade, acessos, armazenamento, responsáveis por dado, ferramenta, aprovação e incidente, prazo de revisão, sinais de problema e primeira ação. Registre duas dúvidas da equipe, fontes oficiais ou apoio profissional a consultar em obrigações específicas e pendências do próximo ciclo. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Quando há dúvida sobre uma obrigação regulatória específica, qual conduta é mais responsável?",
+        "options": [
+          "Aplicar uma regra de postagem não confirmada.",
+          "Ignorar até ocorrer incidente.",
+          "Registrar a pergunta, limitar o uso enquanto necessário e consultar fonte oficial ou profissional habilitado.",
+          "Compartilhar todas as informações para alguém responder."
+        ],
+        "answer_index": 2,
+        "explanation": "Dúvidas de conformidade não devem ser resolvidas por suposição. Documentação, redução de exposição e consulta qualificada melhoram a governança."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: ciclo de melhoria digital responsável",
+    "challenge": "Escolha uma rotina real de um negócio ativo e proponha um ciclo curto de melhoria que conecte diagnóstico, indicador, painel, priorização, automação ou IA e governança. A entrega deve ser de gestão aplicada, não um pitch de startup, e explicitar limites, riscos, revisão humana e próximos passos. Se ainda não tiver acesso a um negócio ativo, use um caso em operação escolhido para estudo.",
+    "deliverable": "Entregue um dossiê editável de 3 a 5 páginas: mapa da rotina e lacuna; ficha de indicador e painel mínimo; justificativa de priorização; desenho do piloto ou experimento com teste, registro e critério de sucesso; ficha de governança com acessos, responsáveis, revisão, pendências e fontes a consultar. Inclua a decisão de continuar, ajustar ou interromper e o plano do próximo ciclo.",
+    "rubric": [
+      "Diagnóstico e decisão: descrevi rotina, problema e prioridade com fatos observáveis, decisão concreta, indicador definido e justificativa proporcional.",
+      "Execução responsável: entreguei piloto ou experimento testável, com critérios, exceções, registro, revisão humana e limites claros.",
+      "Governança e aprendizagem: identifiquei informações, acessos, responsáveis, riscos, revisão e pendências; registrei aprendizados e próximo passo verificável."
+    ]
+  }
+}

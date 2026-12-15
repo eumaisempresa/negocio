@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Retenção, confiança e relacionamento contínuo",
+  "outcome": "Mapear fatores que sustentam ou enfraquecem confiança e escolher uma ação de relacionamento contínuo alinhada a valor real e capacidade de execução.",
+  "lesson": "Retenção não é apenas fazer o cliente voltar; é manter uma relação em que a oferta continua relevante, previsível e digna de confiança. Confiança se constrói quando promessas são claras, entregas coerentes, limites comunicados e problemas tratados com responsabilidade. Observe também sinais de afastamento: silêncio após orçamento, redução de frequência, pedidos de explicação, troca de canal ou uso menor. Não transforme esses sinais em conclusões automáticas; investigue contexto e alternativas. Relacionamento contínuo pode ser simples: uma revisão após a entrega, um lembrete útil, uma orientação de uso ou uma forma fácil de pedir ajuda. Evite contato sem valor e programas complexos que a equipe não consiga manter. Uma pequena empresa de manutenção pode registrar o equipamento atendido, combinar uma checagem em período adequado e explicar quais sinais justificam novo contato. Se usar dados de clientes, defina finalidade, acesso e cuidado no registro, sem coletar o que não é necessário. A melhor ação é proporcional à maturidade do negócio e deve ser observada antes de virar rotina.",
+  "activity": "Escolha um segmento e liste três sinais de confiança, três de risco de afastamento e as evidências disponíveis. Selecione uma ação contínua de baixo esforço, escreva sua finalidade, responsável, momento e critério para não enviar. Produto observável: plano de relacionamento para um ciclo, com hipótese e sinal de resposta.",
+  "book_prompt": "Registre no Book um plano de relacionamento para um ciclo com um segmento específico: três sinais de confiança, três sinais de risco de afastamento, evidências disponíveis e lacunas. Escolha uma ação contínua de baixo esforço e preencha finalidade, responsável, momento, mensagem ou orientação de valor, dados estritamente necessários e critério para não enviar. Indique como você observará a resposta sem confundir retorno com prova de causalidade. Um caso de negócio em operação pode servir de base.",
+  "quiz": {
+    "question": "Qual ação de relacionamento contínuo é mais coerente com confiança e capacidade de execução?",
+    "options": [
+      "Enviar mensagens frequentes a toda a base, mesmo sem um motivo específico, para manter a marca presente.",
+      "Criar um programa complexo de benefícios antes de verificar se a equipe consegue mantê-lo.",
+      "Escolher um contato útil e proporcional, com finalidade, responsável e critério claro para não enviar.",
+      "Coletar o máximo de dados possível para personalizar qualquer interação futura."
+    ],
+    "answer_index": 2,
+    "explanation": "Relacionamento sustentável entrega valor real, respeita a capacidade do negócio e limita contatos e dados ao necessário."
+  },
+  "course_id": "curso-03",
+  "course_title": "Clientes e Experiência"
+}

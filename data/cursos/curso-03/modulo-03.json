@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Jornada do cliente e momentos críticos",
+  "outcome": "Desenhar uma jornada atual com etapas, pontos de contato, emoções, esforços e momentos críticos priorizados para investigação ou melhoria.",
+  "lesson": "A jornada mostra a experiência ao longo do tempo, não apenas o instante da compra. Comece pelo objetivo do cliente e descreva etapas como descobrir, comparar, decidir, receber, usar, pedir ajuda e retornar, adaptando-as ao negócio. Em cada etapa, registre o ponto de contato, a ação do cliente, a expectativa, o esforço exigido e o resultado percebido. Um momento crítico é aquele em que uma dúvida, espera, erro ou promessa mal alinhada pode alterar confiança, continuidade ou custo para o cliente. Não presuma que o processo interno coincide com a jornada externa: para uma assistência técnica, “aguardar orçamento” é uma etapa importante mesmo que internamente pareça apenas uma fila. Use as evidências do módulo anterior para distinguir fatos de hipóteses e converse com quem executa a entrega para localizar variações. Uma jornada útil pode ser simples, feita em papel, desde que explicite onde a experiência quebra e por que isso merece atenção. Primeiro represente o estado atual; só depois desenhe mudanças.",
+  "activity": "Escolha um caso real recente e reconstrua sua jornada em seis a dez etapas. Para cada etapa, registre contato, expectativa, esforço, emoção ou sinal observado e possível atrito. Circule até três momentos críticos e escreva a evidência que sustenta cada escolha. Produto observável: jornada atual em uma página, com pontos críticos priorizados.",
+  "book_prompt": "Inclua no Book o mapa da jornada atual de um caso real da oferta, com seis a dez etapas desde a descoberta até o retorno ou pedido de ajuda. Em cada etapa, deixe campos editáveis para contato, expectativa, esforço, emoção ou sinal observado e atrito possível; circule até três momentos críticos e anote a evidência que sustenta cada escolha. Use um caso de negócio em operação se você ainda não tiver negócio ativo.",
+  "quiz": {
+    "question": "Ao mapear a jornada de uma assistência técnica, por que “aguardar orçamento” deve ser considerado uma etapa própria?",
+    "options": [
+      "Porque toda fila interna precisa aparecer no mapa, mesmo sem efeito para o cliente.",
+      "Porque o cliente pode vivenciar espera, incerteza e esforço nessa etapa, ainda que internamente ela pareça apenas uma fila.",
+      "Porque a etapa permite eliminar automaticamente qualquer espera do processo.",
+      "Porque somente etapas posteriores à compra influenciam a experiência."
+    ],
+    "answer_index": 1,
+    "explanation": "A jornada deve refletir a experiência externa; espera e incerteza podem alterar confiança e continuidade e precisam ser observadas."
+  },
+  "course_id": "curso-03",
+  "course_title": "Clientes e Experiência"
+}

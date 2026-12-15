@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Capacidade, filas e restrições",
+  "outcome": "Diagnosticar uma fila ou restrição relevante, comparando demanda e capacidade disponíveis e escolhendo uma ação de equilíbrio sem sobrecarregar a equipe.",
+  "lesson": "Fila aparece quando chegam solicitações mais rápido do que uma etapa consegue processar, ou quando a capacidade é irregular. Capacidade não é apenas horas no calendário: inclui pessoas habilitadas, equipamentos, informação, espaço e tempo efetivamente disponível. Procure a restrição que limita o fluxo atual, em vez de tentar acelerar tudo ao mesmo tempo. Registre observações simples, como quantidade de itens aguardando, idade do item mais antigo, entradas e saídas em um período e interrupções. Não transforme uma medição curta em verdade definitiva; trate-a como evidência inicial e compare com a percepção de quem trabalha. Em um estúdio de serviços, uma única pessoa pode revisar todos os entregáveis, criando fila mesmo quando a produção parece folgada. Ações proporcionais incluem proteger o tempo da restrição, agrupar tarefas compatíveis, melhorar a informação de entrada ou combinar expectativas de prazo. Contratar, comprar equipamento ou ampliar horário só deve entrar depois de entender a causa e testar alternativas de menor risco.",
+  "activity": "Escolha a fila mais visível do negócio e faça um retrato em 30 a 60 minutos: conte itens aguardando, registre o mais antigo, identifique a etapa que os segura e anote capacidade disponível e interrupções percebidas. Converse com quem executa e compare percepções com o que foi observado. Escreva uma hipótese de causa e uma ação reversível para testar no próximo período. O produto observável é um quadro com contagem, restrição, evidências, hipótese e critério de acompanhamento.",
+  "book_prompt": "Registre no Book um diagnóstico de capacidade de uma fila real do negócio: descreva o que aguarda, em qual etapa, há quanto tempo o item mais antigo está parado, entradas e saídas observadas no período curto, recursos efetivamente disponíveis e interrupções. Compare observação com a percepção de quem executa, formule uma hipótese de restrição e proponha uma ação reversível de baixo risco, com responsável e sinal de acompanhamento. Sem negócio próprio, use um caso em operação para estudo e diferencie dados do caso de suas hipóteses.",
+  "quiz": {
+    "question": "Diante de uma fila crescente, qual é a resposta inicial mais consistente com uma gestão responsável da capacidade?",
+    "options": [
+      "Aumentar o horário de funcionamento antes de identificar o ponto que limita o fluxo.",
+      "Distribuir todas as tarefas igualmente, mesmo que isso esconda a etapa restritiva.",
+      "Contar itens e idade da fila, observar entradas, saídas e interrupções e testar uma ação reversível na restrição.",
+      "Concluir que a equipe trabalha devagar com base em uma observação isolada."
+    ],
+    "answer_index": 2,
+    "explanation": "Medir a fila e comparar a evidência com a experiência de quem executa ajuda a localizar a restrição e a testar equilíbrio sem sobrecarregar a equipe."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

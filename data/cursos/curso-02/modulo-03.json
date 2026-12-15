@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Proposta de valor e diferenciação demonstrável",
+  "outcome": "Proposta de valor revisada, ligada a evidências de diferenciação e a um pequeno plano de demonstração no atendimento ou na entrega.",
+  "lesson": "Proposta de valor explica por que um cliente escolheria a oferta e o que muda para ele depois da compra. Ela deve conectar uma necessidade concreta, benefícios percebidos, elementos da entrega e provas disponíveis. Diferenciação não é afirmar que tudo é único; é tornar comparável uma vantagem que importa para o cliente e que o negócio consegue sustentar. Uma papelaria que atende escolas pode diferenciar-se por montar kits por turma, confirmar a lista antes da separação e entregar materiais identificados, reduzindo retrabalho para a coordenação. Cada parte pode ser demonstrada por uma amostra, prazo observado, registro de conferência, depoimento autorizado ou histórico de atendimento. Separe o que já é evidência do que ainda é hipótese: dizer que “economiza tempo” exige observar ou perguntar sobre esse efeito. Também avalie o custo operacional da promessa; uma diferenciação que depende de esforço manual invisível pode não ser coerente com o modelo. IA pode ajudar a organizar feedback e comparar mensagens, mas a decisão sobre relevância, veracidade e limites permanece humana.",
+  "activity": "Selecione uma oferta principal e escreva sua proposta em quatro linhas: cliente e contexto, problema ou ganho desejado, entrega específica e prova disponível. Depois, liste três alegações usadas hoje e classifique cada uma como fato, hipótese ou evidência. Escolha uma hipótese e defina uma demonstração simples no próximo atendimento, incluindo o que será observado e por quem. Produto observável: ficha da oferta com prova e pendência de validação.",
+  "book_prompt": "Crie uma ficha de Book para a oferta principal: descreva um cliente e contexto concretos, o problema ou ganho desejado, a entrega específica e a prova disponível. Para três alegações usadas pelo negócio, registre se são fato, hipótese ou evidência e a origem do registro. Escolha uma hipótese e desenhe um teste de demonstração no próximo atendimento ou entrega, com responsável, momento, observação esperada e campo para o resultado. Se trabalhar com um caso, use evidências públicas ou declare as lacunas.",
+  "quiz": {
+    "question": "Uma empresa afirma que sua oferta 'economiza tempo', mas ainda não tem registros que mostrem esse efeito. Qual é a ação mais adequada?",
+    "options": [
+      "Retirar a alegação imediatamente, pois toda hipótese é inválida.",
+      "Tratá-la como fato, já que a equipe conhece bem o próprio serviço.",
+      "Substituí-la por uma promessa mais forte para compensar a falta de dados.",
+      "Classificá-la como hipótese e definir uma demonstração simples, observando o efeito no atendimento ou na entrega."
+    ],
+    "answer_index": 3,
+    "explanation": "A alegação pode ser relevante, mas precisa ser distinguida de evidência e testada com uma observação concreta antes de ser apresentada como benefício comprovado."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

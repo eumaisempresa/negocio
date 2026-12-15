@@ -1,0 +1,161 @@
+{
+  "course_id": "curso-03",
+  "slug": "clientes-e-experiencia",
+  "title": "Clientes e Experiência",
+  "summary": "Entenda necessidades e jornadas de clientes atuais para reduzir atritos, melhorar a entrega e fortalecer relacionamento e retenção.",
+  "objective": "Mapear segmentos, necessidades, jornadas e pontos de contato do cliente e desenhar melhorias de experiência que possam ser observadas e ajustadas.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Segmentos, necessidades e contexto de uso",
+      "outcome": "Produzir um mapa inicial de segmentos atendidos, necessidades observáveis e contextos de uso, distinguindo fatos, hipóteses e lacunas de informação.",
+      "lesson": "Experiência começa antes do atendimento: depende de quem usa a oferta, em qual situação, com que objetivo e sob quais restrições. Segmentar não é apenas separar por idade ou tamanho; é agrupar clientes que enfrentam necessidades e contextos semelhantes. Para cada segmento, descreva o trabalho que a pessoa ou organização tenta realizar, o resultado esperado, os obstáculos e o que considera uma boa entrega. Use fatos já registrados, como pedidos, dúvidas, reclamações e recorrência, e marque como hipótese aquilo que ainda precisa ser confirmado. Por exemplo, uma pequena gráfica pode perceber dois grupos: comerciantes que precisam de reposição rápida de cartões e escolas que planejam materiais com antecedência. A urgência, o modo de aprovação e o risco percebido são diferentes, embora ambos comprem impressão. O mapa não precisa ser perfeito: deve orientar a próxima escuta e evitar melhorias baseadas em um cliente típico imaginário. Preserve também segmentos que já funcionam bem antes de mudar processos.",
+      "activity": "Escolha uma oferta ativa e preencha uma folha com três segmentos observados. Para cada um, registre: situação de uso, necessidade principal, resultado esperado, barreira, evidência disponível e hipótese a investigar. Marque cada item como fato, hipótese ou lacuna. Produto observável: mapa de segmentos em uma página e uma pergunta de investigação para cada lacuna.",
+      "book_prompt": "Abra o Book com um retrato editável da oferta ativa escolhida: nome da oferta, três segmentos realmente atendidos, situação de uso de cada um, necessidade principal, barreira observada e evidência disponível. Marque cada afirmação como fato, hipótese ou lacuna e feche com uma pergunta que você investigará na próxima escuta. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Ao segmentar clientes de uma oferta ativa, qual abordagem produz um mapa mais útil para orientar a próxima investigação?",
+        "options": [
+          "Separar clientes apenas por idade ou tamanho, pois essas categorias são fáceis de medir.",
+          "Agrupar clientes por necessidades e contextos de uso semelhantes, distinguindo fatos, hipóteses e lacunas.",
+          "Escolher um cliente considerado típico e generalizar suas preferências para os demais.",
+          "Priorizar somente o segmento que reclama mais, descartando os que já têm boa experiência."
+        ],
+        "answer_index": 1,
+        "explanation": "Segmentos úteis conectam necessidades e contextos de uso a evidências, deixando explícito o que ainda precisa ser confirmado."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Escuta do cliente e evidências de comportamento",
+      "outcome": "Organizar um pequeno conjunto de evidências de clientes e transformar escutas em perguntas e decisões de melhoria, sem confundir opinião isolada com padrão.",
+      "lesson": "Escutar clientes é combinar o que dizem com o que fazem. Conversas, mensagens, avaliações e reclamações revelam linguagem, expectativas e emoções; pedidos repetidos, abandonos, atrasos, retrabalho e uso de canais mostram comportamento. Nenhuma fonte é neutra: uma reclamação intensa pode apontar um caso crítico, mas não prova que todos vivenciam o mesmo problema. Registre a data, o segmento, o contexto, a fala ou evento observado e a interpretação separadamente. Faça perguntas abertas, como “o que você tentou fazer?” e “em que momento ficou difícil?”, evitando defender a solução atual. Se usar IA para agrupar comentários ou sugerir temas, revise exemplos, preserve contexto e trate a saída como apoio, não como evidência automática. Um salão pode cruzar mensagens de confirmação, faltas e relatos sobre agendamento para descobrir se o problema é falta de lembrete, horários inadequados ou dificuldade de remarcação. A meta é produzir um retrato verificável, com incertezas explícitas, que permita priorizar a jornada seguinte.",
+      "activity": "Reúna cinco evidências recentes de uma mesma oferta: duas falas, dois comportamentos registrados e uma reclamação ou elogio. Em uma tabela, anote fonte, segmento, contexto, fato observado, interpretação e hipótese. Produto observável: quadro de evidências com três temas recorrentes e uma pergunta de confirmação para cada tema.",
+      "book_prompt": "Registre no Book uma ficha de evidências da oferta e do segmento escolhidos. Inclua cinco registros recentes (duas falas, dois comportamentos e uma reclamação ou elogio), com data ou período, fonte, contexto, fato observado, interpretação e hipótese. Ao final, agrupe os registros em três temas, indique o que ainda é incerto e escreva uma pergunta de confirmação para cada tema. Se necessário, trabalhe com um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Uma empresa reuniu mensagens de clientes, registros de atrasos e uma reclamação intensa. Qual é a melhor forma de transformar esse material em decisão de melhoria?",
+        "options": [
+          "Tratar a reclamação intensa como prova de que todos os clientes enfrentam o mesmo problema.",
+          "Descartar as falas e usar apenas os números, pois comportamentos são sempre objetivos.",
+          "Registrar fonte, contexto e fato separadamente da interpretação, procurar temas recorrentes e formular perguntas de confirmação.",
+          "Aplicar imediatamente a solução sugerida pelo cliente que escreveu a mensagem mais detalhada."
+        ],
+        "answer_index": 2,
+        "explanation": "Cruzar falas e comportamentos, preservando contexto e incerteza, permite identificar padrões sem confundir um caso com uma regra geral."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Jornada do cliente e momentos críticos",
+      "outcome": "Desenhar uma jornada atual com etapas, pontos de contato, emoções, esforços e momentos críticos priorizados para investigação ou melhoria.",
+      "lesson": "A jornada mostra a experiência ao longo do tempo, não apenas o instante da compra. Comece pelo objetivo do cliente e descreva etapas como descobrir, comparar, decidir, receber, usar, pedir ajuda e retornar, adaptando-as ao negócio. Em cada etapa, registre o ponto de contato, a ação do cliente, a expectativa, o esforço exigido e o resultado percebido. Um momento crítico é aquele em que uma dúvida, espera, erro ou promessa mal alinhada pode alterar confiança, continuidade ou custo para o cliente. Não presuma que o processo interno coincide com a jornada externa: para uma assistência técnica, “aguardar orçamento” é uma etapa importante mesmo que internamente pareça apenas uma fila. Use as evidências do módulo anterior para distinguir fatos de hipóteses e converse com quem executa a entrega para localizar variações. Uma jornada útil pode ser simples, feita em papel, desde que explicite onde a experiência quebra e por que isso merece atenção. Primeiro represente o estado atual; só depois desenhe mudanças.",
+      "activity": "Escolha um caso real recente e reconstrua sua jornada em seis a dez etapas. Para cada etapa, registre contato, expectativa, esforço, emoção ou sinal observado e possível atrito. Circule até três momentos críticos e escreva a evidência que sustenta cada escolha. Produto observável: jornada atual em uma página, com pontos críticos priorizados.",
+      "book_prompt": "Inclua no Book o mapa da jornada atual de um caso real da oferta, com seis a dez etapas desde a descoberta até o retorno ou pedido de ajuda. Em cada etapa, deixe campos editáveis para contato, expectativa, esforço, emoção ou sinal observado e atrito possível; circule até três momentos críticos e anote a evidência que sustenta cada escolha. Use um caso de negócio em operação se você ainda não tiver negócio ativo.",
+      "quiz": {
+        "question": "Ao mapear a jornada de uma assistência técnica, por que “aguardar orçamento” deve ser considerado uma etapa própria?",
+        "options": [
+          "Porque toda fila interna precisa aparecer no mapa, mesmo sem efeito para o cliente.",
+          "Porque o cliente pode vivenciar espera, incerteza e esforço nessa etapa, ainda que internamente ela pareça apenas uma fila.",
+          "Porque a etapa permite eliminar automaticamente qualquer espera do processo.",
+          "Porque somente etapas posteriores à compra influenciam a experiência."
+        ],
+        "answer_index": 1,
+        "explanation": "A jornada deve refletir a experiência externa; espera e incerteza podem alterar confiança e continuidade e precisam ser observadas."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Padrões de serviço e desenho da experiência",
+      "outcome": "Definir padrões de serviço proporcionais à capacidade atual e desenhar uma melhoria de ponta a ponta, incluindo condição de execução e sinal de qualidade.",
+      "lesson": "Desenhar experiência é transformar uma intenção, como “atender bem”, em comportamentos e condições observáveis. Um padrão de serviço descreve o que deve acontecer, em qual situação, por quem e com que sinal mínimo de qualidade. Ele não precisa engessar pessoas: pode indicar princípios, limites e alternativas para lidar com variações. Relacione o padrão aos momentos críticos da jornada, verificando se a operação consegue sustentá-lo com os recursos existentes. Uma loja de bairro pode definir: confirmar disponibilidade antes de prometer, informar prazo quando o pedido é aceito e avisar proativamente se houver atraso. O desenho também deve mostrar bastidores: informação necessária, responsável, canal, passagem de tarefa e exceção. Comece por uma mudança pequena e reversível, preservando o que já funciona. Se houver várias causas possíveis para um atrito, não crie um procedimento amplo de imediato; formule uma hipótese e teste a intervenção em um contexto controlado. A experiência desejada só é real quando o cliente a percebe e a equipe consegue repeti-la.",
+      "activity": "Escolha um momento crítico e desenhe o fluxo atual em cinco a oito passos, incluindo cliente, equipe e informação. Depois escreva um padrão em formato “quando..., fazemos..., para que...” e defina uma exceção. Produto observável: fluxo revisado com responsável, condição necessária e sinal de qualidade.",
+      "book_prompt": "Registre no Book um desenho de melhoria para um momento crítico selecionado: fluxo atual em cinco a oito passos, participantes (cliente e equipe), informações necessárias, passagem de tarefa e exceções. Depois escreva o padrão de serviço no formato “quando..., fazemos..., para que...”, nomeie o responsável, a condição de execução e o sinal mínimo de qualidade. Mantenha a proposta pequena e reversível; um caso de negócio em operação pode ser usado para estudo.",
+      "quiz": {
+        "question": "Qual definição representa melhor um padrão de serviço aplicável a uma melhoria de experiência?",
+        "options": [
+          "Uma promessa ampla de que a equipe sempre atenderá bem, sem indicar condições.",
+          "Um procedimento extenso que elimina toda variação, independentemente da capacidade do negócio.",
+          "Uma meta financeira anual para medir se a experiência foi bem desenhada.",
+          "Uma orientação observável que define situação, ação, responsável ou condição e sinal mínimo de qualidade."
+        ],
+        "answer_index": 3,
+        "explanation": "Um padrão útil transforma intenção em comportamento repetível, considerando recursos, responsáveis, exceções e um sinal observável de qualidade."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Qualidade percebida e recuperação de falhas",
+      "outcome": "Criar um roteiro de diagnóstico e recuperação para uma falha recorrente, diferenciando causa, impacto percebido, reparo imediato e prevenção proporcional.",
+      "lesson": "Qualidade percebida é a comparação entre o que o cliente esperava e o que conseguiu viver, incluindo resultado, esforço, clareza, cuidado e confiabilidade. Uma falha pode ser pequena para a operação e grande para o cliente se ocorrer em um momento sensível. Ao diagnosticar, separe o evento, a causa provável e o impacto: “o pedido atrasou” é fato; “faltou alinhamento na passagem” é hipótese; “o cliente perdeu uma venda” precisa de evidência. A recuperação começa por reconhecer o ocorrido, esclarecer o próximo passo e oferecer uma correção possível dentro da autonomia da equipe, sem prometer o que não pode cumprir. Depois, registre a falha e procure padrões para prevenir recorrência. Uma clínica pode identificar que o problema não é apenas a espera, mas a ausência de atualização durante a espera; um aviso simples pode reduzir incerteza enquanto a causa estrutural é investigada. Use linguagem respeitosa e não culpe o cliente. Aprender com falhas exige transformar casos em informação de processo, preservando a privacidade necessária.",
+      "activity": "Selecione uma falha recente e preencha cinco campos: fato, expectativa afetada, impacto percebido, recuperação possível agora e prevenção a testar. Defina quem comunica, em qual canal e qual sinal indicará reparo. Produto observável: roteiro de recuperação de uma página e registro da hipótese de causa.",
+      "book_prompt": "Abra uma página de recuperação de falha no Book com um caso recente da oferta. Separe fato ocorrido, expectativa afetada, impacto percebido, causa provável ainda não confirmada, reparo possível agora e prevenção a testar. Especifique quem comunica, em qual canal, qual próximo passo será informado e qual sinal indicará que o reparo funcionou. Se não tiver negócio ativo, documente um caso de negócio em operação escolhido para estudo, sem inventar dados.",
+      "quiz": {
+        "question": "Diante de uma falha recente, qual sequência favorece uma recuperação responsável e aprendizado de processo?",
+        "options": [
+          "Reconhecer o ocorrido, esclarecer o próximo passo, oferecer correção possível e registrar a causa provável para prevenção.",
+          "Oferecer uma compensação ampla antes de entender o impacto, para encerrar rapidamente o caso.",
+          "Explicar que a equipe seguiu o processo e pedir ao cliente que evite repetir o erro.",
+          "Corrigir silenciosamente o problema e não registrar o caso para proteger a imagem da operação."
+        ],
+        "answer_index": 0,
+        "explanation": "A recuperação reduz incerteza e respeita limites; o registro separado de fato, impacto e hipótese ajuda a prevenir recorrências sem culpar o cliente."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Retenção, confiança e relacionamento contínuo",
+      "outcome": "Mapear fatores que sustentam ou enfraquecem confiança e escolher uma ação de relacionamento contínuo alinhada a valor real e capacidade de execução.",
+      "lesson": "Retenção não é apenas fazer o cliente voltar; é manter uma relação em que a oferta continua relevante, previsível e digna de confiança. Confiança se constrói quando promessas são claras, entregas coerentes, limites comunicados e problemas tratados com responsabilidade. Observe também sinais de afastamento: silêncio após orçamento, redução de frequência, pedidos de explicação, troca de canal ou uso menor. Não transforme esses sinais em conclusões automáticas; investigue contexto e alternativas. Relacionamento contínuo pode ser simples: uma revisão após a entrega, um lembrete útil, uma orientação de uso ou uma forma fácil de pedir ajuda. Evite contato sem valor e programas complexos que a equipe não consiga manter. Uma pequena empresa de manutenção pode registrar o equipamento atendido, combinar uma checagem em período adequado e explicar quais sinais justificam novo contato. Se usar dados de clientes, defina finalidade, acesso e cuidado no registro, sem coletar o que não é necessário. A melhor ação é proporcional à maturidade do negócio e deve ser observada antes de virar rotina.",
+      "activity": "Escolha um segmento e liste três sinais de confiança, três de risco de afastamento e as evidências disponíveis. Selecione uma ação contínua de baixo esforço, escreva sua finalidade, responsável, momento e critério para não enviar. Produto observável: plano de relacionamento para um ciclo, com hipótese e sinal de resposta.",
+      "book_prompt": "Registre no Book um plano de relacionamento para um ciclo com um segmento específico: três sinais de confiança, três sinais de risco de afastamento, evidências disponíveis e lacunas. Escolha uma ação contínua de baixo esforço e preencha finalidade, responsável, momento, mensagem ou orientação de valor, dados estritamente necessários e critério para não enviar. Indique como você observará a resposta sem confundir retorno com prova de causalidade. Um caso de negócio em operação pode servir de base.",
+      "quiz": {
+        "question": "Qual ação de relacionamento contínuo é mais coerente com confiança e capacidade de execução?",
+        "options": [
+          "Enviar mensagens frequentes a toda a base, mesmo sem um motivo específico, para manter a marca presente.",
+          "Criar um programa complexo de benefícios antes de verificar se a equipe consegue mantê-lo.",
+          "Escolher um contato útil e proporcional, com finalidade, responsável e critério claro para não enviar.",
+          "Coletar o máximo de dados possível para personalizar qualquer interação futura."
+        ],
+        "answer_index": 2,
+        "explanation": "Relacionamento sustentável entrega valor real, respeita a capacidade do negócio e limita contatos e dados ao necessário."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Indicadores e experimentos de experiência",
+      "outcome": "Montar um painel mínimo de experiência e um experimento controlado com hipótese, medida, período, critério de decisão e registro de aprendizados.",
+      "lesson": "Indicadores ajudam a enxergar se uma experiência está melhorando, mas não substituem a compreensão do contexto. Combine uma medida de resultado, como conclusão sem retrabalho ou retorno do cliente, com uma medida de processo, como tempo até a atualização ou número de contatos para resolver algo, e evidências qualitativas. Defina a linha de base com os dados disponíveis, sem inventar precisão. Um experimento deve ser pequeno, reversível e comparável: escreva “se fizermos X para este segmento e momento, esperamos Y, porque Z”. Por exemplo, uma assistência pode testar uma mensagem de atualização durante a espera e observar contatos repetidos, tempo percebido e comentários, comparando períodos semelhantes quando possível. Registre o que mudou, o que permaneceu constante, exceções e limitações. O resultado pode confirmar, ajustar ou rejeitar a hipótese; nenhum desfecho autoriza generalização imediata. IA pode ajudar a organizar registros ou sugerir perguntas, mas a equipe decide o que medir e interpreta o significado. Ao final, escolha manter, adaptar, interromper ou investigar mais antes de padronizar.",
+      "activity": "Escolha uma melhoria dos módulos anteriores e escreva uma ficha de experimento: hipótese, público, mudança, período, indicador de resultado, indicador de processo, linha de base, critério de decisão e responsável pelo registro. Produto observável: ficha preenchida e modelo simples de acompanhamento para a primeira rodada.",
+      "book_prompt": "Feche o Book com uma ficha de experimento de experiência ligada a uma melhoria anterior. Preencha hipótese no formato “se..., esperamos..., porque...”, público, mudança, período, indicador de resultado, indicador de processo, linha de base disponível, critério de decisão, responsável pelo registro e limitações. Inclua uma tabela simples para acompanhar a primeira rodada e campos para decidir manter, adaptar, interromper ou investigar mais. Use um caso de negócio em operação se necessário.",
+      "quiz": {
+        "question": "Qual ficha de experimento permite avaliar uma melhoria de experiência sem atribuir causalidade indevida?",
+        "options": [
+          "Definir apenas uma meta de satisfação e declarar sucesso se houver qualquer comentário positivo.",
+          "Escrever hipótese, público, mudança, período, medidas de resultado e processo, linha de base e critério de decisão.",
+          "Alterar vários pontos da jornada ao mesmo tempo para acelerar a transformação.",
+          "Esperar dados perfeitos antes de testar, evitando qualquer decisão com incerteza."
+        ],
+        "answer_index": 1,
+        "explanation": "Uma hipótese delimitada, medidas complementares, comparação possível e critério explícito tornam o teste interpretável, ainda que limitado."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Ciclo aplicado de melhoria da experiência",
+    "challenge": "Escolha uma oferta ativa e um segmento prioritário. A partir das evidências e da jornada construídas no curso, selecione um momento crítico, proponha uma melhoria pequena e reversível, planeje sua execução e defina como aprenderá com a primeira rodada. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e deixe explícitas as suposições.",
+    "deliverable": "Entregue um dossiê de gestão de 3 a 5 páginas (ou equivalente editável) contendo: segmento e contexto de uso; quadro resumido de evidências com fatos, hipóteses e lacunas; jornada atual com até três momentos críticos; fluxo ou padrão de serviço proposto com responsável e exceção; roteiro de recuperação ou relacionamento relacionado ao problema; ficha do experimento com hipótese, público, mudança, período, indicadores de resultado e processo, linha de base, critério de decisão e registro de limitações. Termine com uma decisão provisória: manter, adaptar, interromper ou investigar mais.",
+    "rubric": [
+      {
+        "criterion": "Evidência e foco",
+        "description": "Consigo mostrar um segmento e um momento crítico sustentados por registros de clientes ou comportamentos, separando claramente fatos, interpretações, hipóteses e lacunas."
+      },
+      {
+        "criterion": "Aplicabilidade operacional",
+        "description": "A melhoria é pequena e executável: apresenta fluxo ou padrão observável, responsável, condição necessária, tratamento de exceção e cuidado proporcional com o cliente."
+      },
+      {
+        "criterion": "Aprendizado e decisão",
+        "description": "O experimento tem hipótese, medidas de resultado e processo, linha de base ou limitação declarada, período e critério de decisão que orientam o próximo passo."
+      }
+    ]
+  }
+}

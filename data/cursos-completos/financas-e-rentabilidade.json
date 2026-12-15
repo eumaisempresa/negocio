@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-06",
+  "slug": "financas-e-rentabilidade",
+  "title": "Finanças, Caixa e Rentabilidade",
+  "summary": "Use informações financeiras essenciais para proteger liquidez, entender margem, tomar decisões de preço e alocar recursos com mais clareza.",
+  "objective": "Interpretar os principais sinais financeiros de um negócio ativo e criar rotinas simples para acompanhar caixa, custos, margem, orçamento e cenários.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Ler os números essenciais do negócio",
+      "outcome": "Produzir um painel inicial que diferencie caixa, vendas, custos, despesas, resultado e valores a receber, registrando fatos, hipóteses e lacunas de informação.",
+      "lesson": "Finanças começam por uma leitura confiável do que já aconteceu, não por uma planilha sofisticada. Separe entradas e saídas de caixa do resultado econômico: uma venda pode estar registrada, mas ainda não ter sido recebida; uma compra pode ser paga agora e beneficiar vários períodos. Observe, no mínimo, vendas realizadas, recebimentos, pagamentos, valores a receber, compromissos, custos diretamente ligados às ofertas, despesas de funcionamento e saldo disponível. Registre a fonte e a data de cada informação. Se houver diferença entre extrato, sistema e memória, trate-a como lacuna a investigar, não como dado certo. Por exemplo, uma pequena oficina pode ter movimento de vendas estável, mas caixa pressionado porque parcela recebimentos e concentra pagamentos de fornecedores. O primeiro diagnóstico deve mostrar esse descompasso. Uma planilha simples, com categorias consistentes e período comparável, já permite enxergar tendências. A IA pode ajudar a organizar categorias ou apontar perguntas, mas a pessoa responsável precisa conferir documentos, contexto e classificação antes de decidir.",
+      "activity": "Em até 30–60 minutos, reúna os registros financeiros disponíveis do período mais recente que possa ser comparado. Monte uma tabela com vendas, recebimentos, pagamentos, valores a receber, compromissos, custos, despesas e saldo. Marque cada linha como fato confirmado, hipótese ou informação faltante e escreva três perguntas para esclarecer as maiores divergências. Produto observável: painel inicial datado, com fontes e lacunas identificadas.",
+      "book_prompt": "Abra o Book com um retrato datado do negócio: escolha um período comparável, registre vendas, recebimentos, pagamentos, valores a receber, compromissos, custos, despesas e saldo usando as fontes que realmente consultou. Para cada bloco, marque fato confirmado, hipótese ou lacuna e escreva três perguntas para tornar o retrato confiável. Se ainda não tiver acesso a um negócio ativo, use um caso em operação escolhido para estudo e identifique observações e suposições.",
+      "quiz": {
+        "question": "Uma empresa vende parcelado e paga fornecedores à vista. Qual leitura ajuda melhor a explicar por que o saldo disponível caiu mesmo com vendas estáveis?",
+        "options": [
+          "Comparar recebimentos e pagamentos por data, separando-os das vendas registradas e dos compromissos futuros.",
+          "Considerar todo o valor vendido como caixa já disponível.",
+          "Concluir que a margem é positiva e, portanto, não há risco financeiro.",
+          "Substituir os registros por uma estimativa baseada na memória da equipe."
+        ],
+        "answer_index": 0,
+        "explanation": "Vendas e caixa seguem momentos diferentes. Comparar as datas de recebimentos, pagamentos e compromissos revela o descompasso de liquidez."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Fluxo de caixa e capital de giro",
+      "outcome": "Construir uma visão de entradas, saídas e compromissos futuros que revele necessidades de capital de giro e antecipe decisões de liquidez.",
+      "lesson": "Fluxo de caixa é a visão do dinheiro que entra e sai ao longo do tempo. Ele ajuda a responder se o negócio consegue cumprir compromissos, mesmo quando o resultado parece positivo. Organize entradas por origem e data provável de recebimento; organize saídas por fornecedor, equipe, operação, impostos ou outros compromissos conforme os registros disponíveis, sem presumir regras específicas. O capital de giro é o recurso necessário para sustentar o ciclo entre pagar, produzir, vender e receber. Quanto maior o intervalo entre desembolso e recebimento, maior a atenção exigida. Imagine um comércio que compra antes de uma temporada e vende parcelado: o estoque e os recebíveis podem crescer enquanto o saldo disponível diminui. O fluxo deve distinguir valores confirmados de previsões, explicitar incertezas e ser atualizado quando uma entrada atrasar ou uma despesa mudar. O objetivo não é adivinhar o futuro, mas criar visibilidade suficiente para negociar prazos, priorizar pagamentos e evitar decisões baseadas apenas no saldo de hoje. Use cenários prudentes quando houver pouca evidência.",
+      "activity": "Em até 30–60 minutos, liste as entradas esperadas e as saídas comprometidas para as próximas semanas, indicando data, valor registrado, fonte e grau de certeza. Destaque os períodos em que as saídas podem superar as entradas e escreva uma ação reversível para cada ponto de atenção, como confirmar recebimento, renegociar prazo ou adiar gasto não essencial. Produto observável: fluxo de caixa projetado, com premissas e alertas.",
+      "book_prompt": "Registre no Book um mapa de liquidez das próximas semanas: liste cada entrada esperada e saída comprometida com data, valor documentado, fonte e grau de certeza. Destaque o primeiro intervalo em que o caixa pode ficar pressionado e anote uma ação reversível, seu responsável e o sinal que indicará se funcionou. Diferencie compromissos confirmados de previsões; em caso de estudo, rotule as hipóteses e fontes.",
+      "quiz": {
+        "question": "Qual prática torna uma projeção de fluxo de caixa mais útil para decidir sobre um compromisso próximo?",
+        "options": [
+          "Projetar apenas o saldo de hoje, pois previsões sempre são incertas.",
+          "Misturar entradas confirmadas e possíveis sem indicar a diferença.",
+          "Separar entradas e saídas por data, fonte e grau de certeza, atualizando a projeção quando surgirem mudanças.",
+          "Assumir que todo recebimento ocorrerá na data originalmente combinada."
+        ],
+        "answer_index": 2,
+        "explanation": "Uma projeção útil explicita datas, fontes e incertezas. Assim, é possível antecipar períodos de pressão e revisar decisões quando as premissas mudam."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Custos, despesas e margem de contribuição",
+      "outcome": "Classificar custos e despesas do negócio e estimar a margem de contribuição de cada oferta com base em dados registrados e premissas explícitas.",
+      "lesson": "Custos são recursos consumidos para entregar uma oferta; despesas sustentam a operação, a gestão ou a venda. A classificação depende do negócio e precisa ser consistente: um insumo diretamente usado em um serviço tende a acompanhar a entrega, enquanto aluguel e ferramentas podem existir mesmo quando o volume varia. A margem de contribuição mostra quanto sobra da receita de uma oferta depois dos gastos diretamente associados a ela, antes de considerar despesas comuns da estrutura. Não confunda margem com lucro final. Para analisar uma oferta, registre preço praticado, recebimento efetivo quando relevante e custos diretamente atribuíveis, incluindo perdas ou comissões que estejam documentadas. Se um recurso for compartilhado, declare o critério de rateio ou deixe a incerteza visível. Uma padaria pode descobrir que um item vende bastante, mas consome mais embalagem, tempo e perdas do que se imaginava. A análise não deve punir automaticamente uma oferta: ela serve para investigar, comparar e decidir com contexto. Reavalie a classificação quando a operação mudar e preserve os registros que sustentam a conclusão.",
+      "activity": "Escolha até três ofertas relevantes e, em 30–60 minutos, faça uma ficha para cada uma: receita observada, custos diretamente ligados, itens incertos e margem de contribuição calculada a partir dos dados disponíveis. Compare as fichas e registre quais custos precisam de melhor medição, sem transformar estimativa em fato. Produto observável: matriz de ofertas com critérios, fontes e decisões de investigação.",
+      "book_prompt": "Crie no Book uma matriz de até três ofertas. Para cada uma, transcreva preço ou receita observada, custos diretamente atribuíveis, itens incertos, critério de rateio quando houver recurso compartilhado e margem de contribuição calculada a partir dos dados disponíveis. Feche com uma pergunta de medição para cada incerteza e uma decisão de investigação; não apresente estimativa como fato.",
+      "quiz": {
+        "question": "Ao comparar ofertas, qual cálculo apoia melhor uma decisão sobre contribuição antes das despesas comuns da estrutura?",
+        "options": [
+          "Faturamento total menos qualquer gasto do negócio, sem distinguir sua natureza.",
+          "Receita da oferta menos os custos diretamente atribuíveis, deixando premissas e rateios visíveis.",
+          "Preço praticado menos o aluguel, mesmo que o aluguel não varie com a oferta.",
+          "Número de unidades vendidas, sem considerar custos ou perdas."
+        ],
+        "answer_index": 1,
+        "explanation": "A margem de contribuição relaciona a receita da oferta aos custos diretamente ligados à entrega. Despesas comuns e incertezas são tratadas separadamente."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Preço, mix e rentabilidade por oferta",
+      "outcome": "Elaborar uma decisão documentada sobre preço e mix de ofertas, relacionando margem, capacidade, demanda observada e riscos da mudança.",
+      "lesson": "Preço não é apenas um número aplicado à concorrência: precisa dialogar com custos, valor percebido, capacidade de entrega, condições de pagamento e objetivo da oferta. O mix é a combinação de produtos ou serviços que ocupa tempo, estoque, equipe e atenção. Uma oferta com margem maior pode exigir muita capacidade; outra com margem menor pode abrir relacionamento, utilizar um recurso ocioso ou complementar a venda. Por isso, compare rentabilidade por oferta com evidências de volume, esforço, retrabalho, prazo e recebimento, em vez de olhar somente para faturamento. Antes de alterar um preço, separe fatos, hipóteses e evidências: o custo aumentou de forma documentada? Clientes recusaram a condição? A proposta entrega valor percebido? Teste uma mudança controlada quando possível, definindo o que será observado e por quanto tempo, sem comprometer a operação. A IA pode organizar comparações e sugerir perguntas, mas não deve inventar disposição de pagamento nem substituir conversa com clientes e conhecimento do negócio. Registre também os efeitos sobre ofertas relacionadas e sobre a experiência entregue.",
+      "activity": "Em até 30–60 minutos, selecione uma oferta ou combinação de ofertas. Compare preço praticado, margem de contribuição, esforço de entrega, capacidade consumida, recebimento e evidências de demanda. Escreva uma recomendação entre manter, ajustar, combinar ou investigar, com hipótese, risco, indicador de observação e condição para interromper o teste. Produto observável: ficha de decisão de preço e mix, assinada pela pessoa responsável.",
+      "book_prompt": "Registre no Book uma decisão de preço e mix sobre uma oferta ou combinação real. Compare preço, margem de contribuição, esforço, capacidade, prazo de recebimento e sinais de demanda. Escolha manter, ajustar, combinar ou investigar e documente hipótese, risco, indicador, duração do teste e condição de interrupção. Inclua efeitos sobre ofertas relacionadas e experiência entregue.",
+      "quiz": {
+        "question": "Uma oferta tem margem maior, mas consome quase toda a capacidade da equipe e exige muito retrabalho. Qual é a melhor próxima decisão?",
+        "options": [
+          "Escolhê-la automaticamente, porque a maior margem sempre determina o melhor mix.",
+          "Abandoná-la imediatamente, porque qualquer retrabalho torna a oferta inviável.",
+          "Olhar somente o faturamento para evitar decisões subjetivas.",
+          "Comparar margem com capacidade, esforço, retrabalho, recebimento e demanda, e testar uma mudança controlada se fizer sentido."
+        ],
+        "answer_index": 3,
+        "explanation": "Rentabilidade precisa ser lida junto com capacidade e qualidade da entrega. Comparação contextual e teste controlado reduzem o risco de decidir por um único indicador."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Orçamento e controle de gastos",
+      "outcome": "Montar um orçamento operacional simples, com limites de gasto, responsáveis, justificativas e rotina de comparação entre previsto e realizado.",
+      "lesson": "Orçamento é uma hipótese organizada sobre como os recursos serão usados; não é uma promessa de que o futuro obedecerá à planilha. Comece pelo diagnóstico: identifique gastos recorrentes, variáveis, discricionários e compromissos já assumidos. Relacione cada item a uma finalidade e a uma pessoa responsável por acompanhar. Em vez de cortar tudo de forma indiscriminada, proteja o que sustenta entrega, segurança, relacionamento e continuidade; questione o que não tem uso comprovado ou pode ser substituído. Compare previsto e realizado com periodicidade compatível com a velocidade do negócio. Quando surgir uma diferença, registre a causa: volume, preço, atraso, erro de classificação, decisão deliberada ou evento inesperado. Um pequeno estúdio pode descobrir que várias assinaturas são pouco usadas, enquanto uma manutenção essencial foi adiada. O orçamento deve permitir corrigir a rota sem esconder problemas. Crie níveis de decisão proporcionais à maturidade: em operação simples, uma lista categorizada e uma revisão periódica podem bastar. Se usar IA para classificar gastos, confira amostras e mantenha a aprovação humana.",
+      "activity": "Em até 30–60 minutos, consolide os gastos recorrentes e previstos em categorias, finalidade, responsável e prioridade. Registre o previsto, o realizado quando disponível, a diferença e a explicação. Escolha apenas uma ou duas ações de controle reversíveis, como cancelar uso comprovadamente desnecessário ou exigir justificativa antes de novo compromisso. Produto observável: orçamento operacional enxuto, com responsáveis e regra de revisão.",
+      "book_prompt": "Monte no Book um orçamento operacional de uma página para um ciclo definido pelo negócio: categorize gastos recorrentes, variáveis, discricionários e compromissos assumidos; informe finalidade, responsável, prioridade, previsto e realizado quando disponível. Explique as principais diferenças e selecione no máximo duas ações de controle reversíveis, com regra de revisão. Registre perguntas para confirmar obrigações com documentos ou orientação profissional, sem presumir regra específica.",
+      "quiz": {
+        "question": "O que diferencia um orçamento operacional útil de uma lista fixa de cortes?",
+        "options": [
+          "Relacionar gastos a finalidade, responsável, prioridade e comparação entre previsto e realizado.",
+          "Cortar todos os gastos variáveis, independentemente do efeito na operação.",
+          "Registrar apenas o total mensal, sem explicar diferenças.",
+          "Delegar a classificação à IA e aceitar suas categorias sem conferência."
+        ],
+        "answer_index": 0,
+        "explanation": "O orçamento orienta recursos e corrige a rota. Finalidade, responsabilidade e análise das variações ajudam a proteger o que sustenta a operação."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Cenários financeiros para decidir",
+      "outcome": "Construir cenários base, prudente e favorável para uma decisão financeira, explicitando premissas, sinais de alerta e gatilhos de revisão.",
+      "lesson": "Cenários não são previsões exatas; são formas disciplinadas de pensar sobre incerteza. Escolha uma decisão concreta, como contratar apoio, comprar estoque, ajustar uma oferta ou reduzir uma despesa. Primeiro registre a situação atual e os fatos disponíveis. Depois defina poucas variáveis que realmente podem mudar o resultado: volume de vendas, prazo de recebimento, preço, custo direto, capacidade ou gasto fixo. O cenário base representa a hipótese mais sustentada pelas evidências atuais; o prudente incorpora riscos plausíveis; o favorável mostra o que ocorreria se sinais positivos se confirmassem. Para cada um, descreva entradas, saídas, necessidade de caixa, margem e compromissos, sem esconder premissas. A utilidade está em comparar decisões e identificar limites: qual atraso ou queda exigiria rever o plano? Que sinal confirmaria a hipótese? Evite números inventados; use histórico próprio, documentos, cotações identificadas ou intervalos explicitamente marcados como estimativas. A IA pode ajudar a estruturar a tabela e testar combinações, mas a escolha dos pressupostos, dos riscos aceitáveis e do momento de agir continua humana.",
+      "activity": "Em até 30–60 minutos, escolha uma decisão pendente e crie três cenários em uma página. Para cada um, liste fatos usados, hipóteses, evidências, incertezas, impacto esperado no caixa e na margem, além de um gatilho de revisão. Termine com a menor ação reversível que permita obter informação antes de um compromisso maior. Produto observável: quadro de cenários com decisão provisória e critérios de acompanhamento.",
+      "book_prompt": "Escolha uma decisão financeira pendente e registre no Book um quadro com cenário base, prudente e favorável. Para cada cenário, liste fatos, hipóteses, evidências, incertezas, efeito sobre caixa e margem, compromissos e gatilho de revisão. Termine com a menor ação reversível que produza informação antes de compromisso maior. Valores estimados devem estar explicitamente marcados como estimativas.",
+      "quiz": {
+        "question": "Qual é a função mais adequada de cenários financeiros diante de uma decisão incerta?",
+        "options": [
+          "Produzir uma previsão exata para eliminar a necessidade de revisão.",
+          "Escolher o cenário favorável para justificar o investimento.",
+          "Comparar hipóteses e identificar sinais ou limites que indiquem quando revisar a decisão.",
+          "Substituir documentos e histórico por números inventados para completar a tabela."
+        ],
+        "answer_index": 2,
+        "explanation": "Cenários disciplinam o raciocínio sobre incerteza: mostram como premissas diferentes afetam caixa e margem e definem gatilhos de acompanhamento."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Rotina financeira, indicadores e responsabilidades",
+      "outcome": "Implantar uma rotina financeira leve, com indicadores definidos, responsáveis, fontes, frequência de revisão e registro das decisões tomadas.",
+      "lesson": "Uma leitura financeira só gera valor quando vira rotina de decisão. Defina poucos indicadores ligados às perguntas do negócio: há caixa para os compromissos próximos? O recebimento está atrasando? Quais ofertas contribuem mais depois dos custos diretamente associados? O gasto está dentro do combinado? Cada indicador precisa de definição, fonte, responsável, frequência e ação possível; um número sem resposta associada vira ornamentação. Em uma operação pequena, a rotina pode incluir uma conferência breve de caixa e recebimentos, uma revisão periódica de pagamentos e margem, e uma reunião de decisão baseada em exceções. Registre data, fato observado, interpretação, decisão, responsável e prazo de revisão. Isso cria memória e evita que hipóteses antigas sejam tratadas como verdades. Distribua responsabilidades de modo proporcional à equipe, com separação de conferência e aprovação quando for viável. Documentos devem ser protegidos e compartilhados apenas com quem precisa deles. IA pode resumir dados e sinalizar desvios, mas a validação humana deve permanecer clara. Ajuste a rotina se ela não for executada; continuidade simples é melhor que complexidade abandonada.",
+      "activity": "Em até 30–60 minutos, desenhe a rotina financeira do negócio em uma página: indicadores, definição, fonte, responsável, frequência, limite de atenção e resposta prevista. Faça uma primeira revisão com os dados disponíveis e registre uma decisão, uma incerteza e uma data de reavaliação. Produto observável: calendário ou checklist financeiro acompanhado de ata curta de decisão e responsabilidades.",
+      "book_prompt": "Feche o Book com o desenho da rotina financeira: até cinco indicadores, definição, fonte, responsável, frequência, limite de atenção e resposta prevista. Anexe o registro da primeira revisão, contendo uma decisão, uma incerteza, responsável e data de reavaliação. Inclua como os documentos serão protegidos e quem precisa acessá-los. Em caso de estudo, indique responsabilidades a confirmar na operação real.",
+      "quiz": {
+        "question": "Qual conjunto transforma um indicador financeiro em instrumento de gestão, e não apenas em número acompanhado?",
+        "options": [
+          "Um número publicado sem definição, fonte ou responsável.",
+          "Definição, fonte, responsável, frequência, limite de atenção e resposta prevista.",
+          "Muitos indicadores, mesmo que ninguém tenha tempo de revisá-los.",
+          "Um painel automatizado que dispense validação humana."
+        ],
+        "answer_index": 1,
+        "explanation": "O indicador ganha utilidade quando interpretação e ação estão combinadas com fonte, frequência e responsabilidade. A validação humana preserva o contexto."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Painel integrado e plano de decisão financeira do negócio",
+    "challenge": "Use os registros dos sete módulos para escolher uma decisão de gestão que o negócio ativo precisa tomar agora, como proteger liquidez, ajustar uma oferta, controlar gastos ou preparar um compromisso. Integre fatos, fontes, lacunas, fluxo de caixa, margem, orçamento, cenários e rotina de indicadores. Não trate estimativas como fatos e, em dúvidas contábeis, tributárias, jurídicas ou de conformidade, documente a pergunta, consulte fonte oficial e indique quando buscar apoio profissional.",
+    "deliverable": "Entregue um dossiê aplicado de até cinco páginas ou equivalente: painel datado com fatos, fontes e lacunas; fluxo de caixa projetado com alertas; matriz de ofertas e decisão de preço/mix; orçamento com variações e ações; três cenários da decisão; e rotina de indicadores com responsáveis, próxima revisão e uma decisão provisória reversível. Em caso de estudo, identifique hipóteses e o que precisaria ser confirmado na operação real.",
+    "rubric": [
+      "Evidência e clareza: diferencia fatos, hipóteses e lacunas; usa fontes e datas; conecta caixa, custos, margem e gastos sem inventar números.",
+      "Qualidade da decisão: apresenta ação de gestão coerente com os dados, compara riscos e cenários, define indicador ou gatilho e preserva alternativa reversível.",
+      "Execução e continuidade: entrega rotina viável com responsáveis, frequência, proteção das informações e data de revisão, incluindo perguntas para fontes oficiais ou apoio profissional quando necessário."
+    ]
+  }
+}

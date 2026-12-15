@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Escuta de clientes e equipe para diagnóstico",
+  "outcome": "Síntese de escutas curtas, com padrões, divergências, exemplos e perguntas que orientam a investigação do diagnóstico.",
+  "lesson": "Escutar clientes e equipe acrescenta o ponto de vista de quem recebe e executa o trabalho. Para diagnosticar, prefira perguntas abertas sobre fatos recentes: o que tentou fazer, onde esperou, o que precisou repetir, o que funcionou e o que quase impediu a conclusão. Fale com poucas pessoas escolhidas por contraste, como um cliente recorrente e um recente, ou alguém da linha de frente e alguém de apoio. Não prometa mudanças nem trate uma opinião como tendência. Registre frases ou situações sem dados pessoais desnecessários e separe relato de interpretação. Em uma oficina, clientes podem elogiar o prazo, enquanto a equipe relata horas extras para cumpri-lo; essa divergência é evidência de uma tensão a investigar, não prova de culpa. A síntese deve agrupar padrões, preservar casos diferentes e indicar o que ainda não foi perguntado. IA pode resumir transcrições autorizadas e sugerir temas, mas a validação do sentido e o cuidado com informações são responsabilidade humana.",
+  "activity": "Em até 60 minutos, faça duas escutas breves, uma com cliente ou usuário e outra com alguém da equipe, usando quatro perguntas sobre uma experiência recente. Registre contexto, fatos relatados, padrões e divergências, sem identificar pessoas além do necessário. Produto observável: síntese de uma página com três achados e duas perguntas abertas.",
+  "book_prompt": "No registro 5 do Book, sintetize duas escutas recentes — uma de cliente ou usuário e outra de alguém da equipe — sem incluir dados pessoais desnecessários. Para cada escuta, anote o contexto, o fato ou situação relatada e uma frase representativa; depois agrupe três achados, registre pelo menos uma convergência e uma divergência e formule duas perguntas abertas para investigação. Não transforme opinião isolada em tendência e, se usar um caso de estudo, diferencie falas documentadas de interpretação sua.",
+  "quiz": {
+    "question": "Como interpretar corretamente o fato de clientes elogiarem o prazo enquanto a equipe relata horas extras para cumpri-lo?",
+    "options": [
+      "Como prova de que a equipe é ineficiente e precisa ser substituída.",
+      "Como opinião contraditória que deve ser descartada até surgir uma média estatística.",
+      "Como uma divergência relevante, que indica uma tensão a investigar sem atribuir culpa automaticamente.",
+      "Como confirmação de que o prazo é o único indicador necessário."
+    ],
+    "answer_index": 2,
+    "explanation": "A divergência entre perspectivas é um achado diagnóstico: mostra que o resultado percebido pode estar sendo obtido com um custo operacional que merece investigação."
+  },
+  "course_id": "curso-01",
+  "course_title": "Raio-X da Gestão: diagnóstico do negócio ativo"
+}

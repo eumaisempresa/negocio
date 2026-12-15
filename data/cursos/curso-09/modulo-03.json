@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Painéis que apoiam decisões concretas",
+  "outcome": "Montar um painel mínimo, legível e ligado a uma decisão, com indicadores, período, fonte e próxima ação definidos.",
+  "lesson": "Painel não é coleção de gráficos: é uma interface para perceber uma situação e decidir o próximo passo. Comece pela decisão: reprogramar a operação, repor um item, acompanhar recebimentos ou revisar atendimento. Selecione poucos indicadores diretamente relacionados, mostre período e unidade e destaque a comparação relevante, como meta definida internamente, período anterior ou limite operacional. Um painel útil permite responder o que aconteceu, onde está a mudança, o que pode explicar e quem age agora. Evite cores decorativas, métricas sem dono e agregações que escondem exceções. Inclua a fonte e a data da última atualização para que a leitura tenha contexto. Quando a informação for insuficiente, sinalize a incerteza em vez de preencher a lacuna com suposição. Uma planilha bem estruturada pode ser suficiente; a ferramenta deve acompanhar a maturidade e a frequência de uso. Teste o painel com uma pessoa que não o construiu e observe onde surgem dúvidas.",
+  "activity": "Escolha uma decisão semanal e crie um painel mínimo em papel ou planilha com até cinco indicadores. Para cada um, inclua período, fonte, data de atualização, interpretação e ação possível. Peça a alguém da equipe para responder à decisão usando apenas o painel. Entregável: painel e registro das dúvidas ou ajustes feitos.",
+  "book_prompt": "Crie a página de painel do seu Book para uma decisão semanal concreta do negócio ativo. Selecione no máximo cinco indicadores, registre fonte, período, atualização, leitura e ação associada, e deixe explícito quem decide o próximo passo. Teste o painel com outra pessoa ou leitura simulada e acrescente dúvidas e ajustes. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Qual característica mostra que um painel está apoiando uma decisão, e não apenas exibindo dados?",
+    "options": [
+      "Reunir muitos gráficos e cores.",
+      "Mostrar somente o total acumulado.",
+      "Esconder exceções para simplificar.",
+      "Partir de uma decisão concreta, informar contexto e apontar quem age e qual próximo passo é possível."
+    ],
+    "answer_index": 3,
+    "explanation": "Um painel útil seleciona indicadores relevantes, informa contexto e conecta a leitura a uma ação e a um responsável."
+  },
+  "course_id": "curso-09",
+  "course_title": "Dados, Tecnologia e IA Aplicada"
+}

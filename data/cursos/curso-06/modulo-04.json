@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Preço, mix e rentabilidade por oferta",
+  "outcome": "Elaborar uma decisão documentada sobre preço e mix de ofertas, relacionando margem, capacidade, demanda observada e riscos da mudança.",
+  "lesson": "Preço não é apenas um número aplicado à concorrência: precisa dialogar com custos, valor percebido, capacidade de entrega, condições de pagamento e objetivo da oferta. O mix é a combinação de produtos ou serviços que ocupa tempo, estoque, equipe e atenção. Uma oferta com margem maior pode exigir muita capacidade; outra com margem menor pode abrir relacionamento, utilizar um recurso ocioso ou complementar a venda. Por isso, compare rentabilidade por oferta com evidências de volume, esforço, retrabalho, prazo e recebimento, em vez de olhar somente para faturamento. Antes de alterar um preço, separe fatos, hipóteses e evidências: o custo aumentou de forma documentada? Clientes recusaram a condição? A proposta entrega valor percebido? Teste uma mudança controlada quando possível, definindo o que será observado e por quanto tempo, sem comprometer a operação. A IA pode organizar comparações e sugerir perguntas, mas não deve inventar disposição de pagamento nem substituir conversa com clientes e conhecimento do negócio. Registre também os efeitos sobre ofertas relacionadas e sobre a experiência entregue.",
+  "activity": "Em até 30–60 minutos, selecione uma oferta ou combinação de ofertas. Compare preço praticado, margem de contribuição, esforço de entrega, capacidade consumida, recebimento e evidências de demanda. Escreva uma recomendação entre manter, ajustar, combinar ou investigar, com hipótese, risco, indicador de observação e condição para interromper o teste. Produto observável: ficha de decisão de preço e mix, assinada pela pessoa responsável.",
+  "book_prompt": "Registre no Book uma decisão de preço e mix sobre uma oferta ou combinação real. Compare preço, margem de contribuição, esforço, capacidade, prazo de recebimento e sinais de demanda. Escolha manter, ajustar, combinar ou investigar e documente hipótese, risco, indicador, duração do teste e condição de interrupção. Inclua efeitos sobre ofertas relacionadas e experiência entregue.",
+  "quiz": {
+    "question": "Uma oferta tem margem maior, mas consome quase toda a capacidade da equipe e exige muito retrabalho. Qual é a melhor próxima decisão?",
+    "options": [
+      "Escolhê-la automaticamente, porque a maior margem sempre determina o melhor mix.",
+      "Abandoná-la imediatamente, porque qualquer retrabalho torna a oferta inviável.",
+      "Olhar somente o faturamento para evitar decisões subjetivas.",
+      "Comparar margem com capacidade, esforço, retrabalho, recebimento e demanda, e testar uma mudança controlada se fizer sentido."
+    ],
+    "answer_index": 3,
+    "explanation": "Rentabilidade precisa ser lida junto com capacidade e qualidade da entrega. Comparação contextual e teste controlado reduzem o risco de decidir por um único indicador."
+  },
+  "course_id": "curso-06",
+  "course_title": "Finanças, Caixa e Rentabilidade"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Segmentos, necessidades e contexto de uso",
+  "outcome": "Produzir um mapa inicial de segmentos atendidos, necessidades observáveis e contextos de uso, distinguindo fatos, hipóteses e lacunas de informação.",
+  "lesson": "Experiência começa antes do atendimento: depende de quem usa a oferta, em qual situação, com que objetivo e sob quais restrições. Segmentar não é apenas separar por idade ou tamanho; é agrupar clientes que enfrentam necessidades e contextos semelhantes. Para cada segmento, descreva o trabalho que a pessoa ou organização tenta realizar, o resultado esperado, os obstáculos e o que considera uma boa entrega. Use fatos já registrados, como pedidos, dúvidas, reclamações e recorrência, e marque como hipótese aquilo que ainda precisa ser confirmado. Por exemplo, uma pequena gráfica pode perceber dois grupos: comerciantes que precisam de reposição rápida de cartões e escolas que planejam materiais com antecedência. A urgência, o modo de aprovação e o risco percebido são diferentes, embora ambos comprem impressão. O mapa não precisa ser perfeito: deve orientar a próxima escuta e evitar melhorias baseadas em um cliente típico imaginário. Preserve também segmentos que já funcionam bem antes de mudar processos.",
+  "activity": "Escolha uma oferta ativa e preencha uma folha com três segmentos observados. Para cada um, registre: situação de uso, necessidade principal, resultado esperado, barreira, evidência disponível e hipótese a investigar. Marque cada item como fato, hipótese ou lacuna. Produto observável: mapa de segmentos em uma página e uma pergunta de investigação para cada lacuna.",
+  "book_prompt": "Abra o Book com um retrato editável da oferta ativa escolhida: nome da oferta, três segmentos realmente atendidos, situação de uso de cada um, necessidade principal, barreira observada e evidência disponível. Marque cada afirmação como fato, hipótese ou lacuna e feche com uma pergunta que você investigará na próxima escuta. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Ao segmentar clientes de uma oferta ativa, qual abordagem produz um mapa mais útil para orientar a próxima investigação?",
+    "options": [
+      "Separar clientes apenas por idade ou tamanho, pois essas categorias são fáceis de medir.",
+      "Agrupar clientes por necessidades e contextos de uso semelhantes, distinguindo fatos, hipóteses e lacunas.",
+      "Escolher um cliente considerado típico e generalizar suas preferências para os demais.",
+      "Priorizar somente o segmento que reclama mais, descartando os que já têm boa experiência."
+    ],
+    "answer_index": 1,
+    "explanation": "Segmentos úteis conectam necessidades e contextos de uso a evidências, deixando explícito o que ainda precisa ser confirmado."
+  },
+  "course_id": "curso-03",
+  "course_title": "Clientes e Experiência"
+}

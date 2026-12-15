@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Marca, posicionamento e promessa responsável",
+  "outcome": "Produzir uma declaração de posicionamento e uma promessa de valor coerentes com a capacidade real do negócio.",
+  "lesson": "Marketing começa antes da divulgação: começa pela clareza sobre quem o negócio atende, qual problema ajuda a resolver e por que sua oferta merece consideração. Marca é o conjunto de associações construídas nas experiências; posicionamento é a escolha de um espaço relevante na mente de um público; promessa é o benefício que o negócio se compromete a entregar. Uma promessa responsável é específica o bastante para orientar a comunicação, mas não garante o que depende de fatores fora do controle. Primeiro, observe fatos: clientes atuais, resultados entregues, reclamações, diferenciais comprováveis e limites operacionais. Depois, formule uma hipótese de posicionamento e procure evidências. Por exemplo, uma pequena empresa de manutenção pode se posicionar como apoio rápido para comércios que precisam reduzir interrupções, em vez de dizer apenas que oferece qualidade. A mensagem deve combinar público, necessidade, solução e prova disponível. Se a capacidade ainda for limitada, prefira “atendimento com prazo combinado” a “resolvemos tudo imediatamente”.",
+  "activity": "Preencha uma folha com quatro campos: público atendido hoje, problema observado, solução entregue e evidência disponível. Em seguida, escreva duas versões de posicionamento no formato “Para [público] que precisa de [necessidade], oferecemos [solução], com [prova ou modo de entrega]”. Marque fatos, hipóteses e lacunas com etiquetas diferentes e escolha uma versão para testar por uma semana. Produto observável: uma declaração de posicionamento revisada e uma lista de evidências e limites.",
+  "book_prompt": "Abra uma página do seu Book chamada ‘Posicionamento atual’. Escolha uma oferta que o negócio realmente entrega e registre: público atendido hoje, problema observado, solução, provas disponíveis, limites operacionais e a versão de posicionamento que será testada. Marque cada item como fato, hipótese ou lacuna e anote a data e a pessoa responsável pela revisão. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e deixe explícito o que é evidência pública e o que é hipótese.",
+  "quiz": {
+    "question": "Qual formulação melhor representa um posicionamento responsável para um negócio ativo?",
+    "options": [
+      "Atendemos todo mundo com a melhor qualidade e resolvemos qualquer problema imediatamente.",
+      "Para pequenos comércios que precisam reduzir interrupções, oferecemos manutenção com prazo combinado e registros de atendimento.",
+      "Somos uma empresa inovadora, completa e líder, sem necessidade de detalhar público ou prova.",
+      "Prometemos o resultado máximo, mesmo quando ele depende de fatores fora do controle do negócio."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda opção define público, necessidade, solução e uma forma verificável de entrega sem prometer o que o negócio não controla."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

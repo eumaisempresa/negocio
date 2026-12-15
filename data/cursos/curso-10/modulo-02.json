@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Controles, responsabilidades e rastreabilidade",
+  "outcome": "Criar um mapa enxuto de controles para processos críticos, com responsável, evidência e frequência de verificação.",
+  "lesson": "Controle é uma prática que reduz a chance de erro, perda, atraso ou decisão sem base; não é sinônimo de fiscalização excessiva. Um controle útil responde a quatro perguntas: o que precisa ser protegido, quem executa, que evidência fica registrada e quem verifica em qual frequência. Em uma clínica pequena, por exemplo, confirmar a agenda do dia, registrar alterações e conferir recebimentos são controles diferentes, ainda que ocorram no mesmo fluxo. A responsabilidade deve ser clara: quem executa não precisa ser a única pessoa a verificar, sobretudo quando há dinheiro, dados sensíveis, estoque ou compromissos relevantes envolvidos. Comece pelos processos que, se falharem, interrompem a operação ou geram retrabalho expressivo. Preserve controles que funcionam e elimine registros que ninguém consulta. Uma planilha, checklist ou pasta compartilhada pode bastar, desde que tenha versão, data e critério de conferência. Rastreabilidade não é guardar tudo: é conseguir reconstruir o que aconteceu, por que aconteceu e qual ação foi tomada. IA pode ajudar a encontrar lacunas em um fluxo descrito, mas não deve aprovar evidências por conta própria.",
+  "activity": "Escolha um processo crítico, como vendas, compras, atendimento ou fechamento financeiro, e desenhe suas cinco a sete etapas. Ao lado de cada etapa, indique risco evitado, responsável, evidência mínima e frequência de conferência. Remova um controle redundante ou adicione um ponto de verificação necessário. Produto observável: mapa de controles com uma primeira checagem registrada.",
+  "book_prompt": "No Book, registre o Mapa de controles de um processo crítico do seu negócio (vendas, compras, atendimento ou fechamento financeiro). Descreva as cinco a sete etapas reais, o risco que cada controle reduz, quem executa, qual evidência mínima fica guardada e com que frequência alguém confere. Inclua a primeira checagem realizada, apontando um controle redundante removido ou uma lacuna corrigida. Se estiver estudando um caso, diferencie evidência observada de hipótese.",
+  "quiz": {
+    "question": "Ao desenhar controles para um processo crítico, qual combinação oferece a evidência mais útil para acompanhamento?",
+    "options": [
+      "Uma lista extensa de regras, mesmo que ninguém saiba quem as verifica.",
+      "Um registro único no fim do mês, sem relação com as etapas do processo.",
+      "Apenas a assinatura da pessoa que executou, sem critério de conferência.",
+      "Para cada etapa, risco reduzido, responsável, evidência mínima e frequência de verificação."
+    ],
+    "answer_index": 3,
+    "explanation": "O controle é útil quando liga a etapa ao risco, define execução e deixa uma evidência que outra pessoa pode conferir em frequência adequada. Quantidade de registros, sozinha, não garante controle."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

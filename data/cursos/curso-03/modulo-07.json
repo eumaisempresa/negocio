@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Indicadores e experimentos de experiência",
+  "outcome": "Montar um painel mínimo de experiência e um experimento controlado com hipótese, medida, período, critério de decisão e registro de aprendizados.",
+  "lesson": "Indicadores ajudam a enxergar se uma experiência está melhorando, mas não substituem a compreensão do contexto. Combine uma medida de resultado, como conclusão sem retrabalho ou retorno do cliente, com uma medida de processo, como tempo até a atualização ou número de contatos para resolver algo, e evidências qualitativas. Defina a linha de base com os dados disponíveis, sem inventar precisão. Um experimento deve ser pequeno, reversível e comparável: escreva “se fizermos X para este segmento e momento, esperamos Y, porque Z”. Por exemplo, uma assistência pode testar uma mensagem de atualização durante a espera e observar contatos repetidos, tempo percebido e comentários, comparando períodos semelhantes quando possível. Registre o que mudou, o que permaneceu constante, exceções e limitações. O resultado pode confirmar, ajustar ou rejeitar a hipótese; nenhum desfecho autoriza generalização imediata. IA pode ajudar a organizar registros ou sugerir perguntas, mas a equipe decide o que medir e interpreta o significado. Ao final, escolha manter, adaptar, interromper ou investigar mais antes de padronizar.",
+  "activity": "Escolha uma melhoria dos módulos anteriores e escreva uma ficha de experimento: hipótese, público, mudança, período, indicador de resultado, indicador de processo, linha de base, critério de decisão e responsável pelo registro. Produto observável: ficha preenchida e modelo simples de acompanhamento para a primeira rodada.",
+  "book_prompt": "Feche o Book com uma ficha de experimento de experiência ligada a uma melhoria anterior. Preencha hipótese no formato “se..., esperamos..., porque...”, público, mudança, período, indicador de resultado, indicador de processo, linha de base disponível, critério de decisão, responsável pelo registro e limitações. Inclua uma tabela simples para acompanhar a primeira rodada e campos para decidir manter, adaptar, interromper ou investigar mais. Use um caso de negócio em operação se necessário.",
+  "quiz": {
+    "question": "Qual ficha de experimento permite avaliar uma melhoria de experiência sem atribuir causalidade indevida?",
+    "options": [
+      "Definir apenas uma meta de satisfação e declarar sucesso se houver qualquer comentário positivo.",
+      "Escrever hipótese, público, mudança, período, medidas de resultado e processo, linha de base e critério de decisão.",
+      "Alterar vários pontos da jornada ao mesmo tempo para acelerar a transformação.",
+      "Esperar dados perfeitos antes de testar, evitando qualquer decisão com incerteza."
+    ],
+    "answer_index": 1,
+    "explanation": "Uma hipótese delimitada, medidas complementares, comparação possível e critério explícito tornam o teste interpretável, ainda que limitado."
+  },
+  "course_id": "curso-03",
+  "course_title": "Clientes e Experiência"
+}

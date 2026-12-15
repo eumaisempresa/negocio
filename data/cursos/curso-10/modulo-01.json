@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Governança prática e direitos de decisão",
+  "outcome": "Definir quem decide o quê, com quais informações, limites e registros, em uma matriz de decisões aplicável à rotina do negócio.",
+  "lesson": "Governança prática é tornar explícito como o negócio decide, acompanha e corrige sua atuação. Ela não exige comitês complexos: começa por separar decisões operacionais, táticas e estratégicas, identificar o responsável por cada uma e definir quando uma questão precisa ser escalada. Um direito de decisão combina autoridade, limite e prestação de contas. Por exemplo, em uma pequena distribuidora, a pessoa do estoque pode ajustar a reposição dentro de um limite previamente definido; compras maiores ou mudanças de fornecedor exigem avaliação do responsável financeiro e da operação. A decisão deve registrar fato observado, hipótese, alternativa considerada, responsável, prazo de revisão e evidência esperada. Assim, uma escolha não depende apenas de memória ou hierarquia informal. Antes de mudar, observe como o negócio já decide, onde surgem atrasos e quais conflitos se repetem. Use IA, se conveniente, para organizar informações ou sugerir perguntas, mas mantenha a decisão e a validação com pessoas que conhecem o contexto. Governança leve aumenta clareza sem criar burocracia desproporcional.",
+  "activity": "Em 30 a 60 minutos, liste de cinco a oito decisões recorrentes do negócio. Para cada uma, registre responsável, pessoas consultadas, limite de autonomia, informação mínima necessária, prazo e condição de revisão. Marque as decisões sem dono claro e escolha uma para testar a nova rotina nesta semana. Produto observável: uma matriz de direitos de decisão com data de revisão.",
+  "book_prompt": "Abra uma página do Book chamada Matriz de decisões do meu negócio. Escolha cinco a oito decisões recorrentes que realmente acontecem na operação e registre, para cada uma, o responsável final, quem precisa ser consultado, o limite de autonomia, a informação mínima, o prazo e a data de revisão. Destaque uma decisão sem dono claro e escreva como você testará esse novo acordo nesta semana. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e deixe explícitas as suposições.",
+  "quiz": {
+    "question": "Qual prática torna uma decisão recorrente mais rastreável sem criar burocracia desproporcional?",
+    "options": [
+      "Concentrar todas as decisões na pessoa proprietária para evitar divergências.",
+      "Registrar responsável, limite, informação usada, alternativa considerada e data de revisão.",
+      "Criar uma reunião fixa para aprovar qualquer decisão, independentemente do impacto.",
+      "Delegar a decisão e dispensar registros quando a pessoa responsável tiver experiência."
+    ],
+    "answer_index": 1,
+    "explanation": "Uma decisão rastreável combina autoridade e limite com contexto, responsável e revisão. Isso preserva agilidade e permite aprender ou corrigir sem depender apenas da memória ou da hierarquia."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

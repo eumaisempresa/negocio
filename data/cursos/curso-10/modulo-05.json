@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Continuidade operacional e resiliência",
+  "outcome": "Definir um plano simples para manter funções essenciais e recuperar a operação diante de interrupções plausíveis.",
+  "lesson": "Continuidade operacional é a capacidade de manter funções essenciais, reduzir danos e retomar o trabalho depois de uma interrupção. Resiliência não significa prever todos os desastres; significa conhecer dependências, preparar respostas praticáveis e aprender com incidentes. Primeiro, identifique o que não pode parar por muito tempo: atendimento, recebimento, entrega, acesso a dados ou comunicação com clientes. Depois mapeie recursos indispensáveis, como pessoas-chave, sistemas, fornecedores, energia e canais de contato. Para uma empresa de serviços que depende de um único sistema, uma rotina de exportação autorizada, um canal alternativo e instruções de atendimento manual podem ser mais úteis que um plano extenso. Defina gatilho de ativação, responsável, sequência de ações, mensagem para públicos afetados e critério de retorno. Teste uma parte pequena, como localizar contatos ou operar por um período curto com o procedimento alternativo. O teste revela lacunas sem causar uma interrupção real. Registre fatos do teste e hipóteses que ainda precisam de comprovação. IA pode ajudar a transformar anotações em checklist, mas não deve decidir prioridades durante uma crise sem supervisão humana.",
+  "activity": "Selecione uma interrupção plausível, como queda de sistema, falta de pessoa-chave ou atraso de fornecedor. Em 30 a 60 minutos, documente funções essenciais, dependências, gatilho, responsável, ações das primeiras horas, comunicação e critério de retomada. Faça um teste de mesa com outra pessoa e registre duas lacunas. Produto observável: plano de continuidade de uma página e registro do teste.",
+  "book_prompt": "Abra no Book uma página de Plano de continuidade de uma página para uma interrupção plausível do negócio, como queda de sistema, ausência de pessoa-chave ou atraso de fornecedor. Registre as funções essenciais, dependências, gatilho de ativação, responsável, ações das primeiras horas, mensagem para as pessoas afetadas e critério de retomada. Faça um teste de mesa curto com outra pessoa, anote o que foi observado e registre duas lacunas ou hipóteses a validar. Para um caso de estudo, indique quais partes foram inferidas.",
+  "quiz": {
+    "question": "Qual elemento torna um plano de continuidade testável e útil durante uma interrupção plausível?",
+    "options": [
+      "Uma descrição ampla de todos os desastres possíveis, sem responsáveis definidos.",
+      "Funções essenciais, gatilho, responsável, ações iniciais, comunicação, critério de retomada e teste de mesa.",
+      "A promessa de que a equipe improvisará, pois planos ficam desatualizados.",
+      "A compra antecipada de ferramentas, mesmo sem identificar dependências ou prioridades."
+    ],
+    "answer_index": 1,
+    "explanation": "Um plano operacional precisa orientar decisões nas primeiras horas e indicar quando retomar. Um teste de mesa revela lacunas com baixo custo antes de uma interrupção real."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

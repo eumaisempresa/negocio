@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Ler os números essenciais do negócio",
+  "outcome": "Produzir um painel inicial que diferencie caixa, vendas, custos, despesas, resultado e valores a receber, registrando fatos, hipóteses e lacunas de informação.",
+  "lesson": "Finanças começam por uma leitura confiável do que já aconteceu, não por uma planilha sofisticada. Separe entradas e saídas de caixa do resultado econômico: uma venda pode estar registrada, mas ainda não ter sido recebida; uma compra pode ser paga agora e beneficiar vários períodos. Observe, no mínimo, vendas realizadas, recebimentos, pagamentos, valores a receber, compromissos, custos diretamente ligados às ofertas, despesas de funcionamento e saldo disponível. Registre a fonte e a data de cada informação. Se houver diferença entre extrato, sistema e memória, trate-a como lacuna a investigar, não como dado certo. Por exemplo, uma pequena oficina pode ter movimento de vendas estável, mas caixa pressionado porque parcela recebimentos e concentra pagamentos de fornecedores. O primeiro diagnóstico deve mostrar esse descompasso. Uma planilha simples, com categorias consistentes e período comparável, já permite enxergar tendências. A IA pode ajudar a organizar categorias ou apontar perguntas, mas a pessoa responsável precisa conferir documentos, contexto e classificação antes de decidir.",
+  "activity": "Em até 30–60 minutos, reúna os registros financeiros disponíveis do período mais recente que possa ser comparado. Monte uma tabela com vendas, recebimentos, pagamentos, valores a receber, compromissos, custos, despesas e saldo. Marque cada linha como fato confirmado, hipótese ou informação faltante e escreva três perguntas para esclarecer as maiores divergências. Produto observável: painel inicial datado, com fontes e lacunas identificadas.",
+  "book_prompt": "Abra o Book com um retrato datado do negócio: escolha um período comparável, registre vendas, recebimentos, pagamentos, valores a receber, compromissos, custos, despesas e saldo usando as fontes que realmente consultou. Para cada bloco, marque fato confirmado, hipótese ou lacuna e escreva três perguntas para tornar o retrato confiável. Se ainda não tiver acesso a um negócio ativo, use um caso em operação escolhido para estudo e identifique observações e suposições.",
+  "quiz": {
+    "question": "Uma empresa vende parcelado e paga fornecedores à vista. Qual leitura ajuda melhor a explicar por que o saldo disponível caiu mesmo com vendas estáveis?",
+    "options": [
+      "Comparar recebimentos e pagamentos por data, separando-os das vendas registradas e dos compromissos futuros.",
+      "Considerar todo o valor vendido como caixa já disponível.",
+      "Concluir que a margem é positiva e, portanto, não há risco financeiro.",
+      "Substituir os registros por uma estimativa baseada na memória da equipe."
+    ],
+    "answer_index": 0,
+    "explanation": "Vendas e caixa seguem momentos diferentes. Comparar as datas de recebimentos, pagamentos e compromissos revela o descompasso de liquidez."
+  },
+  "course_id": "curso-06",
+  "course_title": "Finanças, Caixa e Rentabilidade"
+}

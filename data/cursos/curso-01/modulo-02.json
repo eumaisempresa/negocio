@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Diagnóstico 360° sem prescrever cedo",
+  "outcome": "Quadro de diagnóstico 360° que registra fatos, hipóteses, evidências disponíveis e lacunas em seis dimensões do negócio.",
+  "lesson": "Diagnóstico 360° significa observar o negócio por ângulos complementares antes de escolher soluções. As dimensões são proposta de valor, clientes, operação, equipe, finanças e dados. A pergunta central não é “qual ferramenta comprar?”, mas “o que está acontecendo, para quem, com que evidência e em quais condições?”. Em uma loja de bairro, queda nas vendas pode estar ligada a mix inadequado, horário, atendimento, ruptura de estoque ou registro incompleto; prescrever divulgação imediatamente pode mascarar a causa. Use quatro colunas: fato, hipótese, evidência e lacuna. Fato é algo verificável em registro ou observação; hipótese é explicação provisória; evidência sustenta ou enfraquece a hipótese; lacuna mostra o que ainda falta saber. Faça uma rodada curta em cada dimensão e preserve o que funciona. Mudar só deve entrar depois de compreender maturidade, capacidade e restrições reais. Uma IA pode agrupar anotações, porém não deve transformar suposições em diagnóstico.",
+  "activity": "Reserve 45–60 minutos para criar uma matriz com as seis dimensões nas linhas e as colunas fato, hipótese, evidência e lacuna. Preencha ao menos dois itens por dimensão usando registros existentes e observação, sem sugerir soluções. Produto observável: matriz 360° com fontes ou datas para os fatos.",
+  "book_prompt": "No registro 2 do Book, transforme suas observações em um quadro 360° editável: crie uma seção para proposta de valor, clientes, operação, equipe, finanças e dados e, em cada uma, registre ao menos um fato, uma hipótese, a evidência disponível (com fonte ou data) e a lacuna que permanece. Preserve também algo que funciona e uma restrição real do negócio; não inclua soluções ainda. Para um caso de estudo, cite as fontes usadas e sinalize as informações não verificadas.",
+  "quiz": {
+    "question": "Uma queda nas vendas foi percebida, mas ainda há pouca informação. Qual é a postura mais adequada no diagnóstico 360°?",
+    "options": [
+      "Registrar fatos, hipóteses, evidências e lacunas nas seis dimensões antes de prescrever uma solução.",
+      "Escolher a ferramenta de divulgação mais popular e medir apenas as vendas depois.",
+      "Concluir que a equipe é a causa porque o atendimento é uma das dimensões.",
+      "Descartar os dados financeiros e investigar somente a percepção de clientes."
+    ],
+    "answer_index": 0,
+    "explanation": "O diagnóstico 360° evita prescrição precoce: organiza o que se sabe, o que se supõe e o que falta verificar em proposta de valor, clientes, operação, equipe, finanças e dados."
+  },
+  "course_id": "curso-01",
+  "course_title": "Raio-X da Gestão: diagnóstico do negócio ativo"
+}

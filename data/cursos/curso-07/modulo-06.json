@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Fornecedores e dependências operacionais",
+  "outcome": "Mapear dependências externas e internas de uma operação, estabelecendo sinais de risco, alternativas realistas e acordos de acompanhamento.",
+  "lesson": "Uma operação pode falhar mesmo quando o trabalho interno está bem organizado, porque depende de fornecedor, plataforma, transporte, informação, pessoa-chave ou infraestrutura. Mapeie a dependência junto com o que ela habilita, a frequência, o prazo esperado, a qualidade necessária e o impacto quando não está disponível. Diferencie fato, como histórico de atraso observado, de hipótese, como uma possível causa. Para cada dependência crítica, pense em prevenção proporcional: confirmação antecipada, estoque mínimo definido pelo histórico do negócio, segunda fonte quando viável, substituto treinado, procedimento manual temporário ou comunicação clara ao cliente. Não recomende compromissos financeiros ou contratuais específicos sem conhecer o contexto; a análise deve apoiar perguntas e decisões responsáveis. Em um pequeno restaurante, uma plataforma de pedidos pode ser importante, mas também há dependências de embalagem, insumos e conexão. A meta não é eliminar todo risco: é torná-lo visível, monitorável e suportável, preservando a continuidade sem criar controles mais caros que o problema.",
+  "activity": "Liste as dependências do processo mapeado, incluindo pessoas, fornecedores, sistemas, transporte e informações. Para cada uma, registre o que habilita, sinal observado de confiabilidade, consequência de indisponibilidade, alternativa possível e responsável por acompanhar. Classifique apenas como baixa, média ou alta prioridade com uma justificativa factual ou hipótese explícita. O produto observável é uma matriz de dependências com pelo menos uma ação preventiva de baixo custo e uma pergunta pendente para investigação.",
+  "book_prompt": "Monte no Book uma matriz editável das dependências mais importantes da entrega escolhida: pessoa, fornecedor, sistema, transporte ou informação; o que cada uma habilita, prazo e qualidade esperados, sinal factual de confiabilidade, consequência da indisponibilidade, alternativa realista, responsável e prioridade justificada. Acrescente uma ação preventiva de baixo custo e uma pergunta ainda não respondida, sem assumir contratos, gastos ou regras específicas. Se não tiver negócio ativo, baseie-se em um negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Ao avaliar uma dependência operacional crítica, qual registro apoia uma decisão proporcional?",
+    "options": [
+      "Uma classificação de risco sem justificativa, para acelerar a decisão.",
+      "A promessa de que a dependência nunca falhará, desde que exista um fornecedor conhecido.",
+      "O que ela habilita, sinais observados de confiabilidade, impacto da indisponibilidade, alternativa e responsável.",
+      "A contratação imediata de uma segunda fonte, mesmo sem conhecer causa, viabilidade ou impacto."
+    ],
+    "answer_index": 2,
+    "explanation": "Esse conjunto torna a dependência monitorável e permite comparar prevenção, alternativas e esforço sem inventar certezas ou assumir compromissos desnecessários."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

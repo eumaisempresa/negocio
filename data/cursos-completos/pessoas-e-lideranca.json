@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-08",
+  "slug": "pessoas-e-lideranca",
+  "title": "Pessoas, Liderança e Organização",
+  "summary": "Alinhe papéis, capacidade, desenvolvimento e comunicação para que pessoas e equipes entreguem resultados sem depender de improviso constante.",
+  "objective": "Organizar responsabilidades, desenvolvimento, delegação, feedback e rituais de equipe de forma justa, clara e adequada ao porte e à maturidade do negócio.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Papéis, estrutura e clareza de responsabilidades",
+      "outcome": "Mapa simples e validado de papéis, responsabilidades, decisões e pontos de contato do negócio.",
+      "lesson": "Clareza de responsabilidade não significa criar muitos cargos nem burocratizar uma equipe pequena. Significa tornar visível quem conduz, quem executa, quem precisa ser consultado e quem deve ser informado em cada trabalho recorrente. Comece pelo estado atual: liste as entregas importantes do negócio e registre fatos observáveis, hipóteses sobre a causa de confusões e evidências disponíveis, como retrabalho ou decisões paradas. Em seguida, associe cada entrega a uma pessoa responsável pelo avanço, mesmo quando várias pessoas colaboram. Diferencie responsabilidade pelo resultado de participação na tarefa. Por exemplo, em uma loja, uma pessoa pode responder pela reposição, outra executar a contagem e a liderança decidir compras fora do padrão. Em negócios menores, uma pessoa pode acumular papéis; o importante é explicitar a acumulação e seus limites. A estrutura deve acompanhar a maturidade: um quadro de uma página pode bastar antes de qualquer sistema. Revise o mapa com quem realiza o trabalho e ajuste o que não corresponde à prática.",
+      "activity": "Escolha três entregas recorrentes do negócio. Para cada uma, registre responsável pelo avanço, executores, consultados, informados, decisão que pode ser tomada sem escalonamento e evidência de conclusão. Valide o quadro com as pessoas envolvidas e marque uma ambiguidade a corrigir.",
+      "book_prompt": "Abra o Book com um retrato operacional de uma página: escolha três entregas recorrentes do seu negócio ativo e registre, para cada uma, quem responde pelo avanço, quem executa, quem é consultado, quem é informado, quais decisões podem ser tomadas sem escalonamento e qual evidência prova a conclusão. Marque uma ambiguidade observada e escreva o ajuste que será testado. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Uma pequena equipe percebe retrabalho porque duas pessoas assumem que a outra decidirá sobre reposição. Qual ação aplica melhor o princípio de clareza de responsabilidades?",
+        "options": [
+          "Criar novos cargos formais para separar imediatamente todas as tarefas",
+          "Escolher uma pessoa responsável pelo avanço, explicitar quem executa e definir a decisão e a evidência de conclusão",
+          "Deixar a equipe resolver informalmente para evitar burocracia",
+          "Transferir toda decisão à liderança e retirar a participação das demais pessoas"
+        ],
+        "answer_index": 1,
+        "explanation": "A clareza exige tornar visíveis responsabilidade pelo resultado, participação, limites de decisão e evidência de conclusão, sem exigir uma estrutura pesada."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Capacidade de equipe e planejamento do trabalho",
+      "outcome": "Plano de trabalho da próxima semana compatível com a capacidade real, prioridades e restrições da equipe.",
+      "lesson": "Planejar capacidade é comparar o trabalho necessário com o tempo, as competências e as restrições realmente disponíveis. Não basta somar horas contratadas: considere atendimento, pausas, tarefas administrativas, sazonalidade, ausências, interrupções e tempo de aprendizagem. Faça primeiro um diagnóstico curto do que entrou, do que foi concluído e do que ficou parado; se não houver registros, declare a estimativa como hipótese. Depois, classifique as demandas por impacto e urgência, identificando o que pode ser adiado, simplificado ou interrompido. Um pequeno escritório, por exemplo, pode reservar blocos para entregas de clientes, respostas e conferência, em vez de prometer atendimento contínuo a todos. O plano deve mostrar dono, resultado esperado, prazo e dependências, não apenas uma lista de tarefas. Evite preencher toda a agenda: alguma folga absorve imprevistos sem transformar cada desvio em crise. Compare planejado e realizado ao final do ciclo e use a diferença como evidência para ajustar o próximo plano. Ferramentas digitais ou IA podem organizar informações, mas não devem inventar disponibilidade nem prioridades.",
+      "activity": "Monte um quadro da próxima semana com até dez entregas. Para cada item, indique resultado, responsável, esforço estimado, prazo, dependência e prioridade. Reserve explicitamente tempo para rotinas e imprevistos; retire ou adie itens que excedam a capacidade declarada e registre o motivo.",
+      "book_prompt": "Acrescente ao Book o plano da próxima semana para o mesmo negócio: selecione até dez entregas, conecte cada uma ao resultado esperado, responsável, esforço estimado, prazo, dependências e prioridade. Mostre a capacidade disponível como hipótese ou registro observado, reserve blocos para rotinas e imprevistos e anote quais itens foram adiados, simplificados ou interrompidos e por quê. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Ao planejar a próxima semana, a soma das entregas supera o tempo disponível e há interrupções frequentes. Qual decisão é mais consistente com o planejamento de capacidade?",
+        "options": [
+          "Preencher toda a agenda e compensar o excesso com horas extras não planejadas",
+          "Manter todas as prioridades, pois retirar itens reduz o compromisso da equipe",
+          "Declarar as premissas de capacidade, priorizar resultados e adiar ou simplificar itens que excedem a capacidade, reservando folga",
+          "Usar uma ferramenta digital para estimar disponibilidade sem consultar registros ou restrições"
+        ],
+        "answer_index": 2,
+        "explanation": "Planejamento realista compara demanda com capacidade e restrições, explicita hipóteses, protege alguma folga e torna visíveis os adiamentos necessários."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Integração, aprendizagem e desenvolvimento",
+      "outcome": "Roteiro de integração e desenvolvimento para uma função, com competências observáveis e prática acompanhada.",
+      "lesson": "Integração e desenvolvimento funcionam melhor quando partem do trabalho real, não de uma coleção genérica de cursos. Primeiro descreva o que a pessoa precisa entregar, quais decisões tomará, com quem se relacionará e quais riscos exigem cuidado. Separe competência observável, como registrar um pedido sem erro, de traços vagos, como ter iniciativa. Na integração, organize uma sequência proporcional: contexto do negócio, responsabilidades, ferramentas, exemplos de qualidade, prática acompanhada e primeira entrega revisada. Para quem já está na equipe, escolha uma lacuna relevante e combine prática, orientação e evidência de evolução. Um salão pode acompanhar uma nova atendente em um agendamento, observar o registro e revisar o contato com o cliente no mesmo dia. Desenvolvimento não é promessa de promoção nem substitui condições adequadas de trabalho. Registre o que foi ensinado, o que a pessoa conseguiu fazer sozinha e o que ainda requer apoio. IA pode ajudar a criar exemplos ou perguntas de prática, desde que alguém verifique o conteúdo, preserve informações sensíveis e mantenha a decisão humana.",
+      "activity": "Escolha uma função atual ou de entrada. Escreva um roteiro de uma página com três entregas, quatro competências observáveis, uma pessoa de apoio, duas práticas acompanhadas e a evidência que indicará autonomia inicial. Combine uma data para revisar a primeira entrega.",
+      "book_prompt": "Acrescente ao Book uma ficha de desenvolvimento para uma função real do negócio. Descreva três entregas da função, quatro competências observáveis, a sequência de integração ou aprendizagem, duas práticas acompanhadas, a pessoa de apoio e a evidência que indicará autonomia inicial. Inclua uma data de revisão da primeira entrega e um campo para registrar o que foi aprendido após a prática. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Qual evidência melhor demonstra que uma pessoa está desenvolvendo autonomia em uma função?",
+        "options": [
+          "Concluiu um curso genérico sobre o tema",
+          "Diz sentir-se motivada e demonstra iniciativa em uma conversa",
+          "Recebeu uma descrição extensa da função, sem prática observada",
+          "Executou uma entrega real com qualidade definida, após prática acompanhada, e precisou de menos apoio na revisão"
+        ],
+        "answer_index": 3,
+        "explanation": "Autonomia inicial deve ser observável no trabalho real: entrega, padrão de qualidade, prática acompanhada e redução verificável da necessidade de apoio."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Delegação, autonomia e prestação de contas",
+      "outcome": "Uma delegação documentada com limites de decisão, recursos, marco de acompanhamento e evidência de entrega.",
+      "lesson": "Delegar é transferir uma responsabilidade com contexto, autoridade e acompanhamento; não é apenas repassar uma tarefa ou abandonar a pessoa. Comece pelo resultado esperado e explique por que ele importa para o negócio. Em seguida, defina o que está dentro do escopo, quais decisões a pessoa pode tomar, quais limites exigem consulta, quais recursos estão disponíveis e quando haverá revisão. A autonomia deve crescer conforme competência, risco e evidência, não conforme preferência pessoal. Em uma pequena distribuidora, alguém pode conduzir a organização das rotas dentro de critérios definidos, mas consultar a liderança quando houver alteração de prazo com cliente. Prestação de contas significa tornar o andamento e os desvios visíveis, sem transformar acompanhamento em vigilância permanente. Combine sinais simples, como status, bloqueio e próximo passo, e intervenha quando o acordo ou o risco mudar. Se a delegação falhar, investigue fatos: escopo ambíguo, capacidade insuficiente, treinamento ausente ou prioridade conflitante. Ajuste o sistema antes de concluir que falta empenho. Uma ferramenta ou IA pode lembrar marcos, mas não substitui conversas e decisões responsáveis.",
+      "activity": "Selecione uma responsabilidade que hoje fica concentrada na liderança. Escreva o resultado, limites, decisões autônomas, recursos, riscos, marco de acompanhamento e formato de prestação de contas. Apresente o acordo à pessoa delegada e registre dúvidas ou ajustes.",
+      "book_prompt": "Acrescente ao Book um acordo de delegação aplicável a uma responsabilidade hoje concentrada na liderança. Escreva o resultado esperado e sua importância, o escopo, decisões autônomas, limites que exigem consulta, recursos, riscos, marco de acompanhamento e formato de prestação de contas. Depois registre dúvidas da pessoa delegada e os ajustes combinados, distinguindo falha de execução de falha de contexto, capacidade ou treinamento. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Uma líder quer delegar a organização das rotas, mas teme perda de controle. Qual acordo oferece autonomia responsável?",
+        "options": [
+          "Definir resultado, limites de decisão, recursos, riscos e um marco de acompanhamento com status, bloqueio e próximo passo",
+          "Repassar a tarefa e intervir a cada pequeno detalhe para garantir o resultado",
+          "Autorizar qualquer decisão e avaliar somente no final, sem critérios prévios",
+          "Manter a responsabilidade na liderança e pedir apenas sugestões à pessoa"
+        ],
+        "answer_index": 0,
+        "explanation": "Delegação transfere responsabilidade com contexto e autoridade proporcionais, limites claros e acompanhamento baseado em evidências, não em vigilância contínua."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Feedback, coaching e desempenho",
+      "outcome": "Registro de uma conversa de desempenho baseada em fatos, impacto, escuta e próximo acordo verificável.",
+      "lesson": "Feedback útil descreve uma situação observável, o comportamento ou resultado percebido, o impacto e o próximo passo possível. Evite rótulos como desorganizado ou desinteressado, que misturam interpretação e julgamento. Diga o que foi visto, pergunte como a pessoa entende o ocorrido e compare as versões com evidências disponíveis. Coaching é uma conversa para ampliar entendimento e capacidade: faça perguntas, ajude a analisar opções e combine uma experiência de melhoria, sem tomar para si toda a solução. Desempenho precisa ser avaliado em relação a responsabilidades e acordos claros, considerando recursos, prioridade, contexto e suporte oferecido. Por exemplo, em um atendimento, registre o horário, a informação omitida e o efeito no cliente; depois investigue se o procedimento estava acessível e pratique uma resposta melhor. Feedback não deve aparecer apenas em crises nem ser usado para humilhar. Diferencie fato, hipótese e decisão, e registre o combinado com prazo de revisão. Quando houver questões sensíveis ou obrigações específicas, busque orientação apropriada; este curso não substitui aconselhamento profissional individualizado.",
+      "activity": "Escolha uma situação recente de desempenho. Prepare uma conversa em quatro blocos: fato observado, impacto, pergunta de escuta e próximo acordo com prazo. Faça a conversa, registre a resposta da pessoa e marque uma evidência para revisar o acordo.",
+      "book_prompt": "Acrescente ao Book um registro editável de uma conversa de desempenho: documente o fato observável, o impacto, a interpretação ainda incerta, a pergunta de escuta, a resposta da pessoa, o próximo acordo e a evidência com prazo para revisão. Inclua uma hipótese sobre o suporte ou recurso necessário e não use rótulos pessoais. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Em uma conversa sobre um erro no atendimento, qual formulação favorece feedback e coaching baseados em fatos?",
+        "options": [
+          "Você é desorganizado e precisa demonstrar mais comprometimento",
+          "Todos já perceberam que você não tem perfil para atender",
+          "Às 15h, o procedimento não foi consultado, a informação faltou ao cliente; como você entendeu a situação e que acordo testaremos até sexta?",
+          "Se isso acontecer novamente, a única solução será aumentar a cobrança"
+        ],
+        "answer_index": 2,
+        "explanation": "A formulação descreve situação e impacto observáveis, abre espaço para escuta e propõe um próximo acordo verificável, sem transformar o fato em rótulo pessoal."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Comunicação, reuniões e conflitos",
+      "outcome": "Ritual de comunicação enxuto, com pauta, decisões, responsáveis e caminho explícito para tratar conflitos.",
+      "lesson": "Comunicação de equipe precisa reduzir incerteza sem criar excesso de mensagens e reuniões. Defina, para cada assunto recorrente, o canal adequado, o tempo esperado de resposta e onde fica o registro oficial. Uma reunião só merece existir quando a interação gerar decisão, alinhamento ou aprendizagem que não caberia melhor em outro formato. Use pauta curta, fatos disponíveis, decisões necessárias, responsáveis e prazo; encerre registrando o que ficou decidido, o que permanece hipótese e qual evidência será buscada. Conflito não é automaticamente problema: divergências sobre prioridades ou métodos podem revelar riscos e melhorar escolhas. Separe a pessoa do tema, deixe cada lado descrever fatos e impactos, procure interesses e formule opções testáveis. Se houver desrespeito, ameaça ou risco à segurança, interrompa a dinâmica e busque apoio adequado. Um comércio pode fazer uma reunião semanal de quinze minutos para revisar pendências e um canal assíncrono para atualizações, em vez de chamar todos para cada questão. IA pode resumir notas, mas alguém deve conferir o sentido, as decisões e a confidencialidade antes de compartilhar.",
+      "activity": "Observe uma reunião ou fluxo de mensagens recente. Desenhe um protocolo de uma página com finalidade, participantes mínimos, canal, pauta, registro de decisões e prazo de resposta. Reescreva uma pauta real e inclua um passo para tratar divergência sem personalização.",
+      "book_prompt": "Acrescente ao Book um protocolo de comunicação do negócio em uma página. Para um assunto recorrente, defina finalidade, canal, participantes mínimos, tempo esperado de resposta, local do registro oficial e pauta padrão. Reescreva uma pauta ou mensagem real, registrando decisões, hipóteses, responsáveis, prazos e um passo para tratar divergência com base em fatos e impactos. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Uma equipe recebe muitas mensagens sobre o mesmo assunto e sai de reuniões sem saber o que foi decidido. Qual ajuste é mais adequado?",
+        "options": [
+          "Adicionar mais reuniões e incluir toda a equipe em todas elas",
+          "Definir canal e prazo de resposta, usar pauta curta e registrar decisões, hipóteses, responsáveis e prazos em um local oficial",
+          "Permitir que cada pessoa escolha seu canal e mantenha seus próprios registros",
+          "Evitar registrar divergências para preservar o relacionamento"
+        ],
+        "answer_index": 1,
+        "explanation": "Um protocolo enxuto reduz incerteza ao combinar canal, expectativa de resposta e registro comum, distinguindo decisões de hipóteses e encaminhamentos."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Engajamento, sustentabilidade e cadência de equipe",
+      "outcome": "Cadência de equipe com revisão periódica de carga, qualidade, aprendizagem e sinais de sustentabilidade.",
+      "lesson": "Engajamento sustentável nasce da combinação entre sentido, clareza, participação, condições de execução e reconhecimento honesto; não de entusiasmo forçado. Antes de criar campanhas, observe sinais do trabalho: atrasos, retrabalho, horas excessivas, concentração de decisões, ausências, qualidade e relatos da equipe. Trate esses sinais como evidências parciais, não como diagnóstico definitivo. Em seguida, estabeleça uma cadência simples: um alinhamento breve para prioridades, uma revisão do trabalho concluído e um espaço periódico para melhorar o modo de operar. Inclua perguntas sobre carga, obstáculos, apoio e o que deve ser preservado. Reconheça contribuições específicas e compartilhe decisões que afetam a equipe, explicando critérios e incertezas. Sustentabilidade também exige limites: capacidade declarada, pausas respeitadas, alternância de tarefas quando possível e revisão de prioridades quando tudo parece urgente. Um negócio maduro pode acompanhar poucos indicadores de saúde operacional; um negócio menor pode começar com uma conversa quinzenal e três sinais anotados. Automatizações e IA podem lembrar rituais e agrupar temas, mas a liderança continua responsável por interpretar contextos e agir com justiça.",
+      "activity": "Agende uma revisão de 30 minutos com a equipe. Colete, de forma aberta, um ponto que funciona, um obstáculo, um sinal de sobrecarga e uma melhoria possível. Escolham uma ação pequena, um responsável e a data de revisão; registre também o que não será mudado agora.",
+      "book_prompt": "Feche o Book com uma página de cadência e sustentabilidade da equipe: registre um ponto que funciona, um obstáculo, um sinal de sobrecarga, uma melhoria possível e os poucos indicadores ou evidências que serão acompanhados. Documente a ação escolhida, responsável, data de revisão e o que não será mudado agora; relacione essa revisão aos mapas, planos e acordos construídos nos módulos anteriores. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "A equipe relata cansaço e atrasos, mas a liderança quer lançar uma campanha motivacional. Qual primeiro passo é mais responsável?",
+        "options": [
+          "Tratar os relatos como falta de engajamento individual e aumentar a cobrança",
+          "Escolher um indicador de entusiasmo e usá-lo como diagnóstico definitivo",
+          "Prometer benefícios futuros para compensar a sobrecarga atual",
+          "Examinar sinais do trabalho, ouvir a equipe sobre carga e obstáculos e testar uma ação pequena com revisão"
+        ],
+        "answer_index": 3,
+        "explanation": "Engajamento sustentável depende também de condições de execução. Sinais são evidências parciais; é preciso investigar contexto, ouvir pessoas e revisar uma intervenção concreta."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Painel de gestão aplicada e cadência de melhoria",
+    "challenge": "Use o seu negócio ativo (ou um caso de negócio em operação escolhido para estudo) para integrar os sete registros do Book em uma intervenção de gestão para as próximas duas semanas. Escolha um fluxo recorrente que envolva pessoas e organização; conecte mapa de papéis, capacidade, desenvolvimento, delegação, feedback, comunicação e sustentabilidade. Declare as evidências atuais, as hipóteses ainda não verificadas, os riscos e o que ficará fora do escopo.",
+    "deliverable": "Entregue um painel editável de até quatro páginas ou equivalente: (1) mapa do fluxo com papéis, decisões e evidências; (2) plano de duas semanas com capacidade, prioridades, responsáveis e marcos; (3) um acordo de desenvolvimento ou delegação e um roteiro de feedback; (4) protocolo de comunicação e cadência de revisão com no máximo cinco sinais, ação, responsável, data e critério de ajuste. Inclua fontes ou perguntas a consultar e indique quando será necessário apoio profissional, sem inventar números ou regras específicas.",
+    "rubric": [
+      "Clareza e aplicabilidade: consigo identificar responsáveis, decisões, prioridades, limites e evidências no fluxo escolhido, e outra pessoa conseguiria usar o material sem depender de explicações informais?",
+      "Base em evidências e aprendizagem: distingui fatos, hipóteses e decisões, considerei capacidade e contexto, e defini práticas de revisão que permitam ajustar o plano com o que for observado?",
+      "Sustentabilidade e responsabilidade: a proposta protege qualidade, carga e respeito às pessoas, explicita canais e apoio necessário e transforma a gestão em acordos verificáveis, sem prometer resultados que não posso sustentar?"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Conteúdo útil e sistema editorial enxuto",
+  "outcome": "Montar um sistema editorial simples, sustentável e conectado às dúvidas reais do público e às metas do negócio.",
+  "lesson": "Conteúdo útil não é publicar por publicar. Ele ajuda o público a entender um problema, tomar uma decisão ou usar melhor uma solução, enquanto reforça o posicionamento do negócio. Um sistema editorial enxuto começa com fontes reais: perguntas recorrentes, objeções, erros de uso, bastidores relevantes, demonstrações e aprendizados de atendimento. Organize essas fontes em poucos temas, como orientação, prova, processo e convite. Defina um formato que a equipe consiga manter; um texto curto, uma demonstração ou uma resposta bem organizada pode ser mais valioso que uma produção sofisticada. Cada peça deve ter público, intenção, mensagem principal, evidência e próximo passo. Reaproveitar uma explicação em diferentes formatos reduz esforço, mas exige revisão de contexto e acessibilidade. IA pode ajudar a agrupar perguntas, propor rascunhos ou adaptar linguagem, porém alguém deve conferir fatos, tom, direitos de uso, privacidade e adequação à marca. Observe sinais de utilidade, não apenas alcance: perguntas qualificadas, salvamentos, respostas e conversas coerentes com a oferta.",
+  "activity": "Colete dez perguntas ou objeções reais de clientes e interessados. Agrupe-as em três ou quatro temas e escolha uma pergunta de cada tema. Para cada uma, defina formato, público, resposta principal, evidência e chamada para ação. Distribua as peças em uma pauta de duas semanas, considerando o tempo disponível da equipe. Produto observável: uma pauta editorial curta com quatro peças fundamentadas em dúvidas reais e responsáveis definidos.",
+  "book_prompt": "Crie no Book uma pauta editorial de duas semanas baseada no negócio. Registre dez perguntas ou objeções reais, agrupe-as em três ou quatro temas e escolha quatro peças, cada uma com público, intenção, formato, resposta principal, evidência, chamada para ação e responsável. Inclua uma nota sobre o tempo disponível e como cada peça será reaproveitada sem perder contexto ou acessibilidade. Em um caso de estudo, indique quais perguntas vêm de fontes públicas e quais são hipóteses de pesquisa.",
+  "quiz": {
+    "question": "Qual é o melhor ponto de partida para um sistema editorial enxuto?",
+    "options": [
+      "Copiar tendências de conteúdo, independentemente das dúvidas dos clientes.",
+      "Escolher o formato mais sofisticado disponível e publicar diariamente.",
+      "Reunir perguntas e objeções reais, agrupá-las em temas e conectá-las a uma oferta e a um próximo passo.",
+      "Produzir apenas conteúdo de alcance, sem relação com atendimento ou decisão de compra."
+    ],
+    "answer_index": 2,
+    "explanation": "Perguntas reais revelam necessidades e permitem criar conteúdo útil, sustentável e ligado ao posicionamento e às metas do negócio."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

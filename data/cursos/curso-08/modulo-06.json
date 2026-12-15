@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Comunicação, reuniões e conflitos",
+  "outcome": "Ritual de comunicação enxuto, com pauta, decisões, responsáveis e caminho explícito para tratar conflitos.",
+  "lesson": "Comunicação de equipe precisa reduzir incerteza sem criar excesso de mensagens e reuniões. Defina, para cada assunto recorrente, o canal adequado, o tempo esperado de resposta e onde fica o registro oficial. Uma reunião só merece existir quando a interação gerar decisão, alinhamento ou aprendizagem que não caberia melhor em outro formato. Use pauta curta, fatos disponíveis, decisões necessárias, responsáveis e prazo; encerre registrando o que ficou decidido, o que permanece hipótese e qual evidência será buscada. Conflito não é automaticamente problema: divergências sobre prioridades ou métodos podem revelar riscos e melhorar escolhas. Separe a pessoa do tema, deixe cada lado descrever fatos e impactos, procure interesses e formule opções testáveis. Se houver desrespeito, ameaça ou risco à segurança, interrompa a dinâmica e busque apoio adequado. Um comércio pode fazer uma reunião semanal de quinze minutos para revisar pendências e um canal assíncrono para atualizações, em vez de chamar todos para cada questão. IA pode resumir notas, mas alguém deve conferir o sentido, as decisões e a confidencialidade antes de compartilhar.",
+  "activity": "Observe uma reunião ou fluxo de mensagens recente. Desenhe um protocolo de uma página com finalidade, participantes mínimos, canal, pauta, registro de decisões e prazo de resposta. Reescreva uma pauta real e inclua um passo para tratar divergência sem personalização.",
+  "book_prompt": "Acrescente ao Book um protocolo de comunicação do negócio em uma página. Para um assunto recorrente, defina finalidade, canal, participantes mínimos, tempo esperado de resposta, local do registro oficial e pauta padrão. Reescreva uma pauta ou mensagem real, registrando decisões, hipóteses, responsáveis, prazos e um passo para tratar divergência com base em fatos e impactos. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Uma equipe recebe muitas mensagens sobre o mesmo assunto e sai de reuniões sem saber o que foi decidido. Qual ajuste é mais adequado?",
+    "options": [
+      "Adicionar mais reuniões e incluir toda a equipe em todas elas",
+      "Definir canal e prazo de resposta, usar pauta curta e registrar decisões, hipóteses, responsáveis e prazos em um local oficial",
+      "Permitir que cada pessoa escolha seu canal e mantenha seus próprios registros",
+      "Evitar registrar divergências para preservar o relacionamento"
+    ],
+    "answer_index": 1,
+    "explanation": "Um protocolo enxuto reduz incerteza ao combinar canal, expectativa de resposta e registro comum, distinguindo decisões de hipóteses e encaminhamentos."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-07",
+  "slug": "operacoes-e-produtividade",
+  "title": "Operações e Produtividade",
+  "summary": "Melhore a entrega cotidiana mapeando processos, reduzindo retrabalho, equilibrando capacidade e elevando qualidade com mudanças proporcionais.",
+  "objective": "Desenhar e melhorar operações de um negócio ativo, tornando o fluxo de trabalho mais claro, eficiente, confiável e sustentável para clientes e equipe.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Fluxo de valor e processo ponta a ponta",
+      "outcome": "Representar o processo ponta a ponta de uma entrega real, identificando etapas, responsáveis, entradas, saídas, esperas e pontos de valor para o cliente.",
+      "lesson": "Operação não é apenas a tarefa de cada pessoa: é o fluxo completo que transforma uma demanda em uma entrega percebida pelo cliente. Comece escolhendo um caso frequente e descreva a jornada ponta a ponta, da entrada do pedido ao pós-entrega. Diferencie atividade que muda o produto ou resolve a necessidade, espera, transferência, decisão e correção. O fluxo de valor ajuda a enxergar onde o cliente recebe valor e onde o trabalho apenas consome tempo ou coordenação. Não presuma que uma etapa é necessária porque sempre existiu; registre o fato observado e formule hipóteses sobre suas causas. Por exemplo, em uma pequena confeitaria, o fluxo pode passar por orçamento, confirmação, compra, produção, conferência, embalagem e retirada. O mapa inicial não precisa ser bonito nem detalhado: precisa tornar visíveis as passagens e os pontos de espera. Nos módulos seguintes, esse retrato será aprofundado para escolher melhorias proporcionais à maturidade e aos recursos do negócio.",
+      "activity": "Escolha uma entrega recorrente e, em uma folha, desenhe o fluxo desde a solicitação até a conclusão. Para cada etapa, registre responsável, entrada, saída, tempo aproximado, espera conhecida e evidência disponível. Marque com V as etapas que geram valor percebido e com H as que são apenas hipótese. O produto observável é um mapa datado, com pelo menos um ponto de espera e uma pergunta de investigação destacados.",
+      "book_prompt": "Abra o Book com um retrato editável de uma entrega recorrente do seu negócio ativo: registre o tipo de cliente ou pedido escolhido, o ponto de entrada, cada etapa até o pós-entrega, responsáveis, entradas, saídas e esperas observadas. Marque o que é evidência e o que ainda é hipótese, destaque onde o cliente percebe valor e termine com uma pergunta de investigação para a próxima revisão. Se você ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e declare essa escolha.",
+      "quiz": {
+        "question": "Ao mapear uma entrega ponta a ponta, qual prática produz um diagnóstico mais confiável para decidir melhorias?",
+        "options": [
+          "Descrever apenas as tarefas da pessoa mais experiente, pois ela conhece o processo inteiro.",
+          "Registrar etapas, esperas, responsáveis e evidências, separando fatos observados de hipóteses.",
+          "Eliminar imediatamente toda etapa que não seja percebida diretamente pelo cliente.",
+          "Escolher uma ferramenta de automação antes de investigar como o fluxo ocorre."
+        ],
+        "answer_index": 1,
+        "explanation": "O mapa deve tornar o fluxo visível sem confundir suposições com fatos; assim, esperas e oportunidades podem ser investigadas antes de qualquer mudança."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Mapeamento do trabalho e padrões úteis",
+      "outcome": "Converter uma parte crítica do fluxo em um padrão de trabalho simples, testável e atualizado, sem engessar decisões que dependem de contexto.",
+      "lesson": "Depois de visualizar o fluxo, observe como o trabalho realmente acontece. Mapeamento útil descreve sequência, critérios de entrada e saída, decisões, exceções e informações necessárias; não é uma lista idealizada feita sem conversar com quem executa. Um padrão de trabalho reduz variação evitável e facilita treinamento, delegação e identificação de falhas. Ele deve ser curto o bastante para ser consultado durante a rotina e flexível o bastante para indicar quando escalar uma exceção. Em uma loja que recebe pedidos por mensagem, um padrão pode definir conferir produto, quantidade, endereço, prazo e forma de pagamento antes de confirmar, deixando explícito o que fazer quando faltar informação. Separe fatos observados de preferências e hipóteses. Teste o padrão em poucos casos, peça feedback à equipe e registre a versão, a data e a evidência de uso. IA pode ajudar a organizar anotações ou sugerir lacunas, mas a pessoa responsável deve verificar o contexto, a segurança da informação e a adequação antes de adotar o texto.",
+      "activity": "Selecione uma etapa do mapa do módulo 1 que gere dúvidas ou variação. Observe ou reconstrua três ocorrências recentes e anote a sequência real, decisões e exceções. Redija um padrão de uma página com objetivo, quando usar, passos, critérios de conclusão e quando pedir ajuda. Teste-o com uma pessoa ou em um caso simulado e registre duas melhorias. O produto observável é a versão 0.1 datada, acompanhada das três evidências e dos ajustes realizados.",
+      "book_prompt": "Acrescente ao Book a versão 0.1 de um padrão de trabalho para a etapa do seu fluxo que mais gera dúvida ou variação. Escreva em formato editável: objetivo, quando usar, pré-requisitos, passos, critérios de conclusão, exceções e quando pedir ajuda. Baseie-se em três ocorrências reais ou reconstruídas, anote quais ajustes vieram do teste e inclua data, responsável pela revisão e evidências consultadas. Se necessário, trabalhe com um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Qual característica torna um padrão de trabalho útil sem engessar a operação?",
+        "options": [
+          "Ser curto, testável e indicar critérios de conclusão e quando escalar exceções.",
+          "Descrever uma única forma correta de agir, sem exceções ou revisão posterior.",
+          "Ser escrito apenas pela liderança, sem observar ocorrências reais nem ouvir executores.",
+          "Incluir o máximo possível de detalhes, mesmo que não seja consultado durante a rotina."
+        ],
+        "answer_index": 0,
+        "explanation": "Um padrão útil reduz variação evitável, mas preserva julgamento ao explicitar limites, exceções e o momento de pedir ajuda; seu uso deve ser testado e revisado."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Capacidade, filas e restrições",
+      "outcome": "Diagnosticar uma fila ou restrição relevante, comparando demanda e capacidade disponíveis e escolhendo uma ação de equilíbrio sem sobrecarregar a equipe.",
+      "lesson": "Fila aparece quando chegam solicitações mais rápido do que uma etapa consegue processar, ou quando a capacidade é irregular. Capacidade não é apenas horas no calendário: inclui pessoas habilitadas, equipamentos, informação, espaço e tempo efetivamente disponível. Procure a restrição que limita o fluxo atual, em vez de tentar acelerar tudo ao mesmo tempo. Registre observações simples, como quantidade de itens aguardando, idade do item mais antigo, entradas e saídas em um período e interrupções. Não transforme uma medição curta em verdade definitiva; trate-a como evidência inicial e compare com a percepção de quem trabalha. Em um estúdio de serviços, uma única pessoa pode revisar todos os entregáveis, criando fila mesmo quando a produção parece folgada. Ações proporcionais incluem proteger o tempo da restrição, agrupar tarefas compatíveis, melhorar a informação de entrada ou combinar expectativas de prazo. Contratar, comprar equipamento ou ampliar horário só deve entrar depois de entender a causa e testar alternativas de menor risco.",
+      "activity": "Escolha a fila mais visível do negócio e faça um retrato em 30 a 60 minutos: conte itens aguardando, registre o mais antigo, identifique a etapa que os segura e anote capacidade disponível e interrupções percebidas. Converse com quem executa e compare percepções com o que foi observado. Escreva uma hipótese de causa e uma ação reversível para testar no próximo período. O produto observável é um quadro com contagem, restrição, evidências, hipótese e critério de acompanhamento.",
+      "book_prompt": "Registre no Book um diagnóstico de capacidade de uma fila real do negócio: descreva o que aguarda, em qual etapa, há quanto tempo o item mais antigo está parado, entradas e saídas observadas no período curto, recursos efetivamente disponíveis e interrupções. Compare observação com a percepção de quem executa, formule uma hipótese de restrição e proponha uma ação reversível de baixo risco, com responsável e sinal de acompanhamento. Sem negócio próprio, use um caso em operação para estudo e diferencie dados do caso de suas hipóteses.",
+      "quiz": {
+        "question": "Diante de uma fila crescente, qual é a resposta inicial mais consistente com uma gestão responsável da capacidade?",
+        "options": [
+          "Aumentar o horário de funcionamento antes de identificar o ponto que limita o fluxo.",
+          "Distribuir todas as tarefas igualmente, mesmo que isso esconda a etapa restritiva.",
+          "Contar itens e idade da fila, observar entradas, saídas e interrupções e testar uma ação reversível na restrição.",
+          "Concluir que a equipe trabalha devagar com base em uma observação isolada."
+        ],
+        "answer_index": 2,
+        "explanation": "Medir a fila e comparar a evidência com a experiência de quem executa ajuda a localizar a restrição e a testar equilíbrio sem sobrecarregar a equipe."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Desperdícios, retrabalho e melhoria enxuta",
+      "outcome": "Priorizar um desperdício ou retrabalho recorrente e desenhar um pequeno experimento que reduza sua ocorrência sem comprometer a entrega.",
+      "lesson": "Melhoria enxuta começa por remover esforço que não contribui para a necessidade do cliente, sem tratar pessoas como desperdício. Procure espera, movimentação desnecessária, excesso de trabalho em andamento, duplicidade, erros, repasses confusos, produção antes da demanda e informações que precisam ser refeitas. Retrabalho é um sinal valioso: mostra que uma saída não atende ao próximo passo ou ao cliente. Antes de prescrever uma ferramenta, quantifique de modo simples a frequência, o impacto percebido e as condições em que ocorre. Em uma pequena gráfica, refazer arquivos por falta de uma aprovação clara pode consumir mais tempo que a impressão; um modelo de confirmação e uma checagem antes de produzir podem ser experimentados primeiro. Defina o experimento, sua duração, o que muda e o que permanece igual. Compare observações antes e depois, incluindo efeitos colaterais. Se a mudança não funcionar, registre o aprendizado e ajuste a hipótese; melhoria contínua não significa aplicar ideias indiscriminadamente.",
+      "activity": "Revise o mapa e os registros anteriores e liste até cinco ocorrências de espera, erro, duplicidade ou retrabalho. Escolha uma usando frequência e impacto percebido, sem inventar valores. Descreva causa provável, mudança mínima, duração do teste, responsável e sinal de sucesso. Prepare o material necessário, como checklist ou modelo de confirmação, e deixe o experimento pronto para iniciar. O produto observável é uma ficha de experimento com linha de base qualitativa ou contagem disponível, hipótese e critério de decisão.",
+      "book_prompt": "Crie no Book uma ficha editável de experimento de melhoria para um desperdício ou retrabalho recorrente do negócio. Liste as ocorrências candidatas, justifique a escolha por frequência e impacto percebido sem inventar números, descreva a causa provável, o menor ajuste a testar, o que ficará igual, duração, responsável, evidência disponível e critério de decisão. Inclua o material operacional que será usado, como checklist ou modelo de confirmação, e um campo para efeitos colaterais. Caso não tenha negócio ativo, aplique ao caso em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Como priorizar um experimento de melhoria enxuta sem transformar a atividade em palpite?",
+        "options": [
+          "Escolher a ideia mais sofisticada e aplicá-la em todas as etapas ao mesmo tempo.",
+          "Focar apenas no custo interno, ignorando efeitos na entrega e no cliente.",
+          "Esperar dados perfeitos antes de qualquer mudança, ainda que o problema seja recorrente.",
+          "Selecionar um desperdício recorrente, explicitar a hipótese, mudar pouco e comparar evidências antes e depois."
+        ],
+        "answer_index": 3,
+        "explanation": "Um experimento pequeno e delimitado permite aprender com menor risco, usando a frequência e o impacto percebido para escolher o problema e verificando efeitos colaterais."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Qualidade, prevenção e resolução de falhas",
+      "outcome": "Definir critérios de qualidade e um mecanismo de prevenção e resposta para uma falha prioritária, com registro suficiente para aprender com sua causa.",
+      "lesson": "Qualidade é atender critérios relevantes para o cliente e para a próxima etapa, não apenas inspecionar no final. Defina o que deve estar certo, como será verificado e quem tem autoridade para interromper ou corrigir a entrega. Diferencie contenção, que protege o cliente agora, de prevenção, que reduz a chance de repetição. Ao analisar uma falha, descreva o ocorrido com fatos: quando, onde, qual saída foi afetada e qual evidência existe. Só depois formule hipóteses sobre causas, evitando culpar a pessoa antes de examinar informação, método, capacidade e ambiente. Em um serviço de manutenção, uma ordem incompleta pode gerar retorno ao local; confirmar dados essenciais antes da visita contém o risco, enquanto melhorar o formulário e o treinamento previne recorrência. Registros devem ser úteis e proporcionais, protegendo informações sensíveis. IA pode agrupar relatos ou sugerir perguntas, mas não deve decidir sozinha sobre qualidade, responsabilidade ou comunicação com o cliente.",
+      "activity": "Escolha uma falha recente que afetou cliente ou equipe. Registre o fato, a evidência disponível, o efeito, a contenção feita e duas ou três hipóteses de causa. Defina de três a cinco critérios de qualidade para a etapa envolvida, um ponto de prevenção e um procedimento de resposta quando algo falhar. Valide o rascunho com quem executa. O produto observável é um cartão de qualidade datado, com critérios, prevenção, resposta e lacunas de evidência explicitadas.",
+      "book_prompt": "Adicione ao Book um cartão de qualidade para uma falha que afetou cliente ou equipe. Registre fatos, evidências, efeito, contenção realizada e hipóteses de causa; depois defina de três a cinco critérios verificáveis para a etapa, o ponto de prevenção, quem pode interromper ou corrigir e o procedimento de resposta. Deixe explícitas lacunas de evidência, proteção necessária para informações sensíveis e a data de validação com quem executa. Use um caso de negócio em operação para estudo se não houver acesso a negócio ativo.",
+      "quiz": {
+        "question": "Qual distinção orienta melhor a resposta a uma falha operacional?",
+        "options": [
+          "Contenção protege a entrega atual; prevenção altera o processo para reduzir recorrência, após investigar evidências.",
+          "Contenção e prevenção são sinônimos, portanto basta uma inspeção final.",
+          "Prevenção significa identificar e responsabilizar imediatamente quem executou a tarefa.",
+          "A qualidade deve ser definida apenas pela equipe interna, sem critérios para o cliente ou a próxima etapa."
+        ],
+        "answer_index": 0,
+        "explanation": "Conter reduz o dano imediato, enquanto prevenir busca diminuir a repetição; separar fatos de hipóteses evita culpar pessoas sem examinar método, informação e contexto."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Fornecedores e dependências operacionais",
+      "outcome": "Mapear dependências externas e internas de uma operação, estabelecendo sinais de risco, alternativas realistas e acordos de acompanhamento.",
+      "lesson": "Uma operação pode falhar mesmo quando o trabalho interno está bem organizado, porque depende de fornecedor, plataforma, transporte, informação, pessoa-chave ou infraestrutura. Mapeie a dependência junto com o que ela habilita, a frequência, o prazo esperado, a qualidade necessária e o impacto quando não está disponível. Diferencie fato, como histórico de atraso observado, de hipótese, como uma possível causa. Para cada dependência crítica, pense em prevenção proporcional: confirmação antecipada, estoque mínimo definido pelo histórico do negócio, segunda fonte quando viável, substituto treinado, procedimento manual temporário ou comunicação clara ao cliente. Não recomende compromissos financeiros ou contratuais específicos sem conhecer o contexto; a análise deve apoiar perguntas e decisões responsáveis. Em um pequeno restaurante, uma plataforma de pedidos pode ser importante, mas também há dependências de embalagem, insumos e conexão. A meta não é eliminar todo risco: é torná-lo visível, monitorável e suportável, preservando a continuidade sem criar controles mais caros que o problema.",
+      "activity": "Liste as dependências do processo mapeado, incluindo pessoas, fornecedores, sistemas, transporte e informações. Para cada uma, registre o que habilita, sinal observado de confiabilidade, consequência de indisponibilidade, alternativa possível e responsável por acompanhar. Classifique apenas como baixa, média ou alta prioridade com uma justificativa factual ou hipótese explícita. O produto observável é uma matriz de dependências com pelo menos uma ação preventiva de baixo custo e uma pergunta pendente para investigação.",
+      "book_prompt": "Monte no Book uma matriz editável das dependências mais importantes da entrega escolhida: pessoa, fornecedor, sistema, transporte ou informação; o que cada uma habilita, prazo e qualidade esperados, sinal factual de confiabilidade, consequência da indisponibilidade, alternativa realista, responsável e prioridade justificada. Acrescente uma ação preventiva de baixo custo e uma pergunta ainda não respondida, sem assumir contratos, gastos ou regras específicas. Se não tiver negócio ativo, baseie-se em um negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Ao avaliar uma dependência operacional crítica, qual registro apoia uma decisão proporcional?",
+        "options": [
+          "Uma classificação de risco sem justificativa, para acelerar a decisão.",
+          "A promessa de que a dependência nunca falhará, desde que exista um fornecedor conhecido.",
+          "O que ela habilita, sinais observados de confiabilidade, impacto da indisponibilidade, alternativa e responsável.",
+          "A contratação imediata de uma segunda fonte, mesmo sem conhecer causa, viabilidade ou impacto."
+        ],
+        "answer_index": 2,
+        "explanation": "Esse conjunto torna a dependência monitorável e permite comparar prevenção, alternativas e esforço sem inventar certezas ou assumir compromissos desnecessários."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Ciclo de melhoria contínua e sustentação",
+      "outcome": "Estabelecer um ciclo simples de melhoria para acompanhar uma mudança, decidir sua adoção e manter o padrão sem perder capacidade de aprender.",
+      "lesson": "Melhoria sustentável combina observar, interpretar, testar, decidir e revisar. Comece com um problema ou oportunidade delimitado, uma hipótese e uma evidência que possa ser acompanhada na rotina. Durante o teste, registre também efeitos indesejados e percepções da equipe; um ganho local que cria fila em outra etapa não é melhoria do fluxo. Ao final do período combinado, decida manter, adaptar, interromper ou investigar mais. Se a mudança for adotada, atualize o padrão, explique o porquê, defina responsável e escolha um ponto de revisão. Sustentação não é burocracia: é tornar o novo modo de trabalho fácil de consultar e detectar quando deixou de funcionar. Use reuniões curtas ou um quadro visível, respeitando o ritmo do negócio. IA pode ajudar a resumir registros e comparar versões, mas fatos, prioridades e decisões continuam sob responsabilidade humana. Retorne ao mapa ponta a ponta sempre que uma alteração revelar efeitos em capacidade, qualidade, dependências ou experiência do cliente.",
+      "activity": "Reúna os produtos dos seis módulos e escolha um experimento para fechar o ciclo. Faça uma revisão de 30 minutos com a equipe ou responsável: compare evidências disponíveis com a hipótese, registre efeitos colaterais e decida manter, adaptar, interromper ou investigar. Se mantiver, atualize o padrão, nomeie responsável e marque uma data de revisão; se não, documente o aprendizado. O produto observável é um registro de decisão com evidências, versão do padrão, próximo acompanhamento e uma melhoria futura priorizada.",
+      "book_prompt": "Feche o Book com um registro de decisão sobre um experimento do seu negócio. Compare a hipótese com as evidências, registre efeitos colaterais e percepções da equipe, escolha manter, adaptar, interromper ou investigar, e explique por quê. Se mantiver, anexe a nova versão do padrão, responsável e data de revisão; se não, documente o aprendizado. Termine com uma melhoria futura priorizada e um modo simples de acompanhar sua sustentação. Para um estudo de caso, identifique claramente as decisões simuladas e suas fontes.",
+      "quiz": {
+        "question": "Depois de testar uma mudança, qual decisão sustenta melhor a melhoria contínua?",
+        "options": [
+          "Manter a mudança automaticamente, pois qualquer resultado local positivo prova que o fluxo melhorou.",
+          "Comparar a hipótese com evidências e efeitos colaterais e então manter, adaptar, interromper ou investigar, atualizando o padrão se adotada.",
+          "Descartar o teste se ele não produzir ganho financeiro imediato, mesmo que revele uma causa importante.",
+          "Delegar a decisão a uma ferramenta de IA para evitar que percepções da equipe influenciem o resultado."
+        ],
+        "answer_index": 1,
+        "explanation": "O ciclo fecha com uma decisão baseada em evidências e efeitos no fluxo; quando a mudança permanece, padrão, responsável e revisão tornam a prática sustentável."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Plano aplicado de melhoria operacional",
+    "challenge": "Escolha uma entrega recorrente do negócio ativo e, usando os sete registros do Book, identifique uma restrição ou falha relevante e conduza um ciclo curto de melhoria. A mini-prova deve sintetizar fluxo, padrão, capacidade, desperdício, qualidade, dependências e sustentação; não é um pitch nem um plano para criar um novo projeto. Se não houver acesso a negócio ativo, aplique o trabalho a um caso de negócio em operação escolhido para estudo, distinguindo evidências do caso de hipóteses.",
+    "deliverable": "Entregue um dossiê editável de gestão aplicada contendo: mapa ponta a ponta; padrão de trabalho versionado; diagnóstico de fila ou restrição; ficha do experimento de melhoria; cartão de qualidade; matriz de dependências; e registro final de decisão com evidências, efeitos colaterais, responsável, próxima revisão e prioridade futura. Inclua fontes ou registros usados, lacunas de informação e perguntas que exigem validação profissional ou consulta a fonte oficial quando aplicável.",
+    "rubric": [
+      "Evidência e diagnóstico: consigo distinguir fatos, fontes e hipóteses, explicitar a restrição ou falha escolhida e relacioná-la ao impacto na entrega e no cliente?",
+      "Ação proporcional: defini um teste reversível ou uma mudança aplicável, com responsável, critérios de qualidade, prevenção, dependências e acompanhamento, sem inventar dados nem assumir aconselhamento jurídico, tributário ou financeiro individualizado?",
+      "Aprendizado e sustentação: registrei o resultado e efeitos colaterais, tomei uma decisão justificável, atualizei ou descartei o padrão quando necessário e deixei uma próxima revisão e melhoria priorizada?"
+    ]
+  }
+}

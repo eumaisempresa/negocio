@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Custos, despesas e margem de contribuição",
+  "outcome": "Classificar custos e despesas do negócio e estimar a margem de contribuição de cada oferta com base em dados registrados e premissas explícitas.",
+  "lesson": "Custos são recursos consumidos para entregar uma oferta; despesas sustentam a operação, a gestão ou a venda. A classificação depende do negócio e precisa ser consistente: um insumo diretamente usado em um serviço tende a acompanhar a entrega, enquanto aluguel e ferramentas podem existir mesmo quando o volume varia. A margem de contribuição mostra quanto sobra da receita de uma oferta depois dos gastos diretamente associados a ela, antes de considerar despesas comuns da estrutura. Não confunda margem com lucro final. Para analisar uma oferta, registre preço praticado, recebimento efetivo quando relevante e custos diretamente atribuíveis, incluindo perdas ou comissões que estejam documentadas. Se um recurso for compartilhado, declare o critério de rateio ou deixe a incerteza visível. Uma padaria pode descobrir que um item vende bastante, mas consome mais embalagem, tempo e perdas do que se imaginava. A análise não deve punir automaticamente uma oferta: ela serve para investigar, comparar e decidir com contexto. Reavalie a classificação quando a operação mudar e preserve os registros que sustentam a conclusão.",
+  "activity": "Escolha até três ofertas relevantes e, em 30–60 minutos, faça uma ficha para cada uma: receita observada, custos diretamente ligados, itens incertos e margem de contribuição calculada a partir dos dados disponíveis. Compare as fichas e registre quais custos precisam de melhor medição, sem transformar estimativa em fato. Produto observável: matriz de ofertas com critérios, fontes e decisões de investigação.",
+  "book_prompt": "Crie no Book uma matriz de até três ofertas. Para cada uma, transcreva preço ou receita observada, custos diretamente atribuíveis, itens incertos, critério de rateio quando houver recurso compartilhado e margem de contribuição calculada a partir dos dados disponíveis. Feche com uma pergunta de medição para cada incerteza e uma decisão de investigação; não apresente estimativa como fato.",
+  "quiz": {
+    "question": "Ao comparar ofertas, qual cálculo apoia melhor uma decisão sobre contribuição antes das despesas comuns da estrutura?",
+    "options": [
+      "Faturamento total menos qualquer gasto do negócio, sem distinguir sua natureza.",
+      "Receita da oferta menos os custos diretamente atribuíveis, deixando premissas e rateios visíveis.",
+      "Preço praticado menos o aluguel, mesmo que o aluguel não varie com a oferta.",
+      "Número de unidades vendidas, sem considerar custos ou perdas."
+    ],
+    "answer_index": 1,
+    "explanation": "A margem de contribuição relaciona a receita da oferta aos custos diretamente ligados à entrega. Despesas comuns e incertezas são tratadas separadamente."
+  },
+  "course_id": "curso-06",
+  "course_title": "Finanças, Caixa e Rentabilidade"
+}

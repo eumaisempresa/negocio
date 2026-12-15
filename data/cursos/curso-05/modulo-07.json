@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Pós-venda, expansão e produtividade comercial",
+  "outcome": "Implantar uma rotina pós-venda que confirme valor entregue, gere aprendizados e identifique expansão apenas quando houver necessidade e capacidade comprovadas.",
+  "lesson": "Pós-venda começa pela transição correta: o que foi vendido precisa chegar à operação com contexto, escopo, responsáveis e expectativas registradas. Depois, confirme uso, entrega, percepção de valor e pendências em momentos adequados ao serviço. Um pedido de expansão só é saudável quando nasce de uma necessidade observada e pode ser atendido sem comprometer a qualidade. Uma empresa de suporte pode fazer uma reunião de revisão, documentar incidentes recorrentes e propor um serviço adicional somente se os dados e a conversa indicarem aderência. Relacionamento não é enviar mensagens genéricas; é manter uma cadência útil, reconhecer limites e tratar reclamações como sinais para corrigir o processo. A produtividade comercial resulta de priorização, blocos de trabalho, modelos revisados e eliminação de registros duplicados, não de pressão contínua sobre a equipe. Revise indicadores de conversão, tempo de resposta, qualidade da entrega e motivos de perda junto com clientes e operação. IA pode ajudar a segmentar lembretes e resumir feedback, sob revisão humana e respeito ao contexto.",
+  "activity": "Escolha cinco clientes recentes e crie uma agenda pós-venda com confirmação de entrega, pergunta de valor percebido, pendências, oportunidade de melhoria e data do próximo contato. Identifique um padrão de aprendizado e uma tarefa comercial repetitiva que pode ser simplificada sem perder revisão humana. Produto observável: roteiro pós-venda preenchido e plano de uma melhoria de produtividade.",
+  "book_prompt": "Monte uma página de gestão pós-venda com cinco clientes recentes ou exemplos do caso estudado: confirmação de entrega, valor percebido, pendências, melhoria possível, próximo contato e eventual expansão somente se houver necessidade e capacidade comprovadas. Registre um padrão de aprendizado e um processo comercial repetitivo que pode ser simplificado com revisão humana, preservando contexto e privacidade. Se ainda não tiver negócio ativo, trabalhe com o caso de negócio em operação escolhido.",
+  "quiz": {
+    "question": "Quando uma oportunidade de expansão no pós-venda é mais saudável?",
+    "options": [
+      "Quando há uma lista de produtos adicionais, mesmo sem contato recente com o cliente.",
+      "Quando uma necessidade observada foi confirmada e existe capacidade de entregar sem comprometer a qualidade.",
+      "Quando a equipe precisa atingir a meta e o cliente ainda não concluiu a entrega atual.",
+      "Quando uma mensagem genérica pode ser enviada para toda a base ao mesmo tempo."
+    ],
+    "answer_index": 1,
+    "explanation": "Expansão responsável nasce de valor e necessidade observados, além de capacidade operacional. Assim, relacionamento e qualidade não são sacrificados pela pressão comercial."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Métricas, experimentos e otimização de marketing",
+  "outcome": "Implantar um ciclo de revisão que converta dados e observações em decisões de manter, ajustar, interromper ou testar.",
+  "lesson": "Métrica só é útil quando ajuda a decidir. Organize o acompanhamento em camadas: sinais de atenção, como alcance e visitas; sinais de interesse, como respostas e pedidos de informação; e sinais de resultado, como oportunidades qualificadas, vendas ou continuidade, sempre com definição e fonte. Não confunda correlação com causa nem descarte contexto: uma semana atípica, uma mudança de oferta ou uma falha no atendimento altera a leitura. Um experimento compara uma hipótese com um ponto de referência, mudando uma variável relevante enquanto mantém o restante tão estável quanto possível. Escreva antes: “acreditamos que [mudança] para [público] aumentará [sinal], porque [evidência]”. Ao final do ciclo, registre fatos observados, interpretação, incertezas e decisão. Otimizar pode significar manter o que funciona, ajustar mensagem, trocar canal, melhorar atendimento ou interromper uma ação. IA pode apoiar a organização e a análise inicial, mas a decisão considera contexto, capacidade, qualidade da evidência e responsabilidade do negócio. Um painel pequeno e revisado regularmente supera uma coleção de números sem uso.",
+  "activity": "Monte uma tabela de revisão com cinco colunas: hipótese, métrica e fonte, resultado observado, interpretação e decisão. Escolha uma ação atual e registre a linha de base disponível. Formule um experimento de uma variável para o próximo ciclo, com duração, responsável e critério de decisão. Ao final, classifique a ação como manter, ajustar, interromper ou testar novamente, justificando com fatos e incertezas. Produto observável: um registro de experimento e um ritual de revisão com data definida.",
+  "book_prompt": "Finalize o Book com um ‘Registro de experimento e revisão’. Escolha uma ação de marketing em andamento, documente a linha de base, escreva a hipótese no formato mudança-público-sinal-razão, defina uma variável, duração, fonte da métrica e critério de decisão. Depois preencha fatos observados, interpretação, incertezas e a decisão entre manter, ajustar, interromper ou testar novamente, com data do próximo ritual. Em um caso de estudo, diferencie dados publicados, observações próprias e inferências.",
+  "quiz": {
+    "question": "Como transformar métricas de marketing em uma decisão de otimização mais confiável?",
+    "options": [
+      "Escolher a métrica mais alta e ignorar contexto e qualidade das conversas.",
+      "Mudar várias variáveis ao mesmo tempo para obter mais dados rapidamente.",
+      "Registrar hipótese, linha de base, fonte, resultado, incertezas e decidir manter, ajustar, interromper ou testar novamente.",
+      "Considerar que qualquer aumento após uma ação prova que ela causou o resultado."
+    ],
+    "answer_index": 2,
+    "explanation": "Esse registro conecta dados a uma hipótese e explicita contexto e incerteza, evitando confundir correlação com causa e apoiando uma decisão revisável."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

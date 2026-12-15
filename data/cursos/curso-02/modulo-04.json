@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Objetivos e indicadores que orientam escolhas",
+  "outcome": "Painel enxuto com objetivos estratégicos, indicadores de resultado e de condução, fontes, periodicidade e critérios de decisão.",
+  "lesson": "Objetivos transformam escolhas em direção; indicadores ajudam a perceber se a operação está caminhando e quando ajustar. Um objetivo útil descreve uma mudança desejada no negócio, como aumentar a recorrência de clientes prioritários ou reduzir interrupções na entrega. O indicador de resultado mostra o efeito, enquanto o indicador de condução acompanha comportamentos que podem influenciá-lo. Para uma clínica de bairro, recorrência mensal pode ser resultado; confirmações antecipadas e retornos agendados podem ser sinais de condução. Não escolha métricas apenas porque são fáceis de contar. Cada indicador deve ter definição, fonte, responsável, frequência e uma regra de interpretação. Registre também limites e incertezas: uma queda de vendas pode refletir sazonalidade, disponibilidade ou qualidade do registro, não apenas a estratégia. Evite números inventados ou metas desconectadas da capacidade. Comece com poucos objetivos e use dados existentes antes de criar burocracia. O painel deve orientar escolhas: manter, interromper, investigar ou testar. Se uma métrica não muda nenhuma decisão, ela provavelmente não merece ocupar atenção regular.",
+  "activity": "A partir das três escolhas do módulo 1, selecione no máximo dois objetivos para o próximo ciclo. Para cada um, registre: resultado esperado em linguagem clara, um indicador de resultado, um indicador de condução, fonte, periodicidade, responsável e regra “se acontecer X, então investigaremos ou decidiremos Y”. Marque o que é dado disponível e o que exigirá novo registro. Produto observável: painel de decisão em uma página.",
+  "book_prompt": "Transforme as escolhas estratégicas do curso em uma página de painel para o Book. Registre até dois objetivos para o próximo ciclo, cada um com indicador de resultado, indicador de condução, definição, fonte, periodicidade, responsável e a regra de decisão 'se X, então Y'. Diferencie dados já disponíveis dos que ainda exigem registro e anote limites de interpretação, como sazonalidade ou baixa qualidade do dado. Deixe o painel pronto para receber uma atualização datada, sem inventar metas ou números.",
+  "quiz": {
+    "question": "Qual combinação torna um indicador realmente útil para orientar uma escolha estratégica?",
+    "options": [
+      "Definição clara, fonte, periodicidade, responsável e uma regra que relacione o resultado a uma decisão.",
+      "Grande quantidade de métricas, mesmo que nenhuma altere a rotina de gestão.",
+      "Uma meta numérica escolhida antes de verificar capacidade, dados disponíveis ou sazonalidade.",
+      "Apenas um indicador de resultado, sem registrar como a operação pode influenciá-lo."
+    ],
+    "answer_index": 0,
+    "explanation": "Um indicador serve à gestão quando pode ser interpretado no contexto e aciona uma investigação ou decisão; seus metadados tornam a leitura consistente."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

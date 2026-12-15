@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-01",
+  "slug": "diagnostico-da-gestao",
+  "title": "Raio-X da Gestão: diagnóstico do negócio ativo",
+  "summary": "Aprenda a compreender o funcionamento real do negócio antes de propor mudanças, reunindo evidências sobre proposta de valor, clientes, operação, equipe, finanças e dados.",
+  "objective": "Construir um diagnóstico integrado e priorizado do negócio em operação, distinguindo fatos, hipóteses e lacunas e identificando o gargalo que mais limita resultados no momento.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "O negócio ativo como sistema",
+      "outcome": "Mapa inicial do negócio em operação, com entradas, atividades, entregas, clientes, recursos e resultados observáveis.",
+      "lesson": "Um negócio ativo é um sistema: recebe recursos e demandas, transforma-os por meio de pessoas e processos e entrega valor a clientes ou usuários. O diagnóstico começa olhando as conexões, não apenas setores isolados. Entradas podem incluir pedidos, materiais, dinheiro, informação e tempo; saídas incluem produtos, serviços, experiência, receita e retrabalho. Uma pequena gráfica, por exemplo, recebe arquivos e pedidos, faz orçamento, imprime, finaliza e entrega. Se o orçamento demora, a fila de produção fica instável e a satisfação cai, mesmo que a impressão seja tecnicamente boa. Desenhar o sistema ajuda a distinguir fato de interpretação: “há 18 pedidos aguardando” é fato registrado; “a equipe é desorganizada” é hipótese que precisa de evidência. O mapa também revela limites de escopo: este curso trata da gestão de uma operação existente, não da criação ou validação de uma startup. A IA pode ajudar a organizar relatos e apontar perguntas, mas o contexto e a decisão continuam humanos.",
+      "activity": "Em 30–45 minutos, desenhe em uma folha o fluxo do negócio: entradas, cinco a oito etapas principais, saídas, clientes e recursos críticos. Marque cada item como fato observado, hipótese ou lacuna. Produto observável: mapa datado do sistema, com pelo menos três conexões e duas perguntas para investigar no módulo seguinte.",
+      "book_prompt": "Abra o registro 1 do seu Book e documente o negócio ativo como um sistema: descreva quem ou o que inicia o fluxo, liste de cinco a oito etapas reais na ordem em que acontecem, indique as saídas entregues e nomeie clientes, recursos e resultados observáveis. Marque cada afirmação como fato, hipótese ou lacuna, inclua a data da observação e feche com duas perguntas que o próximo diagnóstico deve responder. Se você ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e identifique claramente o que é evidência do caso e o que é sua inferência.",
+      "quiz": {
+        "question": "Ao mapear um negócio ativo como sistema, qual registro melhor separa observação de interpretação?",
+        "options": [
+          "A equipe é desorganizada, então o problema está no treinamento.",
+          "O atendimento é ruim porque os clientes parecem impacientes.",
+          "Há 18 pedidos aguardando na fila às 14h, conforme o registro de hoje.",
+          "A operação deveria adotar um novo sistema imediatamente."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa descreve um fato observável, com quantidade, horário e fonte implícita, sem transformar a observação em causa ou solução."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Diagnóstico 360° sem prescrever cedo",
+      "outcome": "Quadro de diagnóstico 360° que registra fatos, hipóteses, evidências disponíveis e lacunas em seis dimensões do negócio.",
+      "lesson": "Diagnóstico 360° significa observar o negócio por ângulos complementares antes de escolher soluções. As dimensões são proposta de valor, clientes, operação, equipe, finanças e dados. A pergunta central não é “qual ferramenta comprar?”, mas “o que está acontecendo, para quem, com que evidência e em quais condições?”. Em uma loja de bairro, queda nas vendas pode estar ligada a mix inadequado, horário, atendimento, ruptura de estoque ou registro incompleto; prescrever divulgação imediatamente pode mascarar a causa. Use quatro colunas: fato, hipótese, evidência e lacuna. Fato é algo verificável em registro ou observação; hipótese é explicação provisória; evidência sustenta ou enfraquece a hipótese; lacuna mostra o que ainda falta saber. Faça uma rodada curta em cada dimensão e preserve o que funciona. Mudar só deve entrar depois de compreender maturidade, capacidade e restrições reais. Uma IA pode agrupar anotações, porém não deve transformar suposições em diagnóstico.",
+      "activity": "Reserve 45–60 minutos para criar uma matriz com as seis dimensões nas linhas e as colunas fato, hipótese, evidência e lacuna. Preencha ao menos dois itens por dimensão usando registros existentes e observação, sem sugerir soluções. Produto observável: matriz 360° com fontes ou datas para os fatos.",
+      "book_prompt": "No registro 2 do Book, transforme suas observações em um quadro 360° editável: crie uma seção para proposta de valor, clientes, operação, equipe, finanças e dados e, em cada uma, registre ao menos um fato, uma hipótese, a evidência disponível (com fonte ou data) e a lacuna que permanece. Preserve também algo que funciona e uma restrição real do negócio; não inclua soluções ainda. Para um caso de estudo, cite as fontes usadas e sinalize as informações não verificadas.",
+      "quiz": {
+        "question": "Uma queda nas vendas foi percebida, mas ainda há pouca informação. Qual é a postura mais adequada no diagnóstico 360°?",
+        "options": [
+          "Registrar fatos, hipóteses, evidências e lacunas nas seis dimensões antes de prescrever uma solução.",
+          "Escolher a ferramenta de divulgação mais popular e medir apenas as vendas depois.",
+          "Concluir que a equipe é a causa porque o atendimento é uma das dimensões.",
+          "Descartar os dados financeiros e investigar somente a percepção de clientes."
+        ],
+        "answer_index": 0,
+        "explanation": "O diagnóstico 360° evita prescrição precoce: organiza o que se sabe, o que se supõe e o que falta verificar em proposta de valor, clientes, operação, equipe, finanças e dados."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Cadeia de valor e interfaces",
+      "outcome": "Fluxo da cadeia de valor com interfaces críticas, responsáveis, esperas, retrabalhos e dependências identificados.",
+      "lesson": "A cadeia de valor mostra como o trabalho atravessa funções até gerar valor percebido. Interface é o ponto de passagem entre pessoas, equipes, fornecedores, canais ou sistemas; ali informação pode se perder, duplicar ou chegar tarde. Em uma clínica pequena, o agendamento passa por mensagem, confirmação, recepção, atendimento, cobrança e retorno. Cada passagem tem uma entrada esperada, um responsável e uma saída. Se a recepção não recebe a confirmação de convênio, o atendimento atrasa e o faturamento precisa corrigir dados. Não confunda atividade com valor: preencher uma planilha pode ser necessário, mas só agrega se melhorar decisão, atendimento ou controle. Observe também filas, handoffs, exceções e dependências externas. O objetivo não é redesenhar tudo, e sim encontrar onde o fluxo perde continuidade. Registre o que ocorre de fato, não o procedimento ideal. Uma IA pode transformar notas em um fluxograma preliminar, desde que alguém valide cada etapa com a operação.",
+      "activity": "Escolha um pedido ou atendimento recente e acompanhe sua trajetória por 30–45 minutos, conversando brevemente com os envolvidos. Registre etapas, responsável, entrada, saída, tempo de espera, retrabalho e dependência em cada interface. Produto observável: fluxograma simples com três pontos de atenção e a evidência que os sustenta.",
+      "book_prompt": "No registro 3 do Book, escolha um pedido, atendimento ou entrega recente e reconstrua sua cadeia de valor ponta a ponta. Para cada passagem entre pessoas, funções, fornecedores, canais ou sistemas, registre entrada esperada, responsável, saída, espera, retrabalho e dependência. Destaque três interfaces críticas e escreva, ao lado de cada uma, o indício concreto que justifica a atenção. Use o fluxo que ocorreu de fato, não o procedimento ideal; em um caso de estudo, anote a fonte de cada etapa.",
+      "quiz": {
+        "question": "Por que as interfaces da cadeia de valor merecem atenção especial?",
+        "options": [
+          "Porque toda interface é necessariamente uma atividade que agrega valor ao cliente.",
+          "Porque mapear interfaces permite eliminar todos os responsáveis intermediários.",
+          "Porque uma interface só importa quando envolve um sistema digital.",
+          "Porque nas passagens entre pessoas, funções ou sistemas podem ocorrer perdas de informação, esperas e retrabalho."
+        ],
+        "answer_index": 3,
+        "explanation": "Interfaces são pontos de passagem; nelas entradas podem chegar incompletas ou tarde, gerando espera, retrabalho e perda de continuidade no fluxo."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Linha de base: indicadores e evidências",
+      "outcome": "Linha de base enxuta com indicadores definidos, período, fonte, unidade, responsável e limitações de interpretação.",
+      "lesson": "Linha de base é um retrato mensurável do estado atual, feito antes de qualquer mudança. Ela permite comparar períodos e avaliar se uma decisão alterou algo, sem confundir impressão com resultado. Comece com poucos indicadores ligados ao fluxo: volume de pedidos, tempo de ciclo, taxa de entrega no prazo, retrabalho, conversão, receita registrada ou saldo de caixa disponível, conforme o negócio já acompanha. Para cada indicador, defina nome, pergunta, fórmula simples, período, fonte, unidade e responsável. Se os dados forem incompletos, registre a limitação em vez de preencher com estimativa não identificada. Por exemplo, “12 entregas no prazo em 20, segundo planilha de abril” é mais útil que “entregamos bem”. Indicadores não explicam sozinhos as causas; eles sinalizam onde investigar. A IA pode organizar uma planilha e sugerir inconsistências, mas não deve inventar séries históricas nem decidir o que o número significa sem contexto humano.",
+      "activity": "Em 30–60 minutos, selecione três a cinco indicadores já possíveis no negócio. Para cada um, preencha definição, período, fonte, unidade, responsável e limitação; calcule apenas com dados existentes. Produto observável: tabela de linha de base datada, com campos vazios explicitamente marcados como lacunas.",
+      "book_prompt": "No registro 4 do Book, crie uma linha de base datada do seu negócio com três a cinco indicadores que já possam ser calculados sem inventar dados. Para cada indicador, preencha: pergunta de gestão, definição ou fórmula simples, período, fonte, unidade, responsável e limitação de interpretação. Registre explicitamente qualquer campo sem dado e escreva uma frase sobre o que o conjunto permite investigar — e o que ainda não permite concluir. Em caso de estudo, mantenha os números da fonte e identifique estimativas como estimativas.",
+      "quiz": {
+        "question": "Qual linha de base oferece a evidência mais útil para comparar a operação ao longo do tempo?",
+        "options": [
+          "Entregamos bem e quase nunca atrasamos.",
+          "12 entregas no prazo em 20, na planilha de abril, com a limitação de não registrar cancelamentos.",
+          "A meta ideal seria entregar 100% no prazo, mesmo sem dados atuais.",
+          "A estimativa da equipe é que cerca de 60% das entregas chegam no prazo."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda opção define numerador, denominador, período e fonte, além de declarar uma limitação; isso torna a comparação mais auditável sem inventar dados."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Escuta de clientes e equipe para diagnóstico",
+      "outcome": "Síntese de escutas curtas, com padrões, divergências, exemplos e perguntas que orientam a investigação do diagnóstico.",
+      "lesson": "Escutar clientes e equipe acrescenta o ponto de vista de quem recebe e executa o trabalho. Para diagnosticar, prefira perguntas abertas sobre fatos recentes: o que tentou fazer, onde esperou, o que precisou repetir, o que funcionou e o que quase impediu a conclusão. Fale com poucas pessoas escolhidas por contraste, como um cliente recorrente e um recente, ou alguém da linha de frente e alguém de apoio. Não prometa mudanças nem trate uma opinião como tendência. Registre frases ou situações sem dados pessoais desnecessários e separe relato de interpretação. Em uma oficina, clientes podem elogiar o prazo, enquanto a equipe relata horas extras para cumpri-lo; essa divergência é evidência de uma tensão a investigar, não prova de culpa. A síntese deve agrupar padrões, preservar casos diferentes e indicar o que ainda não foi perguntado. IA pode resumir transcrições autorizadas e sugerir temas, mas a validação do sentido e o cuidado com informações são responsabilidade humana.",
+      "activity": "Em até 60 minutos, faça duas escutas breves, uma com cliente ou usuário e outra com alguém da equipe, usando quatro perguntas sobre uma experiência recente. Registre contexto, fatos relatados, padrões e divergências, sem identificar pessoas além do necessário. Produto observável: síntese de uma página com três achados e duas perguntas abertas.",
+      "book_prompt": "No registro 5 do Book, sintetize duas escutas recentes — uma de cliente ou usuário e outra de alguém da equipe — sem incluir dados pessoais desnecessários. Para cada escuta, anote o contexto, o fato ou situação relatada e uma frase representativa; depois agrupe três achados, registre pelo menos uma convergência e uma divergência e formule duas perguntas abertas para investigação. Não transforme opinião isolada em tendência e, se usar um caso de estudo, diferencie falas documentadas de interpretação sua.",
+      "quiz": {
+        "question": "Como interpretar corretamente o fato de clientes elogiarem o prazo enquanto a equipe relata horas extras para cumpri-lo?",
+        "options": [
+          "Como prova de que a equipe é ineficiente e precisa ser substituída.",
+          "Como opinião contraditória que deve ser descartada até surgir uma média estatística.",
+          "Como uma divergência relevante, que indica uma tensão a investigar sem atribuir culpa automaticamente.",
+          "Como confirmação de que o prazo é o único indicador necessário."
+        ],
+        "answer_index": 2,
+        "explanation": "A divergência entre perspectivas é um achado diagnóstico: mostra que o resultado percebido pode estar sendo obtido com um custo operacional que merece investigação."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Gargalos, causas e dependências",
+      "outcome": "Hipótese de gargalo principal acompanhada de cadeia de causas, evidências, dependências e testes de confirmação.",
+      "lesson": "Gargalo é a restrição que limita o fluxo ou o resultado naquele momento; não é simplesmente o problema mais visível. Para investigá-lo, conecte efeito, causas possíveis e dependências. Um restaurante pode ter muitos pedidos, mas a expedição ser a restrição; contratar alguém para o salão não resolveria a fila da cozinha. Comece pelo sintoma observado, pergunte “o que precisa acontecer antes?” e “que evidência confirmaria isso?”. Diferencie causa comprovada de hipótese. Dependências incluem fornecedor, sistema, aprovação, conhecimento concentrado em uma pessoa ou recurso financeiro. Uma cadeia pode mostrar: atrasos de entrega → pedidos ficam parados → conferência depende de uma pessoa → instrução não está registrada. Ainda é hipótese até observar amostras, tempos ou relatos consistentes. Escolha testes pequenos e reversíveis, como acompanhar alguns casos ou comparar dois períodos, antes de padronizar uma mudança. IA pode ajudar a organizar relações causais, mas não estabelece causalidade sozinha nem substitui o julgamento de quem conhece a operação.",
+      "activity": "Escolha um efeito relevante identificado nos módulos anteriores e dedique 30–45 minutos a construir uma árvore curta: efeito, até três causas possíveis e dependências. Para cada causa, anote evidência existente e um teste de confirmação de baixo risco. Produto observável: hipótese de gargalo principal, explicitamente marcada como hipótese.",
+      "book_prompt": "No registro 6 do Book, documente uma hipótese de gargalo principal conectando efeito observado, até três causas possíveis e dependências (pessoa, fornecedor, sistema, aprovação, conhecimento ou recurso). Para cada causa, registre evidência já disponível, o que ainda falta verificar e um teste pequeno, reversível e de baixo risco para confirmação. Nomeie a hipótese sem apresentá-la como fato e relacione-a aos achados dos registros anteriores; em caso de estudo, indique as fontes e as incertezas.",
+      "quiz": {
+        "question": "Qual ação testa melhor uma hipótese de gargalo antes de uma mudança ampla?",
+        "options": [
+          "Comprar um sistema novo para resolver qualquer possível causa.",
+          "Contratar mais pessoas para a área mais visível, sem observar o fluxo.",
+          "Padronizar definitivamente o processo antes de medir o efeito.",
+          "Acompanhar uma amostra de casos, medir tempos e verificar se a dependência apontada aparece de forma consistente."
+        ],
+        "answer_index": 3,
+        "explanation": "Observar uma amostra e medir o fluxo é um teste pequeno e reversível que pode confirmar ou enfraquecer a hipótese antes de comprometer a operação com uma mudança ampla."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Prioridades de gestão: impacto, esforço e risco",
+      "outcome": "Backlog priorizado de ações diagnósticas e decisões, com impacto esperado, esforço, risco, evidência e próximo passo definidos.",
+      "lesson": "Priorizar é escolher o que merece atenção primeiro, não listar tudo que poderia melhorar. Use o diagnóstico para comparar opções por impacto no gargalo, esforço necessário, risco de interromper a operação e qualidade da evidência. Uma ação de alto impacto e baixo esforço pode ser um bom próximo passo, mas uma ação de alto impacto e alta incerteza precisa de teste controlado. Registre também dependências, responsável e critério de revisão. Em uma distribuidora pequena, padronizar a conferência de pedidos pode vir antes de trocar o sistema, se o problema for informação inconsistente e a mudança tecnológica tiver alto risco. Prioridade não significa promessa de resultado; significa uma decisão provisória, revisável conforme novos dados. Diferencie ação para confirmar diagnóstico de ação para corrigir causa já evidenciada. A IA pode ajudar a ordenar um backlog conforme critérios explícitos, mas a decisão deve considerar contexto, capacidade, pessoas afetadas e continuidade do negócio. Feche o ciclo preservando evidências para a próxima rodada.",
+      "activity": "Em 45–60 minutos, liste de cinco a oito questões ou ações surgidas no diagnóstico. Atribua, com justificativa curta, impacto, esforço, risco e nível de evidência; destaque dependências e escolha uma prioridade de confirmação ou correção. Produto observável: backlog ordenado com responsável, próximo passo e data de revisão.",
+      "book_prompt": "No registro 7 do Book, consolide de cinco a oito questões ou ações do diagnóstico em um backlog de gestão. Para cada item, preencha impacto esperado no gargalo, esforço, risco para a operação, nível de evidência, dependências, responsável, próximo passo e data de revisão; justifique as avaliações em uma linha. Diferencie ações para confirmar o diagnóstico de ações para corrigir uma causa já evidenciada e destaque uma prioridade provisória, sem prometer resultado. Para um caso de estudo, explique quais decisões dependeriam de validação com os responsáveis reais.",
+      "quiz": {
+        "question": "Ao priorizar ações de gestão, qual combinação justifica melhor um próximo passo?",
+        "options": [
+          "Impacto esperado no gargalo, esforço, risco e qualidade da evidência, com dependências e revisão registradas.",
+          "A ação mais moderna, independentemente da evidência e da capacidade da equipe.",
+          "A ação mais barata, mesmo que não tenha relação com o gargalo.",
+          "A ação que promete maior resultado, sem registrar responsável ou data de revisão."
+        ],
+        "answer_index": 0,
+        "explanation": "Priorizar exige comparar impacto, esforço, risco e evidência no contexto real, além de explicitar dependências, responsável e quando a decisão será revisada."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: diagnóstico integrado e prioridade de gestão",
+    "challenge": "Use os sete registros do Book para produzir um diagnóstico aplicado do negócio ativo (ou de um caso de negócio em operação escolhido para estudo). Conecte o mapa do sistema, a visão 360°, a cadeia de valor, a linha de base, as escutas e a hipótese de gargalo; em seguida, escolha uma prioridade provisória de confirmação ou correção. Não crie um pitch nem proponha um novo empreendimento: mostre como uma decisão de gestão pode ser tomada com evidências, incertezas e limites explícitos.",
+    "deliverable": "Entregue um diagnóstico executivo editável de 2 a 4 páginas, ou equivalente em quadro digital, contendo: (1) síntese do fluxo e do problema observado; (2) quadro fato–hipótese–evidência–lacuna; (3) três interfaces ou pontos de atenção; (4) linha de base com três a cinco indicadores e limitações; (5) síntese das escutas; (6) árvore da hipótese de gargalo com dependências e teste de confirmação; e (7) backlog priorizado de cinco a oito itens, com uma prioridade destacada, responsável, próximo passo e data de revisão. Inclua fontes, datas e perguntas pendentes; para finanças, governança ou conformidade, registre dúvidas, fontes oficiais a consultar e quando buscar apoio profissional, sem inventar números ou afirmar regras específicas.",
+    "rubric": [
+      "Evidências e distinções: registra fatos com fonte ou data, separa hipóteses de conclusões e explicita lacunas, limitações e perguntas pendentes.",
+      "Integração diagnóstica: conecta fluxo, interfaces, indicadores, escutas e dependências a uma hipótese de gargalo plausível, indicando um teste de confirmação de baixo risco.",
+      "Decisão aplicável: apresenta backlog ordenado por impacto, esforço, risco e evidência, com responsável, próximo passo e revisão definidos para a continuidade da operação."
+    ]
+  }
+}

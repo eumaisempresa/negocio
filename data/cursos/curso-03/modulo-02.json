@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Escuta do cliente e evidências de comportamento",
+  "outcome": "Organizar um pequeno conjunto de evidências de clientes e transformar escutas em perguntas e decisões de melhoria, sem confundir opinião isolada com padrão.",
+  "lesson": "Escutar clientes é combinar o que dizem com o que fazem. Conversas, mensagens, avaliações e reclamações revelam linguagem, expectativas e emoções; pedidos repetidos, abandonos, atrasos, retrabalho e uso de canais mostram comportamento. Nenhuma fonte é neutra: uma reclamação intensa pode apontar um caso crítico, mas não prova que todos vivenciam o mesmo problema. Registre a data, o segmento, o contexto, a fala ou evento observado e a interpretação separadamente. Faça perguntas abertas, como “o que você tentou fazer?” e “em que momento ficou difícil?”, evitando defender a solução atual. Se usar IA para agrupar comentários ou sugerir temas, revise exemplos, preserve contexto e trate a saída como apoio, não como evidência automática. Um salão pode cruzar mensagens de confirmação, faltas e relatos sobre agendamento para descobrir se o problema é falta de lembrete, horários inadequados ou dificuldade de remarcação. A meta é produzir um retrato verificável, com incertezas explícitas, que permita priorizar a jornada seguinte.",
+  "activity": "Reúna cinco evidências recentes de uma mesma oferta: duas falas, dois comportamentos registrados e uma reclamação ou elogio. Em uma tabela, anote fonte, segmento, contexto, fato observado, interpretação e hipótese. Produto observável: quadro de evidências com três temas recorrentes e uma pergunta de confirmação para cada tema.",
+  "book_prompt": "Registre no Book uma ficha de evidências da oferta e do segmento escolhidos. Inclua cinco registros recentes (duas falas, dois comportamentos e uma reclamação ou elogio), com data ou período, fonte, contexto, fato observado, interpretação e hipótese. Ao final, agrupe os registros em três temas, indique o que ainda é incerto e escreva uma pergunta de confirmação para cada tema. Se necessário, trabalhe com um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Uma empresa reuniu mensagens de clientes, registros de atrasos e uma reclamação intensa. Qual é a melhor forma de transformar esse material em decisão de melhoria?",
+    "options": [
+      "Tratar a reclamação intensa como prova de que todos os clientes enfrentam o mesmo problema.",
+      "Descartar as falas e usar apenas os números, pois comportamentos são sempre objetivos.",
+      "Registrar fonte, contexto e fato separadamente da interpretação, procurar temas recorrentes e formular perguntas de confirmação.",
+      "Aplicar imediatamente a solução sugerida pelo cliente que escreveu a mensagem mais detalhada."
+    ],
+    "answer_index": 2,
+    "explanation": "Cruzar falas e comportamentos, preservando contexto e incerteza, permite identificar padrões sem confundir um caso com uma regra geral."
+  },
+  "course_id": "curso-03",
+  "course_title": "Clientes e Experiência"
+}

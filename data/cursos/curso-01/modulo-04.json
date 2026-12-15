@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Linha de base: indicadores e evidências",
+  "outcome": "Linha de base enxuta com indicadores definidos, período, fonte, unidade, responsável e limitações de interpretação.",
+  "lesson": "Linha de base é um retrato mensurável do estado atual, feito antes de qualquer mudança. Ela permite comparar períodos e avaliar se uma decisão alterou algo, sem confundir impressão com resultado. Comece com poucos indicadores ligados ao fluxo: volume de pedidos, tempo de ciclo, taxa de entrega no prazo, retrabalho, conversão, receita registrada ou saldo de caixa disponível, conforme o negócio já acompanha. Para cada indicador, defina nome, pergunta, fórmula simples, período, fonte, unidade e responsável. Se os dados forem incompletos, registre a limitação em vez de preencher com estimativa não identificada. Por exemplo, “12 entregas no prazo em 20, segundo planilha de abril” é mais útil que “entregamos bem”. Indicadores não explicam sozinhos as causas; eles sinalizam onde investigar. A IA pode organizar uma planilha e sugerir inconsistências, mas não deve inventar séries históricas nem decidir o que o número significa sem contexto humano.",
+  "activity": "Em 30–60 minutos, selecione três a cinco indicadores já possíveis no negócio. Para cada um, preencha definição, período, fonte, unidade, responsável e limitação; calcule apenas com dados existentes. Produto observável: tabela de linha de base datada, com campos vazios explicitamente marcados como lacunas.",
+  "book_prompt": "No registro 4 do Book, crie uma linha de base datada do seu negócio com três a cinco indicadores que já possam ser calculados sem inventar dados. Para cada indicador, preencha: pergunta de gestão, definição ou fórmula simples, período, fonte, unidade, responsável e limitação de interpretação. Registre explicitamente qualquer campo sem dado e escreva uma frase sobre o que o conjunto permite investigar — e o que ainda não permite concluir. Em caso de estudo, mantenha os números da fonte e identifique estimativas como estimativas.",
+  "quiz": {
+    "question": "Qual linha de base oferece a evidência mais útil para comparar a operação ao longo do tempo?",
+    "options": [
+      "Entregamos bem e quase nunca atrasamos.",
+      "12 entregas no prazo em 20, na planilha de abril, com a limitação de não registrar cancelamentos.",
+      "A meta ideal seria entregar 100% no prazo, mesmo sem dados atuais.",
+      "A estimativa da equipe é que cerca de 60% das entregas chegam no prazo."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda opção define numerador, denominador, período e fonte, além de declarar uma limitação; isso torna a comparação mais auditável sem inventar dados."
+  },
+  "course_id": "curso-01",
+  "course_title": "Raio-X da Gestão: diagnóstico do negócio ativo"
+}

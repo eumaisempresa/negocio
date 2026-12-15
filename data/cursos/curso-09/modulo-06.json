@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "IA aplicada com contexto e validação",
+  "outcome": "Executar um experimento controlado com IA, usando contexto adequado, critérios de avaliação, revisão humana e registro das limitações.",
+  "lesson": "IA generativa pode resumir, classificar, comparar, sugerir textos ou apoiar uma análise, mas não conhece automaticamente o contexto do negócio nem garante veracidade. Escolha uma tarefa delimitada e de baixo risco, forneça instruções claras e contexto necessário, e evite inserir dados pessoais ou confidenciais sem avaliar a proteção disponível. Peça uma saída verificável, como uma tabela de pontos e fontes internas usadas, em vez de aceitar uma resposta genérica. Separe conteúdo produzido pela ferramenta de fatos confirmados pela equipe. Avalie precisão, completude, tom, consistência e tempo economizado em uma amostra pequena. Procure omissões, invenções e vieses; uma resposta plausível ainda pode estar errada. A pessoa responsável continua julgando, editando e aprovando o resultado. Registre versão do comando, entrada, saída, correções e decisão de uso. O objetivo do experimento é aprender onde a IA ajuda e onde não deve ser usada, não automatizar tudo de uma vez.",
+  "activity": "Selecione uma tarefa de apoio, como organizar feedbacks ou rascunhar uma resposta. Em 30–60 minutos, prepare um comando com contexto e critérios, teste em cinco casos, confira cada saída com a fonte e registre erros e correções. Entregável: amostra revisada, critérios de avaliação e decisão sobre continuar, ajustar ou interromper.",
+  "book_prompt": "Registre um experimento controlado de IA aplicado a uma tarefa delimitada do seu negócio ativo. Inclua objetivo, contexto, comando, cinco casos de teste, critérios de avaliação, fonte de conferência, erros e correções; conclua com continuar, ajustar ou interromper e limites de uso. Não inclua dados pessoais ou confidenciais sem avaliar a proteção disponível. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Em um experimento com IA generativa, qual prática melhor sustenta uma decisão de uso?",
+    "options": [
+      "Aceitar resposta convincente.",
+      "Testar apenas um caso bem-sucedido.",
+      "Fornecer contexto sem critérios.",
+      "Testar uma amostra, conferir cada saída com fontes, registrar erros e manter revisão humana."
+    ],
+    "answer_index": 3,
+    "explanation": "A IA pode produzir conteúdo plausível e incorreto. Amostra, critérios, conferência e registro permitem avaliar benefício e limitações."
+  },
+  "course_id": "curso-09",
+  "course_title": "Dados, Tecnologia e IA Aplicada"
+}

@@ -1,0 +1,44 @@
+# EU+ Negócio
+
+Portal responsivo da trilha de gestão, produtividade, estratégia e otimização de negócios em operação: **10 cursos × 7 módulos**. A trilha acompanha a rotina de empresas ativas e permanece distinta de EU+ Empreender, que trata de criação, estruturação e validação de projetos.
+
+## O que inclui
+
+Cada curso contém sete microaulas, atividades aplicadas, quizzes de quatro alternativas com explicações e um Book progressivo preenchível. Ao fim de cada curso, uma mini-prova aplicada propõe uma entrega concreta e autoavaliação por três critérios. O portal reúne os dez Books em um volume final que pode ser impresso ou salvo em PDF.
+
+O progresso é salvo localmente neste navegador. Para evitar mistura com EU+ Empreender, usa uma chave própria (`euplus.negocio.progress.v1`). A faixa superior permite baixar um backup JSON ou apagar os dados locais. Não há cadastro nem sincronização com servidor nesta versão. O certificado individual fica disponível somente após aprovação dos sete quizzes, registro de conteúdo nas sete atividades do Book e conclusão da mini-prova; é gerado localmente para registro pessoal.
+
+## Abrir localmente
+
+Na pasta do projeto, inicie um servidor HTTP:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra `http://localhost:8000`. Como o portal carrega arquivos JSON com `fetch`, não o abra diretamente como arquivo `file://`.
+
+## Estrutura e edição
+
+- `index.html`, `styles.css`, `app.js`, `progress.js`: interface, navegação, progresso e regras de conclusão.
+- `data/cursos-completos/<slug>.json`: fonte editorial consolidada dos dez cursos.
+- `data/cursos.json`: manifesto, metadados e referências aos arquivos de módulo.
+- `data/cursos/<curso-XX>/modulo-YY.json`: sete módulos de cada curso, consumidos pelo portal.
+- `scripts/build_curriculum.py`: valida as fontes e recompila manifesto e 70 módulos.
+- `tests/`: validação do conteúdo curricular, interface e regra de certificação.
+- `referencias/contexto-euplus.md`: princípios e fontes institucionais consultadas.
+
+Edite a fonte editorial, depois rode `python3 scripts/build_curriculum.py` antes de testar ou publicar. O gerador valida a estrutura e não cria conteúdo por conta própria.
+
+## Validar
+
+```bash
+python3 scripts/build_curriculum.py
+python3 -m unittest discover -s tests -v
+node --test tests/test_progress.js
+node --check app.js
+```
+
+## Publicação
+
+O workflow em `.github/workflows/pages.yml` testa conteúdo e JavaScript antes de publicar no GitHub Pages. No repositório, a fonte de publicação do Pages deve estar definida como **GitHub Actions**. Os dados de progresso dos alunos permanecem em seus próprios navegadores.

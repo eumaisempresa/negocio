@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Fluxo de caixa e capital de giro",
+  "outcome": "Construir uma visão de entradas, saídas e compromissos futuros que revele necessidades de capital de giro e antecipe decisões de liquidez.",
+  "lesson": "Fluxo de caixa é a visão do dinheiro que entra e sai ao longo do tempo. Ele ajuda a responder se o negócio consegue cumprir compromissos, mesmo quando o resultado parece positivo. Organize entradas por origem e data provável de recebimento; organize saídas por fornecedor, equipe, operação, impostos ou outros compromissos conforme os registros disponíveis, sem presumir regras específicas. O capital de giro é o recurso necessário para sustentar o ciclo entre pagar, produzir, vender e receber. Quanto maior o intervalo entre desembolso e recebimento, maior a atenção exigida. Imagine um comércio que compra antes de uma temporada e vende parcelado: o estoque e os recebíveis podem crescer enquanto o saldo disponível diminui. O fluxo deve distinguir valores confirmados de previsões, explicitar incertezas e ser atualizado quando uma entrada atrasar ou uma despesa mudar. O objetivo não é adivinhar o futuro, mas criar visibilidade suficiente para negociar prazos, priorizar pagamentos e evitar decisões baseadas apenas no saldo de hoje. Use cenários prudentes quando houver pouca evidência.",
+  "activity": "Em até 30–60 minutos, liste as entradas esperadas e as saídas comprometidas para as próximas semanas, indicando data, valor registrado, fonte e grau de certeza. Destaque os períodos em que as saídas podem superar as entradas e escreva uma ação reversível para cada ponto de atenção, como confirmar recebimento, renegociar prazo ou adiar gasto não essencial. Produto observável: fluxo de caixa projetado, com premissas e alertas.",
+  "book_prompt": "Registre no Book um mapa de liquidez das próximas semanas: liste cada entrada esperada e saída comprometida com data, valor documentado, fonte e grau de certeza. Destaque o primeiro intervalo em que o caixa pode ficar pressionado e anote uma ação reversível, seu responsável e o sinal que indicará se funcionou. Diferencie compromissos confirmados de previsões; em caso de estudo, rotule as hipóteses e fontes.",
+  "quiz": {
+    "question": "Qual prática torna uma projeção de fluxo de caixa mais útil para decidir sobre um compromisso próximo?",
+    "options": [
+      "Projetar apenas o saldo de hoje, pois previsões sempre são incertas.",
+      "Misturar entradas confirmadas e possíveis sem indicar a diferença.",
+      "Separar entradas e saídas por data, fonte e grau de certeza, atualizando a projeção quando surgirem mudanças.",
+      "Assumir que todo recebimento ocorrerá na data originalmente combinada."
+    ],
+    "answer_index": 2,
+    "explanation": "Uma projeção útil explicita datas, fontes e incertezas. Assim, é possível antecipar períodos de pressão e revisar decisões quando as premissas mudam."
+  },
+  "course_id": "curso-06",
+  "course_title": "Finanças, Caixa e Rentabilidade"
+}

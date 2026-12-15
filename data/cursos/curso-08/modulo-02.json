@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Capacidade de equipe e planejamento do trabalho",
+  "outcome": "Plano de trabalho da próxima semana compatível com a capacidade real, prioridades e restrições da equipe.",
+  "lesson": "Planejar capacidade é comparar o trabalho necessário com o tempo, as competências e as restrições realmente disponíveis. Não basta somar horas contratadas: considere atendimento, pausas, tarefas administrativas, sazonalidade, ausências, interrupções e tempo de aprendizagem. Faça primeiro um diagnóstico curto do que entrou, do que foi concluído e do que ficou parado; se não houver registros, declare a estimativa como hipótese. Depois, classifique as demandas por impacto e urgência, identificando o que pode ser adiado, simplificado ou interrompido. Um pequeno escritório, por exemplo, pode reservar blocos para entregas de clientes, respostas e conferência, em vez de prometer atendimento contínuo a todos. O plano deve mostrar dono, resultado esperado, prazo e dependências, não apenas uma lista de tarefas. Evite preencher toda a agenda: alguma folga absorve imprevistos sem transformar cada desvio em crise. Compare planejado e realizado ao final do ciclo e use a diferença como evidência para ajustar o próximo plano. Ferramentas digitais ou IA podem organizar informações, mas não devem inventar disponibilidade nem prioridades.",
+  "activity": "Monte um quadro da próxima semana com até dez entregas. Para cada item, indique resultado, responsável, esforço estimado, prazo, dependência e prioridade. Reserve explicitamente tempo para rotinas e imprevistos; retire ou adie itens que excedam a capacidade declarada e registre o motivo.",
+  "book_prompt": "Acrescente ao Book o plano da próxima semana para o mesmo negócio: selecione até dez entregas, conecte cada uma ao resultado esperado, responsável, esforço estimado, prazo, dependências e prioridade. Mostre a capacidade disponível como hipótese ou registro observado, reserve blocos para rotinas e imprevistos e anote quais itens foram adiados, simplificados ou interrompidos e por quê. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Ao planejar a próxima semana, a soma das entregas supera o tempo disponível e há interrupções frequentes. Qual decisão é mais consistente com o planejamento de capacidade?",
+    "options": [
+      "Preencher toda a agenda e compensar o excesso com horas extras não planejadas",
+      "Manter todas as prioridades, pois retirar itens reduz o compromisso da equipe",
+      "Declarar as premissas de capacidade, priorizar resultados e adiar ou simplificar itens que excedem a capacidade, reservando folga",
+      "Usar uma ferramenta digital para estimar disponibilidade sem consultar registros ou restrições"
+    ],
+    "answer_index": 2,
+    "explanation": "Planejamento realista compara demanda com capacidade e restrições, explicita hipóteses, protege alguma folga e torna visíveis os adiamentos necessários."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

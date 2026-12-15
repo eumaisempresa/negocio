@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Seleção de processos para digitalizar",
+  "outcome": "Priorizar um processo para digitalização usando critérios de impacto, esforço, risco, frequência e prontidão dos dados.",
+  "lesson": "Digitalizar significa melhorar uma rotina com apoio de tecnologia, não simplesmente transformar papel em tela. Primeiro descreva o processo atual e seu propósito; depois procure esperas, retrabalho, digitação repetida, erros frequentes e falta de visibilidade. Priorize com critérios explícitos: impacto esperado, frequência, esforço de implantação, dependências, risco de erro e prontidão dos dados. Uma rotina muito frequente e simples pode trazer mais benefício que um processo estratégico, porém raro e cheio de exceções. Verifique se a causa é realmente informacional: tecnologia não resolve uma regra confusa, uma responsabilidade indefinida ou uma capacidade insuficiente. Comece por um trecho controlado, preserve uma saída manual e defina como saber se houve melhoria. Por exemplo, uma agenda compartilhada pode reduzir conflitos antes de adotar um sistema completo. Registre alternativas e limites, incluindo o que não será digitalizado agora. A decisão proporcional protege tempo, dinheiro e confiança da equipe.",
+  "activity": "Liste três processos recorrentes. Em 30–60 minutos, dê notas de 1 a 5 para impacto, frequência, esforço, risco e prontidão dos dados, explicando cada nota em uma frase. Escolha um processo para um piloto curto e registre escopo, exceções e critério de revisão. Entregável: matriz de priorização e ficha do piloto.",
+  "book_prompt": "Documente a escolha de um processo do seu negócio ativo para um piloto de digitalização. Compare três processos recorrentes com notas justificadas de impacto, frequência, esforço, risco e prontidão dos dados; registre o escopo escolhido, exceções, o que ficará fora e o critério de revisão. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Ao priorizar um processo para digitalização, qual conclusão é mais proporcional?",
+    "options": [
+      "Escolher sempre a rotina mais estratégica.",
+      "Analisar impacto, frequência, esforço, risco e prontidão, com escopo e revisão definidos.",
+      "Automatizar integralmente qualquer processo em papel.",
+      "Presumir que tecnologia resolve responsabilidades indefinidas."
+    ],
+    "answer_index": 1,
+    "explanation": "A priorização compara benefício, custo, risco e capacidade. Um piloto delimitado permite aprender sem presumir que tecnologia resolve causas de processo."
+  },
+  "course_id": "curso-09",
+  "course_title": "Dados, Tecnologia e IA Aplicada"
+}

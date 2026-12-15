@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Revisão estratégica e adaptação",
+  "outcome": "Registro de revisão estratégica com evidências do ciclo, decisões de manter, ajustar, interromper ou explorar e próximos experimentos delimitados.",
+  "lesson": "Revisão estratégica é o momento de confrontar escolhas com a realidade e aprender sem confundir resultado isolado com verdade definitiva. Reúna os indicadores definidos, relatos da operação, feedback de clientes, alterações de capacidade e acontecimentos relevantes. Separe fatos observados, hipóteses confirmadas ou enfraquecidas e explicações ainda incertas. Pergunte: o posicionamento atraiu o cliente prioritário? A proposta foi demonstrada? O portfólio reforçou ou diluiu o modelo? Os recursos protegidos foram suficientes? Uma meta não alcançada pode indicar estratégia inadequada, execução incompleta, métrica ruim ou condição externa; cada hipótese pede uma resposta diferente. Decida conscientemente entre manter o rumo, ajustar o método, interromper uma iniciativa ou abrir um experimento pequeno. Mudanças devem ser proporcionais à evidência e à maturidade: não redesenhe todo o negócio por causa de uma semana atípica. Registre a decisão, a justificativa e o que será observado a seguir. A revisão fecha este ciclo e alimenta o próximo, preservando continuidade. IA pode sintetizar registros e apontar padrões, mas a interpretação contextual e a responsabilidade pela decisão são humanas.",
+  "activity": "Conduza uma revisão de 30 a 60 minutos usando o painel e o quadro de execução. Para cada objetivo, registre evidências, fatos relevantes, hipóteses afetadas, aprendizados e uma decisão: manter, ajustar, interromper ou explorar. Defina até dois próximos experimentos, cada um com escopo, responsável, duração, evidência esperada e condição de revisão. Produto observável: ata de revisão estratégica com data e decisões.",
+  "book_prompt": "Feche o Book com uma ata de revisão estratégica datada. Compare objetivos e indicadores com relatos da operação, feedback, capacidade e eventos relevantes; separe fatos, hipóteses confirmadas ou enfraquecidas e incertezas. Para cada objetivo, registre o aprendizado e escolha manter, ajustar, interromper ou explorar, justificando a decisão com evidências. Descreva até dois próximos experimentos com escopo, responsável, duração, evidência esperada e condição de revisão. Inclua uma seção de continuidade que aponte quais páginas do Book serão atualizadas no próximo ciclo.",
+  "quiz": {
+    "question": "Após uma semana atípica, um indicador piora e a equipe considera redesenhar toda a estratégia. Qual resposta demonstra boa revisão estratégica?",
+    "options": [
+      "Ignorar o indicador para preservar o plano original.",
+      "Mudar imediatamente todas as ofertas e canais para mostrar reação rápida.",
+      "Escolher a alternativa mais popular entre concorrentes e adotá-la sem análise.",
+      "Reunir evidências do ciclo, separar possíveis causas e decidir proporcionalmente entre manter, ajustar, interromper ou testar."
+    ],
+    "answer_index": 3,
+    "explanation": "Uma revisão responsável considera contexto, qualidade da execução e possíveis causas antes de uma mudança; a resposta deve ser proporcional à evidência e produzir um próximo passo observável."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

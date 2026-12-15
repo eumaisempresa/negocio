@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Negociação, objeções e fechamento responsável",
+  "outcome": "Responder objeções com investigação e critérios de decisão, registrando acordos, limites e um fechamento que preserve a adequação ao cliente.",
+  "lesson": "Negociação responsável busca um acordo viável, não uma concessão automática. Uma objeção pode indicar dúvida sobre valor, risco, prioridade, condição ou autoridade para decidir; responda investigando antes de argumentar. Pergunte o que precisa estar claro, confirme a preocupação e diferencie restrição real de hipótese. Em vez de reduzir preço imediatamente, avalie escopo, prazo, forma de entrega ou prioridade, sem prometer o que a operação não sustenta. Por exemplo, quando um cliente diz que está caro, pergunte qual resultado precisa justificar o investimento e compare a proposta com essa necessidade, não com um concorrente desconhecido. Registre o que foi acordado, o que depende de confirmação e o que não está incluído. Fechamento é pedir uma decisão explícita: avançar, revisar em data combinada ou encerrar. Evite urgência artificial, omissão de condições e insistência após recusa. Antes de formalizar, verifique capacidade de entrega e encaminhe dúvidas jurídicas ou tributárias a profissional habilitado, sem oferecer orientação individualizada.",
+  "activity": "Revise três objeções recentes e classifique cada uma como dúvida, restrição, desalinhamento ou falta de decisão. Escreva para cada caso uma pergunta de investigação, uma resposta baseada em evidência e duas alternativas de próximo passo. Produto observável: uma matriz de objeções e um modelo de registro de acordo, incluindo escopo e limites.",
+  "book_prompt": "Construa uma matriz viva de negociação para o seu negócio com três objeções recentes ou plausíveis, sua classificação, pergunta de investigação, evidência que sustenta a resposta e duas alternativas de próximo passo. Acrescente um modelo de registro de acordo com escopo, limites, dependências, decisão e data. Não inclua promessas que a operação não possa cumprir; dúvidas jurídicas ou tributárias devem virar perguntas para fonte oficial ou profissional habilitado. Se necessário, use o caso escolhido para estudo.",
+  "quiz": {
+    "question": "Diante de uma objeção de preço, qual é o primeiro movimento mais responsável?",
+    "options": [
+      "Investigar qual resultado, risco ou condição está por trás da preocupação antes de conceder desconto.",
+      "Reduzir o preço imediatamente para impedir que a conversa termine.",
+      "Comparar a proposta com um concorrente desconhecido para vencer a objeção.",
+      "Criar urgência artificial e limitar o tempo de decisão."
+    ],
+    "answer_index": 0,
+    "explanation": "A objeção pode ser sobre valor, risco, prioridade ou decisão. Investigar permite ajustar escopo ou esclarecer evidências sem prometer nem conceder automaticamente."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

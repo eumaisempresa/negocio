@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Riscos do negócio e mitigação proporcional",
+  "outcome": "Priorizar riscos relevantes por impacto e probabilidade, associando sinais de alerta, resposta proporcional e responsável.",
+  "lesson": "Risco é a possibilidade de um evento afetar objetivos do negócio, e não uma previsão certa de problema. O diagnóstico deve distinguir fatos observados, hipóteses e evidências ainda ausentes. Comece perguntando o que pode interromper a operação, reduzir valor para clientes, gerar perda financeira, comprometer dados ou sobrecarregar a equipe. Depois estime impacto e probabilidade com uma escala simples, explicando o motivo da classificação. Um pequeno restaurante pode considerar a ausência de um fornecedor essencial: o fato é que existe dependência; a hipótese é que uma interrupção comprometeria o cardápio; a evidência pode ser o histórico de atrasos. A mitigação deve ser proporcional: alternativa de fornecimento, estoque mínimo definido pela realidade local ou comunicação antecipada, em vez de um projeto caro sem validação. Para cada risco prioritário, registre proprietário, sinal de alerta, ação preventiva, resposta se ocorrer e data de revisão. Não transforme uma lista em falsa precisão. A classificação serve para conversar e agir, não para esconder incerteza. IA pode apoiar a elaboração de cenários, mas a equipe deve confirmar relevância e viabilidade no contexto real.",
+  "activity": "Faça uma sessão de 30 a 60 minutos com quem conhece a operação. Liste de seis a dez riscos, classifique impacto e probabilidade em baixo, médio ou alto e justifique cada escolha com fatos disponíveis. Selecione os três prioritários e registre sinal, ação preventiva, resposta, responsável e data de revisão. Produto observável: registro priorizado de riscos.",
+  "book_prompt": "Crie no Book o Registro priorizado de riscos da operação. Liste de seis a dez riscos ligados a interrupção, clientes, finanças, dados ou equipe; classifique impacto e probabilidade como baixo, médio ou alto e justifique cada classificação com fatos disponíveis. Para os três prioritários, registre sinal de alerta, ação preventiva, resposta caso ocorram, responsável e data de revisão. Marque claramente o que ainda é hipótese e, em um caso de estudo, quais informações você precisaria confirmar.",
+  "quiz": {
+    "question": "Uma pequena empresa identifica dependência de um fornecedor, mas não possui histórico suficiente para estimar a chance de interrupção. Qual é a resposta mais adequada?",
+    "options": [
+      "Registrar a dependência como fato, tratar a chance como hipótese e criar um sinal, uma mitigação proporcional e uma data de revisão.",
+      "Classificar imediatamente o risco como alto e contratar uma solução cara para eliminá-lo.",
+      "Ignorar o risco até ocorrer um atraso, pois sem probabilidade calculada não há decisão possível.",
+      "Usar uma porcentagem genérica de mercado para produzir uma pontuação objetiva."
+    ],
+    "answer_index": 0,
+    "explanation": "A ausência de dados é uma incerteza a registrar, não motivo para paralisar ou simular precisão. O negócio pode acompanhar sinais e testar uma mitigação compatível enquanto busca evidências."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

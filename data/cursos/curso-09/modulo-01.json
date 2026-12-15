@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Maturidade digital e fundamentos de dados",
+  "outcome": "Produzir um diagnóstico simples da maturidade digital do negócio, identificando fontes de dados, usos atuais, lacunas e uma prioridade de melhoria.",
+  "lesson": "Maturidade digital não é ter muitas ferramentas; é conseguir usar tecnologia e dados de modo adequado ao trabalho real. Um negócio pode ter um sistema caro e ainda depender de mensagens dispersas e memória. Comece observando como pedidos, clientes, estoque, agenda ou atendimento são registrados, consultados e compartilhados. Diferencie dado, informação e decisão: o valor aparece quando um registro confiável ajuda alguém a agir. Mapeie também o nível de organização: papel ou memória, planilhas, sistemas integrados ou rotinas acompanhadas por indicadores. Não há uma etapa universalmente melhor: a escolha depende do volume, da complexidade, da capacidade da equipe e do risco de erro. Registre fatos observados, hipóteses sobre causas e evidências disponíveis. Por exemplo, se entregas atrasam, o fato é o atraso registrado; a hipótese pode ser falta de visibilidade da agenda. O diagnóstico evita comprar tecnologia antes de entender o problema e prepara uma melhoria proporcional.",
+  "activity": "Em 30–60 minutos, desenhe um mapa de uma rotina importante do negócio: entradas, registros, ferramentas, responsáveis, saída e decisão gerada. Classifique cada ponto como manual, digital ou integrado e anote uma lacuna observável. Entregável: uma página com o mapa, nível atual, fatos, hipóteses e uma prioridade justificada.",
+  "book_prompt": "Registre o ponto de partida digital do seu negócio ativo: escolha uma rotina real, descreva onde cada informação nasce, quem a usa e qual decisão ela apoia. Anote um fato observado, uma hipótese sobre a principal lacuna e a melhoria que você priorizaria, com justificativa. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Ao diagnosticar a maturidade digital de uma rotina, qual abordagem produz uma prioridade mais útil?",
+    "options": [
+      "Comprar a ferramenta mais completa disponível.",
+      "Observar o fluxo real, separar fatos de hipóteses e priorizar uma lacuna proporcional ao contexto.",
+      "Classificar o negócio apenas pela quantidade de sistemas.",
+      "Substituir todos os registros manuais antes de entender as decisões."
+    ],
+    "answer_index": 1,
+    "explanation": "Maturidade depende do uso adequado no trabalho real. Observar o fluxo, separar evidência de hipótese e considerar capacidade, complexidade e risco evita soluções desproporcionais."
+  },
+  "course_id": "curso-09",
+  "course_title": "Dados, Tecnologia e IA Aplicada"
+}

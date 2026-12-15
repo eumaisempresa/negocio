@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Qualidade, prevenção e resolução de falhas",
+  "outcome": "Definir critérios de qualidade e um mecanismo de prevenção e resposta para uma falha prioritária, com registro suficiente para aprender com sua causa.",
+  "lesson": "Qualidade é atender critérios relevantes para o cliente e para a próxima etapa, não apenas inspecionar no final. Defina o que deve estar certo, como será verificado e quem tem autoridade para interromper ou corrigir a entrega. Diferencie contenção, que protege o cliente agora, de prevenção, que reduz a chance de repetição. Ao analisar uma falha, descreva o ocorrido com fatos: quando, onde, qual saída foi afetada e qual evidência existe. Só depois formule hipóteses sobre causas, evitando culpar a pessoa antes de examinar informação, método, capacidade e ambiente. Em um serviço de manutenção, uma ordem incompleta pode gerar retorno ao local; confirmar dados essenciais antes da visita contém o risco, enquanto melhorar o formulário e o treinamento previne recorrência. Registros devem ser úteis e proporcionais, protegendo informações sensíveis. IA pode agrupar relatos ou sugerir perguntas, mas não deve decidir sozinha sobre qualidade, responsabilidade ou comunicação com o cliente.",
+  "activity": "Escolha uma falha recente que afetou cliente ou equipe. Registre o fato, a evidência disponível, o efeito, a contenção feita e duas ou três hipóteses de causa. Defina de três a cinco critérios de qualidade para a etapa envolvida, um ponto de prevenção e um procedimento de resposta quando algo falhar. Valide o rascunho com quem executa. O produto observável é um cartão de qualidade datado, com critérios, prevenção, resposta e lacunas de evidência explicitadas.",
+  "book_prompt": "Adicione ao Book um cartão de qualidade para uma falha que afetou cliente ou equipe. Registre fatos, evidências, efeito, contenção realizada e hipóteses de causa; depois defina de três a cinco critérios verificáveis para a etapa, o ponto de prevenção, quem pode interromper ou corrigir e o procedimento de resposta. Deixe explícitas lacunas de evidência, proteção necessária para informações sensíveis e a data de validação com quem executa. Use um caso de negócio em operação para estudo se não houver acesso a negócio ativo.",
+  "quiz": {
+    "question": "Qual distinção orienta melhor a resposta a uma falha operacional?",
+    "options": [
+      "Contenção protege a entrega atual; prevenção altera o processo para reduzir recorrência, após investigar evidências.",
+      "Contenção e prevenção são sinônimos, portanto basta uma inspeção final.",
+      "Prevenção significa identificar e responsabilizar imediatamente quem executou a tarefa.",
+      "A qualidade deve ser definida apenas pela equipe interna, sem critérios para o cliente ou a próxima etapa."
+    ],
+    "answer_index": 0,
+    "explanation": "Conter reduz o dano imediato, enquanto prevenir busca diminuir a repetição; separar fatos de hipóteses evita culpar pessoas sem examinar método, informação e contexto."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

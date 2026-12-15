@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "CRM, pipeline e disciplina de acompanhamento",
+  "outcome": "Organizar um pipeline mínimo confiável e executar uma cadência de acompanhamento com registros completos e próximos passos datados.",
+  "lesson": "CRM é uma memória compartilhada para decisões comerciais, não apenas um cadastro de contatos. Um pipeline útil mostra oportunidade, etapa atual, valor ou escopo conhecido, probabilidade tratada como hipótese, último contato, próximo passo com data, responsável e motivo de pausa ou perda. Registre fatos logo após a interação: o cliente pediu revisão, enviará dados na sexta, ou informou que decidiu não avançar. Não use a ausência de resposta como aprovação. A disciplina de acompanhamento combina cadência e relevância: cada contato deve trazer uma pergunta, informação ou decisão possível, em vez de repetir cobrança. Uma loja B2B pode revisar o pipeline duas vezes por semana, remover oportunidades sem evidência recente e reservar blocos para retornos. Uma planilha compartilhada atende quando o volume é pequeno, desde que tenha campos padronizados e acesso controlado. Automação e IA podem lembrar prazos ou resumir notas, mas a equipe deve revisar conteúdo, permissões e tom. Pipeline limpo melhora foco e reduz previsões baseadas em esperança.",
+  "activity": "Em 30 a 60 minutos, escolha a ferramenta já usada e padronize os campos: cliente, necessidade, etapa, evidência, responsável, próximo passo, data e motivo de perda ou pausa. Atualize todas as oportunidades abertas e agende os próximos contatos. Produto observável: pipeline revisado, sem oportunidades sem dono ou sem próxima ação.",
+  "book_prompt": "Crie o modelo mínimo de pipeline que seu negócio conseguirá manter: campos, definições das etapas, responsável, evidência exigida, último contato, próximo passo com data e motivos de pausa ou perda. Depois, aplique-o às oportunidades abertas e registre quais decisões de acompanhamento a revisão do pipeline provocou. Se ainda não tiver negócio ativo, preencha com dados do caso de negócio em operação escolhido.",
+  "quiz": {
+    "question": "Qual combinação torna um pipeline confiável para acompanhamento e previsão?",
+    "options": [
+      "Manter todas as oportunidades abertas até que o cliente responda, sem registrar pausas.",
+      "Atualizar apenas o valor estimado, pois a etapa já indica o restante.",
+      "Usar a ausência de resposta como evidência de aprovação e agendar cobranças automáticas.",
+      "Registrar fatos, responsável, evidência, próximo passo datado e motivo de pausa ou perda."
+    ],
+    "answer_index": 3,
+    "explanation": "Esses campos transformam o CRM em memória compartilhada e permitem distinguir oportunidade ativa de esperança, silêncio ou negócio já perdido."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

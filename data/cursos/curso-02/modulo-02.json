@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Posicionamento e renúncias conscientes",
+  "outcome": "Declaração de posicionamento para um segmento prioritário, com critérios de escolha e lista de renúncias conscientes.",
+  "lesson": "Posicionamento é a escolha de como o negócio quer ser percebido e preferido por um grupo específico, em comparação com alternativas disponíveis. Não é apenas um slogan: combina cliente prioritário, problema relevante, benefício entregue, modo de entrega e limites. Para negócios pequenos, foco pode significar atender uma necessidade em uma região, faixa de uso ou ocasião, sem tentar ser a melhor opção para todos. Renúncia consciente não é abandonar clientes de forma brusca; é reconhecer que tempo, equipe, caixa e capacidade são limitados. Uma oficina pode se posicionar como referência em manutenção preventiva para pequenos frotistas, priorizando agendamento e diagnóstico documentado, em vez de competir por qualquer reparo emergencial. A afirmação precisa ser verificável no trabalho real: o que o cliente observa, compra ou recebe que sustenta a promessa? Evite adjetivos vagos, como “excelência”, se não houver prática demonstrável. Use o diagnóstico do módulo anterior para testar se o posicionamento aproveita capacidades existentes ou exige uma mudança desproporcional à maturidade do negócio.",
+  "activity": "Escolha um segmento ou situação de uso já atendido e preencha: “Para [cliente/situação], que precisa de [problema], somos uma opção [benefício principal] porque [capacidade demonstrável]. Não priorizamos [renúncia] para preservar [critério].” Liste três sinais que provariam esse posicionamento na experiência do cliente e duas ofertas ou pedidos que ficarão fora do foco neste ciclo. Produto observável: declaração de uma página.",
+  "book_prompt": "Registre no Book a decisão de posicionamento do negócio ou caso estudado em uma página editável. Escolha um segmento ou situação de uso já atendido e escreva a declaração completa da atividade, substituindo adjetivos por capacidades observáveis. Acrescente três sinais que o cliente poderia perceber, duas ofertas ou pedidos que não serão foco neste ciclo e a evidência que justificaria cada renúncia. Inclua a data e uma nota sobre o que precisaria ser revisto se a capacidade ou demanda mudar.",
+  "quiz": {
+    "question": "Qual declaração demonstra melhor um posicionamento estratégico útil e verificável?",
+    "options": [
+      "Somos a melhor opção para todos os clientes, com excelência em tudo.",
+      "Queremos crescer rapidamente e atender qualquer demanda que aparecer.",
+      "Para pequenos frotistas que precisam reduzir falhas, priorizamos manutenção preventiva agendada porque documentamos diagnósticos; não priorizamos urgências sem planejamento para preservar previsibilidade.",
+      "Nossa marca é inovadora, premium e diferenciada no mercado."
+    ],
+    "answer_index": 2,
+    "explanation": "A declaração identifica cliente e necessidade, explicita uma capacidade demonstrável e registra uma renúncia que protege o critério de foco."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

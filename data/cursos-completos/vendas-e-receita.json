@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-05",
+  "slug": "vendas-e-receita",
+  "title": "Vendas e Gestão de Receita",
+  "summary": "Estruture uma rotina comercial que conecte prospecção, diagnóstico, oferta, acompanhamento, previsão e relacionamento pós-venda.",
+  "objective": "Gerenciar um processo de vendas previsível e ético, melhorando conversão, qualidade de previsão e produtividade comercial sem perder foco na necessidade do cliente.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Processo comercial e arquitetura de receita",
+      "outcome": "Desenhar um mapa simples do processo comercial atual, com etapas, responsáveis, critérios de passagem e fontes de receita identificadas.",
+      "lesson": "Um processo comercial é a sequência observável que leva uma oportunidade do primeiro contexto conhecido até a decisão e o relacionamento posterior. Arquitetura de receita é a visão de como diferentes ofertas, públicos, canais, recorrências e formas de pagamento sustentam o negócio ativo. Comece pelo que acontece hoje, não pelo processo ideal: registre etapas reais, pontos de espera, decisões e perdas. Separe fato (há três propostas em aberto), hipótese (o prazo afasta clientes) e evidência (registros de conversas ou motivos de perda). Por exemplo, uma pequena empresa de manutenção pode mapear indicação, contato, visita, orçamento, aprovação, execução e renovação. O desenho deve mostrar onde a receita nasce, quando é reconhecida na operação e quais atividades consomem tempo. Não é necessário adotar um software novo; uma planilha bem mantida pode bastar. O objetivo inicial é tornar o fluxo visível, comparável e melhorável, preservando o que já funciona.",
+      "activity": "Em 30 a 60 minutos, liste as últimas oportunidades comerciais e reconstrua o caminho que cada uma percorreu. Desenhe de cinco a oito etapas, indique responsável, critério de passagem e principal saída em cada etapa. Marque em cores diferentes fatos, hipóteses e lacunas de evidência. Produto observável: um mapa do processo atual e uma lista de até três gargalos para investigar.",
+      "book_prompt": "Registre o retrato atual do seu processo comercial: liste as etapas que uma oportunidade realmente percorre, quem participa, qual evidência permite passar de etapa e onde a receita é gerada ou reconhecida na operação. Feche com até três gargalos que você investigará primeiro, distinguindo fatos, hipóteses e lacunas. Se ainda não tiver um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+      "quiz": {
+        "question": "Ao mapear o processo comercial atual, qual registro ajuda mais a decidir o que melhorar primeiro?",
+        "options": [
+          "Descrever as etapas reais, seus critérios de passagem e evidências, separando fatos de hipóteses.",
+          "Adotar imediatamente um CRM sofisticado com etapas padrão do mercado.",
+          "Escolher a etapa com maior aparência de urgência, mesmo sem dados de perdas ou espera.",
+          "Substituir o processo atual por um funil ideal antes de ouvir quem o executa."
+        ],
+        "answer_index": 0,
+        "explanation": "O mapa deve tornar o fluxo real visível e comparável. Separar evidência, hipótese e lacuna evita investir em uma melhoria baseada apenas em impressão."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Prospecção e qualificação com contexto",
+      "outcome": "Criar uma lista priorizada de contatos e um roteiro de qualificação que considere contexto, necessidade, capacidade de decisão e próximo passo.",
+      "lesson": "Prospecção não é disparar mensagens para qualquer pessoa; é selecionar contextos nos quais o negócio pode gerar valor e iniciar uma conversa respeitosa. Qualificação transforma sinais iniciais em informação suficiente para decidir se vale avançar, pausar ou encaminhar. Observe problema percebido, urgência, impacto, pessoa envolvida na decisão, solução já tentada e condições para uma conversa mais completa. Evite tratar perfil ou pontuação como verdade: uma indicação pode parecer prioritária, mas precisa de confirmação. Em uma gráfica local, por exemplo, um comércio que abrirá uma unidade pode ter necessidade real, prazo conhecido e decisor acessível; isso é mais útil que uma lista extensa sem contexto. Registre a origem do contato, a hipótese de necessidade e a evidência obtida, respeitando preferências de comunicação e privacidade aplicáveis. A abordagem deve oferecer um próximo passo claro, não pressionar por uma compra. Assim, a equipe investe tempo onde há aderência provável e aprende com recusas sem classificá-las como fracasso pessoal.",
+      "activity": "Em até 60 minutos, selecione de 10 a 15 contatos já existentes ou obtidos por canais legítimos. Para cada um, registre contexto, hipótese de necessidade, evidência disponível, provável decisor, urgência e próximo passo. Escreva uma mensagem curta de convite à conversa, adaptável sem copiar e colar indiscriminadamente. Produto observável: lista priorizada e roteiro de cinco perguntas de qualificação.",
+      "book_prompt": "Monte uma página de prospecção do seu negócio com 10 a 15 contatos ou organizações abordáveis por canais legítimos. Para cada um, anote contexto, hipótese de necessidade, evidência, provável decisor, urgência, preferência de contato e próximo passo. Inclua uma mensagem de convite adaptável e cinco perguntas que você usará para qualificar sem pressionar. Se ainda não tiver um negócio ativo, aplique ao caso de negócio escolhido.",
+      "quiz": {
+        "question": "Qual abordagem qualifica melhor um contato sem transformar um perfil ou pontuação em certeza?",
+        "options": [
+          "Enviar a mesma oferta a todos os contatos que se parecem com o público-alvo.",
+          "Confirmar contexto, necessidade, urgência, decisão e próximo passo em uma conversa respeitosa.",
+          "Priorizar quem respondeu mais rápido, independentemente do problema que enfrenta.",
+          "Desconsiderar recusas e insistir até obter uma reunião."
+        ],
+        "answer_index": 1,
+        "explanation": "Qualificação transforma sinais em informação confirmada. Perguntar sobre contexto e decisão permite avançar, pausar ou encaminhar com respeito."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Diagnóstico de necessidades e apresentação da oferta",
+      "outcome": "Conduzir um diagnóstico documentado e apresentar uma oferta conectada à necessidade confirmada, com escopo, limites e próximos passos claros.",
+      "lesson": "Diagnosticar é compreender a situação antes de prescrever uma solução. Pergunte sobre o que acontece, quem é afetado, qual impacto é percebido, o que já foi tentado e como a pessoa avaliará uma alternativa. Escute contradições e confirme o entendimento com um resumo; não transforme uma resposta isolada em certeza. Depois, conecte somente os elementos da oferta que respondem ao diagnóstico. Uma consultoria de organização, por exemplo, pode descobrir que o problema não é falta de ferramentas, mas tarefas sem responsável e prioridades conflitantes. A apresentação deve explicar escopo, entregáveis, premissas, o que fica fora, investimento conforme a política vigente do negócio, prazo estimado e forma de decisão. Diferencie fato confirmado, hipótese a testar e condição dependente do cliente. Uma proposta clara reduz desalinhamentos e permite dizer não quando não há aderência. IA pode ajudar a organizar anotações ou sugerir perguntas, mas a validação do contexto, da linguagem e da promessa permanece humana.",
+      "activity": "Escolha uma oportunidade real e faça um roteiro de diagnóstico com sete perguntas abertas e três perguntas de confirmação. Ao final, escreva um resumo de uma página contendo situação, necessidade confirmada, evidências, hipótese restante, solução pertinente, limites e próximo passo. Produto observável: roteiro preenchido e rascunho de oferta coerente com o diagnóstico.",
+      "book_prompt": "Escolha uma oportunidade e transforme o diagnóstico em um registro editável do seu negócio: situação observada, pessoas afetadas, impacto, tentativas anteriores, necessidade confirmada, evidências, hipótese restante, solução pertinente, escopo, limites, premissas e próximo passo. Anexe um rascunho de oferta que responda somente ao que foi confirmado. Se ainda não tiver negócio ativo, use uma oportunidade documentada do caso estudado.",
+      "quiz": {
+        "question": "Depois de um diagnóstico, como apresentar uma oferta com maior aderência?",
+        "options": [
+          "Listar todos os recursos disponíveis para aumentar a percepção de valor.",
+          "Usar a mesma proposta para todas as oportunidades comparáveis.",
+          "Conectar apenas os elementos pertinentes à necessidade confirmada e explicitar escopo, limites e próximo passo.",
+          "Omitir premissas e condições para reduzir dúvidas antes da decisão."
+        ],
+        "answer_index": 2,
+        "explanation": "Uma oferta coerente responde ao diagnóstico e deixa claro o que será entregue, o que fica fora e de que depende a decisão, reduzindo desalinhamentos."
+      }
+    },
+    {
+      "number": 4,
+      "title": "CRM, pipeline e disciplina de acompanhamento",
+      "outcome": "Organizar um pipeline mínimo confiável e executar uma cadência de acompanhamento com registros completos e próximos passos datados.",
+      "lesson": "CRM é uma memória compartilhada para decisões comerciais, não apenas um cadastro de contatos. Um pipeline útil mostra oportunidade, etapa atual, valor ou escopo conhecido, probabilidade tratada como hipótese, último contato, próximo passo com data, responsável e motivo de pausa ou perda. Registre fatos logo após a interação: o cliente pediu revisão, enviará dados na sexta, ou informou que decidiu não avançar. Não use a ausência de resposta como aprovação. A disciplina de acompanhamento combina cadência e relevância: cada contato deve trazer uma pergunta, informação ou decisão possível, em vez de repetir cobrança. Uma loja B2B pode revisar o pipeline duas vezes por semana, remover oportunidades sem evidência recente e reservar blocos para retornos. Uma planilha compartilhada atende quando o volume é pequeno, desde que tenha campos padronizados e acesso controlado. Automação e IA podem lembrar prazos ou resumir notas, mas a equipe deve revisar conteúdo, permissões e tom. Pipeline limpo melhora foco e reduz previsões baseadas em esperança.",
+      "activity": "Em 30 a 60 minutos, escolha a ferramenta já usada e padronize os campos: cliente, necessidade, etapa, evidência, responsável, próximo passo, data e motivo de perda ou pausa. Atualize todas as oportunidades abertas e agende os próximos contatos. Produto observável: pipeline revisado, sem oportunidades sem dono ou sem próxima ação.",
+      "book_prompt": "Crie o modelo mínimo de pipeline que seu negócio conseguirá manter: campos, definições das etapas, responsável, evidência exigida, último contato, próximo passo com data e motivos de pausa ou perda. Depois, aplique-o às oportunidades abertas e registre quais decisões de acompanhamento a revisão do pipeline provocou. Se ainda não tiver negócio ativo, preencha com dados do caso de negócio em operação escolhido.",
+      "quiz": {
+        "question": "Qual combinação torna um pipeline confiável para acompanhamento e previsão?",
+        "options": [
+          "Manter todas as oportunidades abertas até que o cliente responda, sem registrar pausas.",
+          "Atualizar apenas o valor estimado, pois a etapa já indica o restante.",
+          "Usar a ausência de resposta como evidência de aprovação e agendar cobranças automáticas.",
+          "Registrar fatos, responsável, evidência, próximo passo datado e motivo de pausa ou perda."
+        ],
+        "answer_index": 3,
+        "explanation": "Esses campos transformam o CRM em memória compartilhada e permitem distinguir oportunidade ativa de esperança, silêncio ou negócio já perdido."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Negociação, objeções e fechamento responsável",
+      "outcome": "Responder objeções com investigação e critérios de decisão, registrando acordos, limites e um fechamento que preserve a adequação ao cliente.",
+      "lesson": "Negociação responsável busca um acordo viável, não uma concessão automática. Uma objeção pode indicar dúvida sobre valor, risco, prioridade, condição ou autoridade para decidir; responda investigando antes de argumentar. Pergunte o que precisa estar claro, confirme a preocupação e diferencie restrição real de hipótese. Em vez de reduzir preço imediatamente, avalie escopo, prazo, forma de entrega ou prioridade, sem prometer o que a operação não sustenta. Por exemplo, quando um cliente diz que está caro, pergunte qual resultado precisa justificar o investimento e compare a proposta com essa necessidade, não com um concorrente desconhecido. Registre o que foi acordado, o que depende de confirmação e o que não está incluído. Fechamento é pedir uma decisão explícita: avançar, revisar em data combinada ou encerrar. Evite urgência artificial, omissão de condições e insistência após recusa. Antes de formalizar, verifique capacidade de entrega e encaminhe dúvidas jurídicas ou tributárias a profissional habilitado, sem oferecer orientação individualizada.",
+      "activity": "Revise três objeções recentes e classifique cada uma como dúvida, restrição, desalinhamento ou falta de decisão. Escreva para cada caso uma pergunta de investigação, uma resposta baseada em evidência e duas alternativas de próximo passo. Produto observável: uma matriz de objeções e um modelo de registro de acordo, incluindo escopo e limites.",
+      "book_prompt": "Construa uma matriz viva de negociação para o seu negócio com três objeções recentes ou plausíveis, sua classificação, pergunta de investigação, evidência que sustenta a resposta e duas alternativas de próximo passo. Acrescente um modelo de registro de acordo com escopo, limites, dependências, decisão e data. Não inclua promessas que a operação não possa cumprir; dúvidas jurídicas ou tributárias devem virar perguntas para fonte oficial ou profissional habilitado. Se necessário, use o caso escolhido para estudo.",
+      "quiz": {
+        "question": "Diante de uma objeção de preço, qual é o primeiro movimento mais responsável?",
+        "options": [
+          "Investigar qual resultado, risco ou condição está por trás da preocupação antes de conceder desconto.",
+          "Reduzir o preço imediatamente para impedir que a conversa termine.",
+          "Comparar a proposta com um concorrente desconhecido para vencer a objeção.",
+          "Criar urgência artificial e limitar o tempo de decisão."
+        ],
+        "answer_index": 0,
+        "explanation": "A objeção pode ser sobre valor, risco, prioridade ou decisão. Investigar permite ajustar escopo ou esclarecer evidências sem prometer nem conceder automaticamente."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Previsão de vendas e gestão de metas",
+      "outcome": "Montar uma previsão de curto prazo baseada em evidências do pipeline, explicando incertezas e definindo poucas ações de gestão de metas.",
+      "lesson": "Previsão de vendas é uma estimativa revisável, não uma promessa nem um número escolhido para agradar. Use evidências do pipeline: necessidade confirmada, proposta recebida, decisão combinada, histórico comparável e capacidade operacional. Separe vendas fechadas, oportunidades prováveis, possibilidades e itens sem evidência suficiente. Se usar probabilidade, trate-a como hipótese calibrada pela experiência do próprio negócio; não invente taxas. Uma distribuidora pode apresentar à equipe o realizado, os pedidos confirmados, as negociações com decisão agendada e o valor que ainda depende de informação. Para cada faixa, registre premissas, riscos e data de revisão. Metas devem orientar comportamento controlável, como contatos qualificados, diagnósticos concluídos, propostas com próximo passo e retornos realizados, sem substituir indicadores de qualidade e margem conforme a gestão do negócio. Compare previsão e realizado para aprender onde o processo distorce sinais. Uma planilha simples, atualizada em reunião curta, é suficiente para começar. IA pode sumarizar cenários, mas não deve converter incerteza em falsa precisão.",
+      "activity": "Faça uma previsão das próximas semanas usando as oportunidades atuais. Separe fechado, provável, possível e sem evidência; escreva a premissa e o risco de cada grupo. Defina duas ações controláveis e uma data de revisão. Produto observável: quadro de previsão com fonte das evidências, incertezas e compromissos de acompanhamento.",
+      "book_prompt": "Registre uma previsão de curto prazo do seu negócio em quatro faixas: fechado, provável, possível e sem evidência suficiente. Para cada faixa, documente as oportunidades, fontes das evidências, premissas, riscos e data de revisão; defina duas ações controláveis e como você comparará previsão com realizado. Não invente taxas ou valores: quando faltar dado, registre a lacuna. Se ainda não tiver negócio ativo, faça o exercício com o caso em operação escolhido.",
+      "quiz": {
+        "question": "O que diferencia uma previsão de vendas baseada em evidências de uma meta desejada?",
+        "options": [
+          "Usar uma taxa de conversão padrão do setor mesmo quando o negócio não tem histórico comparável.",
+          "Somar todas as oportunidades abertas para mostrar o potencial máximo.",
+          "Separar níveis de evidência, explicitar premissas e riscos e definir uma data para revisar contra o realizado.",
+          "Escolher o número que melhor motiva a equipe e ajustá-lo apenas no fim do período."
+        ],
+        "answer_index": 2,
+        "explanation": "A previsão é uma estimativa revisável. Evidências, incertezas e comparação posterior com o realizado ajudam a calibrar o processo sem falsa precisão."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Pós-venda, expansão e produtividade comercial",
+      "outcome": "Implantar uma rotina pós-venda que confirme valor entregue, gere aprendizados e identifique expansão apenas quando houver necessidade e capacidade comprovadas.",
+      "lesson": "Pós-venda começa pela transição correta: o que foi vendido precisa chegar à operação com contexto, escopo, responsáveis e expectativas registradas. Depois, confirme uso, entrega, percepção de valor e pendências em momentos adequados ao serviço. Um pedido de expansão só é saudável quando nasce de uma necessidade observada e pode ser atendido sem comprometer a qualidade. Uma empresa de suporte pode fazer uma reunião de revisão, documentar incidentes recorrentes e propor um serviço adicional somente se os dados e a conversa indicarem aderência. Relacionamento não é enviar mensagens genéricas; é manter uma cadência útil, reconhecer limites e tratar reclamações como sinais para corrigir o processo. A produtividade comercial resulta de priorização, blocos de trabalho, modelos revisados e eliminação de registros duplicados, não de pressão contínua sobre a equipe. Revise indicadores de conversão, tempo de resposta, qualidade da entrega e motivos de perda junto com clientes e operação. IA pode ajudar a segmentar lembretes e resumir feedback, sob revisão humana e respeito ao contexto.",
+      "activity": "Escolha cinco clientes recentes e crie uma agenda pós-venda com confirmação de entrega, pergunta de valor percebido, pendências, oportunidade de melhoria e data do próximo contato. Identifique um padrão de aprendizado e uma tarefa comercial repetitiva que pode ser simplificada sem perder revisão humana. Produto observável: roteiro pós-venda preenchido e plano de uma melhoria de produtividade.",
+      "book_prompt": "Monte uma página de gestão pós-venda com cinco clientes recentes ou exemplos do caso estudado: confirmação de entrega, valor percebido, pendências, melhoria possível, próximo contato e eventual expansão somente se houver necessidade e capacidade comprovadas. Registre um padrão de aprendizado e um processo comercial repetitivo que pode ser simplificado com revisão humana, preservando contexto e privacidade. Se ainda não tiver negócio ativo, trabalhe com o caso de negócio em operação escolhido.",
+      "quiz": {
+        "question": "Quando uma oportunidade de expansão no pós-venda é mais saudável?",
+        "options": [
+          "Quando há uma lista de produtos adicionais, mesmo sem contato recente com o cliente.",
+          "Quando uma necessidade observada foi confirmada e existe capacidade de entregar sem comprometer a qualidade.",
+          "Quando a equipe precisa atingir a meta e o cliente ainda não concluiu a entrega atual.",
+          "Quando uma mensagem genérica pode ser enviada para toda a base ao mesmo tempo."
+        ],
+        "answer_index": 1,
+        "explanation": "Expansão responsável nasce de valor e necessidade observados, além de capacidade operacional. Assim, relacionamento e qualidade não são sacrificados pela pressão comercial."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Plano aplicado de vendas e gestão de receita",
+    "challenge": "Use evidências do negócio ativo para diagnosticar o processo comercial, escolher um gargalo prioritário e desenhar uma rotina integrada que conecte pipeline, acompanhamento, previsão e pós-venda. A entrega deve apoiar decisões reais de gestão e melhoria da operação, não ser um pitch de startup. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e identifique claramente as hipóteses.",
+    "deliverable": "Um documento editável de 3 a 5 páginas com: mapa resumido do processo e gargalo; pipeline com campos, responsáveis e próximos passos; uma oportunidade diagnosticada com oferta e limites; previsão de curto prazo com evidências, premissas e riscos; roteiro de acompanhamento e pós-venda; duas ações controláveis, indicador de qualidade ou produtividade e data de revisão. Inclua fontes dos registros, lacunas de evidência e perguntas a encaminhar a fontes oficiais ou profissionais quando houver tema jurídico, tributário ou de conformidade.",
+    "rubric": [
+      "Evidência e clareza: identifica fatos, hipóteses, fontes, lacunas e próximos passos sem transformar incerteza em certeza.",
+      "Aplicação à operação: conecta processo, diagnóstico, pipeline, previsão e pós-venda a uma decisão ou melhoria executável no negócio ativo.",
+      "Responsabilidade e aprendizagem: define limites, respeita capacidade e contexto do cliente, evita promessas indevidas e estabelece revisão para aprender com os resultados."
+    ]
+  }
+}

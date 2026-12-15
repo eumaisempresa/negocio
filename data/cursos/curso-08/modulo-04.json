@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Delegação, autonomia e prestação de contas",
+  "outcome": "Uma delegação documentada com limites de decisão, recursos, marco de acompanhamento e evidência de entrega.",
+  "lesson": "Delegar é transferir uma responsabilidade com contexto, autoridade e acompanhamento; não é apenas repassar uma tarefa ou abandonar a pessoa. Comece pelo resultado esperado e explique por que ele importa para o negócio. Em seguida, defina o que está dentro do escopo, quais decisões a pessoa pode tomar, quais limites exigem consulta, quais recursos estão disponíveis e quando haverá revisão. A autonomia deve crescer conforme competência, risco e evidência, não conforme preferência pessoal. Em uma pequena distribuidora, alguém pode conduzir a organização das rotas dentro de critérios definidos, mas consultar a liderança quando houver alteração de prazo com cliente. Prestação de contas significa tornar o andamento e os desvios visíveis, sem transformar acompanhamento em vigilância permanente. Combine sinais simples, como status, bloqueio e próximo passo, e intervenha quando o acordo ou o risco mudar. Se a delegação falhar, investigue fatos: escopo ambíguo, capacidade insuficiente, treinamento ausente ou prioridade conflitante. Ajuste o sistema antes de concluir que falta empenho. Uma ferramenta ou IA pode lembrar marcos, mas não substitui conversas e decisões responsáveis.",
+  "activity": "Selecione uma responsabilidade que hoje fica concentrada na liderança. Escreva o resultado, limites, decisões autônomas, recursos, riscos, marco de acompanhamento e formato de prestação de contas. Apresente o acordo à pessoa delegada e registre dúvidas ou ajustes.",
+  "book_prompt": "Acrescente ao Book um acordo de delegação aplicável a uma responsabilidade hoje concentrada na liderança. Escreva o resultado esperado e sua importância, o escopo, decisões autônomas, limites que exigem consulta, recursos, riscos, marco de acompanhamento e formato de prestação de contas. Depois registre dúvidas da pessoa delegada e os ajustes combinados, distinguindo falha de execução de falha de contexto, capacidade ou treinamento. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Uma líder quer delegar a organização das rotas, mas teme perda de controle. Qual acordo oferece autonomia responsável?",
+    "options": [
+      "Definir resultado, limites de decisão, recursos, riscos e um marco de acompanhamento com status, bloqueio e próximo passo",
+      "Repassar a tarefa e intervir a cada pequeno detalhe para garantir o resultado",
+      "Autorizar qualquer decisão e avaliar somente no final, sem critérios prévios",
+      "Manter a responsabilidade na liderança e pedir apenas sugestões à pessoa"
+    ],
+    "answer_index": 0,
+    "explanation": "Delegação transfere responsabilidade com contexto e autoridade proporcionais, limites claros e acompanhamento baseado em evidências, não em vigilância contínua."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Canais, presença e escolha de distribuição",
+  "outcome": "Selecionar uma combinação de canais adequada ao público, à oferta e à capacidade operacional, com padrões mínimos de presença.",
+  "lesson": "Canal é um meio de alcançar, informar e conduzir pessoas, não um fim em si mesmo. A escolha deve considerar onde o público busca solução, como prefere conversar, o tipo de decisão, o alcance possível e o esforço para manter presença confiável. Diferencie canais próprios, como site, lista de contatos e materiais do negócio; canais de relacionamento, como atendimento e parceiros; e canais pagos ou de terceiros, que dependem de investimento e regras externas. Antes de abrir novas frentes, audite as atuais: informação básica está atualizada? A promessa é consistente? Existe resposta dentro de prazo combinado? O próximo passo é claro? Um negócio local pode precisar de uma presença simples e completa em um canal de descoberta, mais um processo de atendimento bem cuidado, em vez de estar em todas as plataformas. Escolha um canal principal e, se necessário, um de apoio por ciclo. Registre origem das conversas de modo proporcional e observe qualidade, não apenas volume. Mudanças de plataforma, privacidade e regras devem ser acompanhadas sem fazer afirmações regulatórias específicas.",
+  "activity": "Liste os canais usados hoje e avalie cada um de 0 a 2 em: presença do público, adequação à oferta, esforço de manutenção, capacidade de resposta e possibilidade de acompanhar origem. Some os critérios e escolha um canal principal e um de apoio para o próximo ciclo. Crie um checklist mínimo de presença: descrição, oferta, prova, contato, prazo de resposta e revisão. Produto observável: uma matriz de canais, escolhas justificadas e checklist preenchido.",
+  "book_prompt": "Adicione ao Book uma ‘Matriz de presença e canais’. Liste os canais usados pela oferta escolhida, dê notas de 0 a 2 para presença do público, adequação, esforço, capacidade de resposta e acompanhamento da origem, e justifique a soma. Escolha um canal principal e um de apoio para o próximo ciclo; registre o checklist mínimo de presença, a data da auditoria e quem verificará atualizações. Para um caso de estudo, baseie as notas em observação documentada e sinalize estimativas.",
+  "quiz": {
+    "question": "Ao escolher canais para o próximo ciclo, qual decisão é mais coerente com a gestão de um negócio ativo?",
+    "options": [
+      "Abrir perfis em todas as plataformas para não perder nenhuma oportunidade.",
+      "Priorizar um canal com público e capacidade de resposta compatíveis, mantendo um canal de apoio se necessário.",
+      "Escolher exclusivamente o canal de maior alcance, mesmo sem conseguir responder nele.",
+      "Trocar de canal sempre que uma publicação tiver pouco alcance, sem revisar contexto."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda opção considera público, oferta, esforço, capacidade operacional e possibilidade de acompanhamento, em vez de perseguir presença indiscriminada."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

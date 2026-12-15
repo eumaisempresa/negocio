@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Feedback, coaching e desempenho",
+  "outcome": "Registro de uma conversa de desempenho baseada em fatos, impacto, escuta e próximo acordo verificável.",
+  "lesson": "Feedback útil descreve uma situação observável, o comportamento ou resultado percebido, o impacto e o próximo passo possível. Evite rótulos como desorganizado ou desinteressado, que misturam interpretação e julgamento. Diga o que foi visto, pergunte como a pessoa entende o ocorrido e compare as versões com evidências disponíveis. Coaching é uma conversa para ampliar entendimento e capacidade: faça perguntas, ajude a analisar opções e combine uma experiência de melhoria, sem tomar para si toda a solução. Desempenho precisa ser avaliado em relação a responsabilidades e acordos claros, considerando recursos, prioridade, contexto e suporte oferecido. Por exemplo, em um atendimento, registre o horário, a informação omitida e o efeito no cliente; depois investigue se o procedimento estava acessível e pratique uma resposta melhor. Feedback não deve aparecer apenas em crises nem ser usado para humilhar. Diferencie fato, hipótese e decisão, e registre o combinado com prazo de revisão. Quando houver questões sensíveis ou obrigações específicas, busque orientação apropriada; este curso não substitui aconselhamento profissional individualizado.",
+  "activity": "Escolha uma situação recente de desempenho. Prepare uma conversa em quatro blocos: fato observado, impacto, pergunta de escuta e próximo acordo com prazo. Faça a conversa, registre a resposta da pessoa e marque uma evidência para revisar o acordo.",
+  "book_prompt": "Acrescente ao Book um registro editável de uma conversa de desempenho: documente o fato observável, o impacto, a interpretação ainda incerta, a pergunta de escuta, a resposta da pessoa, o próximo acordo e a evidência com prazo para revisão. Inclua uma hipótese sobre o suporte ou recurso necessário e não use rótulos pessoais. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Em uma conversa sobre um erro no atendimento, qual formulação favorece feedback e coaching baseados em fatos?",
+    "options": [
+      "Você é desorganizado e precisa demonstrar mais comprometimento",
+      "Todos já perceberam que você não tem perfil para atender",
+      "Às 15h, o procedimento não foi consultado, a informação faltou ao cliente; como você entendeu a situação e que acordo testaremos até sexta?",
+      "Se isso acontecer novamente, a única solução será aumentar a cobrança"
+    ],
+    "answer_index": 2,
+    "explanation": "A formulação descreve situação e impacto observáveis, abre espaço para escuta e propõe um próximo acordo verificável, sem transformar o fato em rótulo pessoal."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

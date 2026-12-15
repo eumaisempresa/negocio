@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Automação proporcional e controle humano",
+  "outcome": "Desenhar uma automação pequena com gatilho, regras, exceções, responsável, registro e ponto explícito de revisão humana.",
+  "lesson": "Automação é uma regra executada por uma ferramenta com pouca intervenção manual. Ela é apropriada quando o gatilho é claro, a tarefa é repetitiva, os dados têm qualidade suficiente e o custo do erro é controlável. Antes de ativar, descreva entrada, transformação, saída e exceções. Diferencie ações reversíveis, como criar um rascunho ou alertar alguém, de ações sensíveis, como enviar mensagem definitiva, alterar cadastro ou movimentar recursos. Nas ações sensíveis, mantenha aprovação humana, limites e possibilidade de interromper. Registre quando a automação rodou, qual dado usou, o resultado e os erros. Teste com casos normais e casos incompletos antes de ampliar. Um exemplo proporcional é gerar uma lista diária de pedidos sem confirmação, deixando a decisão de contato com uma pessoa. A automação deve reduzir esforço sem ocultar responsabilidade. Revise após um período combinado e desative se a qualidade cair ou surgirem efeitos não previstos.",
+  "activity": "Escolha uma tarefa repetitiva de baixo risco. Em até 60 minutos, desenhe o fluxo gatilho–regra–saída–exceção–revisão humana e faça um teste com registros fictícios ou já existentes, sem enviar nada automaticamente. Entregável: fluxograma simples, checklist de aprovação e log dos casos testados.",
+  "book_prompt": "Desenhe no Book uma automação pequena e de baixo risco para o processo priorizado: registre gatilho, regra, entrada, saída, exceções, responsável, aprovação humana e forma de interromper ou corrigir. Faça um teste sem envio ou alteração automática e registre casos, resultados e decisão sobre o próximo ciclo. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Qual desenho é mais apropriado para uma automação de baixo risco com responsabilidade humana?",
+    "options": [
+      "Definir gatilho, regras, exceções, registro e aprovação antes de ações sensíveis, testando casos normais e incompletos.",
+      "Alterar cadastros e enviar mensagens sem log.",
+      "Definir responsável só após um erro.",
+      "Eliminar exceções para a regra funcionar sempre."
+    ],
+    "answer_index": 0,
+    "explanation": "Automação segura exige fluxo explícito, exceções, logs, testes e revisão humana proporcional ao impacto."
+  },
+  "course_id": "curso-09",
+  "course_title": "Dados, Tecnologia e IA Aplicada"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Fluxo de valor e processo ponta a ponta",
+  "outcome": "Representar o processo ponta a ponta de uma entrega real, identificando etapas, responsáveis, entradas, saídas, esperas e pontos de valor para o cliente.",
+  "lesson": "Operação não é apenas a tarefa de cada pessoa: é o fluxo completo que transforma uma demanda em uma entrega percebida pelo cliente. Comece escolhendo um caso frequente e descreva a jornada ponta a ponta, da entrada do pedido ao pós-entrega. Diferencie atividade que muda o produto ou resolve a necessidade, espera, transferência, decisão e correção. O fluxo de valor ajuda a enxergar onde o cliente recebe valor e onde o trabalho apenas consome tempo ou coordenação. Não presuma que uma etapa é necessária porque sempre existiu; registre o fato observado e formule hipóteses sobre suas causas. Por exemplo, em uma pequena confeitaria, o fluxo pode passar por orçamento, confirmação, compra, produção, conferência, embalagem e retirada. O mapa inicial não precisa ser bonito nem detalhado: precisa tornar visíveis as passagens e os pontos de espera. Nos módulos seguintes, esse retrato será aprofundado para escolher melhorias proporcionais à maturidade e aos recursos do negócio.",
+  "activity": "Escolha uma entrega recorrente e, em uma folha, desenhe o fluxo desde a solicitação até a conclusão. Para cada etapa, registre responsável, entrada, saída, tempo aproximado, espera conhecida e evidência disponível. Marque com V as etapas que geram valor percebido e com H as que são apenas hipótese. O produto observável é um mapa datado, com pelo menos um ponto de espera e uma pergunta de investigação destacados.",
+  "book_prompt": "Abra o Book com um retrato editável de uma entrega recorrente do seu negócio ativo: registre o tipo de cliente ou pedido escolhido, o ponto de entrada, cada etapa até o pós-entrega, responsáveis, entradas, saídas e esperas observadas. Marque o que é evidência e o que ainda é hipótese, destaque onde o cliente percebe valor e termine com uma pergunta de investigação para a próxima revisão. Se você ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e declare essa escolha.",
+  "quiz": {
+    "question": "Ao mapear uma entrega ponta a ponta, qual prática produz um diagnóstico mais confiável para decidir melhorias?",
+    "options": [
+      "Descrever apenas as tarefas da pessoa mais experiente, pois ela conhece o processo inteiro.",
+      "Registrar etapas, esperas, responsáveis e evidências, separando fatos observados de hipóteses.",
+      "Eliminar imediatamente toda etapa que não seja percebida diretamente pelo cliente.",
+      "Escolher uma ferramenta de automação antes de investigar como o fluxo ocorre."
+    ],
+    "answer_index": 1,
+    "explanation": "O mapa deve tornar o fluxo visível sem confundir suposições com fatos; assim, esperas e oportunidades podem ser investigadas antes de qualquer mudança."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

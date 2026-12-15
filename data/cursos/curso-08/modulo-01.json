@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Papéis, estrutura e clareza de responsabilidades",
+  "outcome": "Mapa simples e validado de papéis, responsabilidades, decisões e pontos de contato do negócio.",
+  "lesson": "Clareza de responsabilidade não significa criar muitos cargos nem burocratizar uma equipe pequena. Significa tornar visível quem conduz, quem executa, quem precisa ser consultado e quem deve ser informado em cada trabalho recorrente. Comece pelo estado atual: liste as entregas importantes do negócio e registre fatos observáveis, hipóteses sobre a causa de confusões e evidências disponíveis, como retrabalho ou decisões paradas. Em seguida, associe cada entrega a uma pessoa responsável pelo avanço, mesmo quando várias pessoas colaboram. Diferencie responsabilidade pelo resultado de participação na tarefa. Por exemplo, em uma loja, uma pessoa pode responder pela reposição, outra executar a contagem e a liderança decidir compras fora do padrão. Em negócios menores, uma pessoa pode acumular papéis; o importante é explicitar a acumulação e seus limites. A estrutura deve acompanhar a maturidade: um quadro de uma página pode bastar antes de qualquer sistema. Revise o mapa com quem realiza o trabalho e ajuste o que não corresponde à prática.",
+  "activity": "Escolha três entregas recorrentes do negócio. Para cada uma, registre responsável pelo avanço, executores, consultados, informados, decisão que pode ser tomada sem escalonamento e evidência de conclusão. Valide o quadro com as pessoas envolvidas e marque uma ambiguidade a corrigir.",
+  "book_prompt": "Abra o Book com um retrato operacional de uma página: escolha três entregas recorrentes do seu negócio ativo e registre, para cada uma, quem responde pelo avanço, quem executa, quem é consultado, quem é informado, quais decisões podem ser tomadas sem escalonamento e qual evidência prova a conclusão. Marque uma ambiguidade observada e escreva o ajuste que será testado. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Uma pequena equipe percebe retrabalho porque duas pessoas assumem que a outra decidirá sobre reposição. Qual ação aplica melhor o princípio de clareza de responsabilidades?",
+    "options": [
+      "Criar novos cargos formais para separar imediatamente todas as tarefas",
+      "Escolher uma pessoa responsável pelo avanço, explicitar quem executa e definir a decisão e a evidência de conclusão",
+      "Deixar a equipe resolver informalmente para evitar burocracia",
+      "Transferir toda decisão à liderança e retirar a participação das demais pessoas"
+    ],
+    "answer_index": 1,
+    "explanation": "A clareza exige tornar visíveis responsabilidade pelo resultado, participação, limites de decisão e evidência de conclusão, sem exigir uma estrutura pesada."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Mensagens claras e evidências de valor",
+  "outcome": "Criar uma mensagem principal e um conjunto de provas que ajudem o público prioritário a compreender e avaliar a oferta.",
+  "lesson": "Uma mensagem clara reduz o esforço de entendimento. Ela responde, em linguagem do público, para quem é a oferta, qual situação atende, como funciona e qual próximo passo é possível. Evite começar por adjetivos vagos, jargões ou listas extensas de características. Benefício é a mudança relevante para o cliente; característica é o que a oferta contém; evidência é o que torna a afirmação mais confiável. Podem ser evidências registros de entregas, demonstrações, depoimentos autorizados, antes e depois documentado, método explicado ou indicadores do próprio negócio. Não invente números nem transforme um caso isolado em garantia geral. Separe fato, hipótese e interpretação: “entregamos em dois dias” só é fato se houver registro e escopo definido. Uma mensagem pode ter uma frase principal, três apoios e uma chamada para ação de baixo atrito, como solicitar diagnóstico ou conhecer o processo. A mesma promessa deve permanecer coerente no balcão, no site, nas redes e no atendimento humano.",
+  "activity": "Escolha uma oferta ativa e escreva: uma frase de valor com até duas linhas, três características traduzidas em benefícios e três evidências disponíveis. Para cada evidência, indique fonte, data ou contexto e limite de interpretação. Peça a uma pessoa do negócio que explique a frase sem consultar o texto; revise qualquer trecho que cause dúvida. Produto observável: um cartão de mensagem com promessa, benefícios, provas, limites e próximo passo.",
+  "book_prompt": "Registre no Book um ‘Cartão de mensagem e evidências’ para uma oferta ativa. Escreva a frase principal, traduza três características em benefícios, liste três provas com fonte, data ou contexto e limite de interpretação, e defina um próximo passo de baixo atrito. Faça uma breve anotação sobre quais palavras uma pessoa da equipe ou um cliente não entendeu e qual ajuste será testado. Se trabalhar com um caso de estudo, use apenas evidências verificáveis e identifique claramente as lacunas.",
+  "quiz": {
+    "question": "Ao comunicar uma oferta, qual prática aumenta a confiabilidade sem transformar um caso isolado em garantia?",
+    "options": [
+      "Relacionar a promessa a evidências com fonte, contexto e limite de interpretação.",
+      "Substituir provas por adjetivos como excepcional e incomparável.",
+      "Usar o maior resultado já obtido como expectativa para todos os clientes.",
+      "Listar o maior número possível de características técnicas, sem explicar benefícios."
+    ],
+    "answer_index": 0,
+    "explanation": "Evidências contextualizadas permitem avaliar a afirmação com honestidade e deixam claro onde ela não pode ser generalizada."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Previsão de vendas e gestão de metas",
+  "outcome": "Montar uma previsão de curto prazo baseada em evidências do pipeline, explicando incertezas e definindo poucas ações de gestão de metas.",
+  "lesson": "Previsão de vendas é uma estimativa revisável, não uma promessa nem um número escolhido para agradar. Use evidências do pipeline: necessidade confirmada, proposta recebida, decisão combinada, histórico comparável e capacidade operacional. Separe vendas fechadas, oportunidades prováveis, possibilidades e itens sem evidência suficiente. Se usar probabilidade, trate-a como hipótese calibrada pela experiência do próprio negócio; não invente taxas. Uma distribuidora pode apresentar à equipe o realizado, os pedidos confirmados, as negociações com decisão agendada e o valor que ainda depende de informação. Para cada faixa, registre premissas, riscos e data de revisão. Metas devem orientar comportamento controlável, como contatos qualificados, diagnósticos concluídos, propostas com próximo passo e retornos realizados, sem substituir indicadores de qualidade e margem conforme a gestão do negócio. Compare previsão e realizado para aprender onde o processo distorce sinais. Uma planilha simples, atualizada em reunião curta, é suficiente para começar. IA pode sumarizar cenários, mas não deve converter incerteza em falsa precisão.",
+  "activity": "Faça uma previsão das próximas semanas usando as oportunidades atuais. Separe fechado, provável, possível e sem evidência; escreva a premissa e o risco de cada grupo. Defina duas ações controláveis e uma data de revisão. Produto observável: quadro de previsão com fonte das evidências, incertezas e compromissos de acompanhamento.",
+  "book_prompt": "Registre uma previsão de curto prazo do seu negócio em quatro faixas: fechado, provável, possível e sem evidência suficiente. Para cada faixa, documente as oportunidades, fontes das evidências, premissas, riscos e data de revisão; defina duas ações controláveis e como você comparará previsão com realizado. Não invente taxas ou valores: quando faltar dado, registre a lacuna. Se ainda não tiver negócio ativo, faça o exercício com o caso em operação escolhido.",
+  "quiz": {
+    "question": "O que diferencia uma previsão de vendas baseada em evidências de uma meta desejada?",
+    "options": [
+      "Usar uma taxa de conversão padrão do setor mesmo quando o negócio não tem histórico comparável.",
+      "Somar todas as oportunidades abertas para mostrar o potencial máximo.",
+      "Separar níveis de evidência, explicitar premissas e riscos e definir uma data para revisar contra o realizado.",
+      "Escolher o número que melhor motiva a equipe e ajustá-lo apenas no fim do período."
+    ],
+    "answer_index": 2,
+    "explanation": "A previsão é uma estimativa revisável. Evidências, incertezas e comparação posterior com o realizado ajudam a calibrar o processo sem falsa precisão."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

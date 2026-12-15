@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Plano integrado de otimização para 90 dias",
+  "outcome": "Consolidar um plano de 90 dias com prioridades, responsáveis, controles, riscos, marcos de aprendizagem e critérios de revisão.",
+  "lesson": "Um plano integrado conecta governança, controles, riscos, conformidade, continuidade e capacidade em uma sequência executável. Ele não é uma coleção de desejos: começa pelo diagnóstico do estado atual, preserva o que funciona e escolhe poucas prioridades que removem gargalos ou reduzem exposições relevantes. Para cada iniciativa, registre problema observado, hipótese de melhoria, ação, responsável, dependências, esforço aproximado, evidência esperada e risco associado. Organize os 90 dias em ciclos curtos: primeiro estabilizar e medir, depois testar e ajustar, e por fim decidir o que padronizar, interromper ou ampliar. Inclua decisões com dono, pontos de controle e revisão periódica. Uma empresa de serviços pode priorizar um fluxo de atendimento, um backup verificável e uma consulta de conformidade antes de investir em nova divulgação. O plano deve mostrar limites: o que não será feito agora e qual capacidade precisa existir antes do próximo passo. Separe resultados observados de interpretações e mantenha um registro de aprendizagem. IA pode ajudar a sintetizar o plano e apontar dependências, mas pessoas responsáveis devem revisar, aprovar e responder pelas decisões. O objetivo é transformar intenção em rotina rastreável e ajustável.",
+  "activity": "Em 60 minutos, reúna os produtos dos módulos anteriores e selecione até três prioridades para os próximos 90 dias. Para cada uma, defina resultado observável, responsável, marcos de 30, 60 e 90 dias, risco, controle, dependência, indicador e critério de continuar ou parar. Reserve uma revisão quinzenal e registre o que ficará fora do ciclo. Produto observável: plano integrado de 90 dias com calendário de revisões.",
+  "book_prompt": "Consolide no Book o Plano integrado de otimização para 90 dias. Selecione até três prioridades a partir dos registros anteriores e, para cada uma, escreva o problema observado, hipótese, resultado mensurável, responsável, marcos de 30/60/90 dias, risco, controle, dependência, indicador e critério de continuar ou parar. Inclua a revisão quinzenal, o que ficará fora do ciclo e quais decisões exigem validação. Diferencie fatos de interpretações e, em um caso de estudo, liste as premissas que precisam ser testadas.",
+  "quiz": {
+    "question": "Qual plano de 90 dias melhor integra governança, riscos e capacidade em vez de apenas listar intenções?",
+    "options": [
+      "Até três prioridades com responsáveis, marcos, indicadores, controles, riscos, dependências, critérios de decisão e revisões quinzenais.",
+      "Uma lista de todas as melhorias desejadas, ordenada pela urgência percebida da direção.",
+      "Uma meta de crescimento sem explicitar o que ficará fora ou quais limites operacionais existem.",
+      "Um calendário fixo de tarefas, mesmo que não contenha evidências esperadas nem critérios de parar."
+    ],
+    "answer_index": 0,
+    "explanation": "A integração aparece quando poucas prioridades têm dono, evidência esperada, marcos, riscos, controles, dependências e critérios de continuar ou parar. Revisões permitem ajustar o plano ao aprendizado real."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

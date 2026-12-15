@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Desperdícios, retrabalho e melhoria enxuta",
+  "outcome": "Priorizar um desperdício ou retrabalho recorrente e desenhar um pequeno experimento que reduza sua ocorrência sem comprometer a entrega.",
+  "lesson": "Melhoria enxuta começa por remover esforço que não contribui para a necessidade do cliente, sem tratar pessoas como desperdício. Procure espera, movimentação desnecessária, excesso de trabalho em andamento, duplicidade, erros, repasses confusos, produção antes da demanda e informações que precisam ser refeitas. Retrabalho é um sinal valioso: mostra que uma saída não atende ao próximo passo ou ao cliente. Antes de prescrever uma ferramenta, quantifique de modo simples a frequência, o impacto percebido e as condições em que ocorre. Em uma pequena gráfica, refazer arquivos por falta de uma aprovação clara pode consumir mais tempo que a impressão; um modelo de confirmação e uma checagem antes de produzir podem ser experimentados primeiro. Defina o experimento, sua duração, o que muda e o que permanece igual. Compare observações antes e depois, incluindo efeitos colaterais. Se a mudança não funcionar, registre o aprendizado e ajuste a hipótese; melhoria contínua não significa aplicar ideias indiscriminadamente.",
+  "activity": "Revise o mapa e os registros anteriores e liste até cinco ocorrências de espera, erro, duplicidade ou retrabalho. Escolha uma usando frequência e impacto percebido, sem inventar valores. Descreva causa provável, mudança mínima, duração do teste, responsável e sinal de sucesso. Prepare o material necessário, como checklist ou modelo de confirmação, e deixe o experimento pronto para iniciar. O produto observável é uma ficha de experimento com linha de base qualitativa ou contagem disponível, hipótese e critério de decisão.",
+  "book_prompt": "Crie no Book uma ficha editável de experimento de melhoria para um desperdício ou retrabalho recorrente do negócio. Liste as ocorrências candidatas, justifique a escolha por frequência e impacto percebido sem inventar números, descreva a causa provável, o menor ajuste a testar, o que ficará igual, duração, responsável, evidência disponível e critério de decisão. Inclua o material operacional que será usado, como checklist ou modelo de confirmação, e um campo para efeitos colaterais. Caso não tenha negócio ativo, aplique ao caso em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Como priorizar um experimento de melhoria enxuta sem transformar a atividade em palpite?",
+    "options": [
+      "Escolher a ideia mais sofisticada e aplicá-la em todas as etapas ao mesmo tempo.",
+      "Focar apenas no custo interno, ignorando efeitos na entrega e no cliente.",
+      "Esperar dados perfeitos antes de qualquer mudança, ainda que o problema seja recorrente.",
+      "Selecionar um desperdício recorrente, explicitar a hipótese, mudar pouco e comparar evidências antes e depois."
+    ],
+    "answer_index": 3,
+    "explanation": "Um experimento pequeno e delimitado permite aprender com menor risco, usando a frequência e o impacto percebido para escolher o problema e verificando efeitos colaterais."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

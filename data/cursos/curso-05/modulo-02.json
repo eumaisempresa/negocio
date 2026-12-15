@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Prospecção e qualificação com contexto",
+  "outcome": "Criar uma lista priorizada de contatos e um roteiro de qualificação que considere contexto, necessidade, capacidade de decisão e próximo passo.",
+  "lesson": "Prospecção não é disparar mensagens para qualquer pessoa; é selecionar contextos nos quais o negócio pode gerar valor e iniciar uma conversa respeitosa. Qualificação transforma sinais iniciais em informação suficiente para decidir se vale avançar, pausar ou encaminhar. Observe problema percebido, urgência, impacto, pessoa envolvida na decisão, solução já tentada e condições para uma conversa mais completa. Evite tratar perfil ou pontuação como verdade: uma indicação pode parecer prioritária, mas precisa de confirmação. Em uma gráfica local, por exemplo, um comércio que abrirá uma unidade pode ter necessidade real, prazo conhecido e decisor acessível; isso é mais útil que uma lista extensa sem contexto. Registre a origem do contato, a hipótese de necessidade e a evidência obtida, respeitando preferências de comunicação e privacidade aplicáveis. A abordagem deve oferecer um próximo passo claro, não pressionar por uma compra. Assim, a equipe investe tempo onde há aderência provável e aprende com recusas sem classificá-las como fracasso pessoal.",
+  "activity": "Em até 60 minutos, selecione de 10 a 15 contatos já existentes ou obtidos por canais legítimos. Para cada um, registre contexto, hipótese de necessidade, evidência disponível, provável decisor, urgência e próximo passo. Escreva uma mensagem curta de convite à conversa, adaptável sem copiar e colar indiscriminadamente. Produto observável: lista priorizada e roteiro de cinco perguntas de qualificação.",
+  "book_prompt": "Monte uma página de prospecção do seu negócio com 10 a 15 contatos ou organizações abordáveis por canais legítimos. Para cada um, anote contexto, hipótese de necessidade, evidência, provável decisor, urgência, preferência de contato e próximo passo. Inclua uma mensagem de convite adaptável e cinco perguntas que você usará para qualificar sem pressionar. Se ainda não tiver um negócio ativo, aplique ao caso de negócio escolhido.",
+  "quiz": {
+    "question": "Qual abordagem qualifica melhor um contato sem transformar um perfil ou pontuação em certeza?",
+    "options": [
+      "Enviar a mesma oferta a todos os contatos que se parecem com o público-alvo.",
+      "Confirmar contexto, necessidade, urgência, decisão e próximo passo em uma conversa respeitosa.",
+      "Priorizar quem respondeu mais rápido, independentemente do problema que enfrenta.",
+      "Desconsiderar recusas e insistir até obter uma reunião."
+    ],
+    "answer_index": 1,
+    "explanation": "Qualificação transforma sinais em informação confirmada. Perguntar sobre contexto e decisão permite avançar, pausar ou encaminhar com respeito."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

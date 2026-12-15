@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Mapeamento do trabalho e padrões úteis",
+  "outcome": "Converter uma parte crítica do fluxo em um padrão de trabalho simples, testável e atualizado, sem engessar decisões que dependem de contexto.",
+  "lesson": "Depois de visualizar o fluxo, observe como o trabalho realmente acontece. Mapeamento útil descreve sequência, critérios de entrada e saída, decisões, exceções e informações necessárias; não é uma lista idealizada feita sem conversar com quem executa. Um padrão de trabalho reduz variação evitável e facilita treinamento, delegação e identificação de falhas. Ele deve ser curto o bastante para ser consultado durante a rotina e flexível o bastante para indicar quando escalar uma exceção. Em uma loja que recebe pedidos por mensagem, um padrão pode definir conferir produto, quantidade, endereço, prazo e forma de pagamento antes de confirmar, deixando explícito o que fazer quando faltar informação. Separe fatos observados de preferências e hipóteses. Teste o padrão em poucos casos, peça feedback à equipe e registre a versão, a data e a evidência de uso. IA pode ajudar a organizar anotações ou sugerir lacunas, mas a pessoa responsável deve verificar o contexto, a segurança da informação e a adequação antes de adotar o texto.",
+  "activity": "Selecione uma etapa do mapa do módulo 1 que gere dúvidas ou variação. Observe ou reconstrua três ocorrências recentes e anote a sequência real, decisões e exceções. Redija um padrão de uma página com objetivo, quando usar, passos, critérios de conclusão e quando pedir ajuda. Teste-o com uma pessoa ou em um caso simulado e registre duas melhorias. O produto observável é a versão 0.1 datada, acompanhada das três evidências e dos ajustes realizados.",
+  "book_prompt": "Acrescente ao Book a versão 0.1 de um padrão de trabalho para a etapa do seu fluxo que mais gera dúvida ou variação. Escreva em formato editável: objetivo, quando usar, pré-requisitos, passos, critérios de conclusão, exceções e quando pedir ajuda. Baseie-se em três ocorrências reais ou reconstruídas, anote quais ajustes vieram do teste e inclua data, responsável pela revisão e evidências consultadas. Se necessário, trabalhe com um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Qual característica torna um padrão de trabalho útil sem engessar a operação?",
+    "options": [
+      "Ser curto, testável e indicar critérios de conclusão e quando escalar exceções.",
+      "Descrever uma única forma correta de agir, sem exceções ou revisão posterior.",
+      "Ser escrito apenas pela liderança, sem observar ocorrências reais nem ouvir executores.",
+      "Incluir o máximo possível de detalhes, mesmo que não seja consultado durante a rotina."
+    ],
+    "answer_index": 0,
+    "explanation": "Um padrão útil reduz variação evitável, mas preserva julgamento ao explicitar limites, exceções e o momento de pedir ajuda; seu uso deve ser testado e revisado."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

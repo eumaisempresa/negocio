@@ -1,0 +1,152 @@
+{
+  "course_id": "curso-10",
+  "slug": "governanca-riscos-e-crescimento",
+  "title": "Governança, Riscos e Crescimento Sustentável",
+  "summary": "Integre responsabilidades, controles, riscos, continuidade e capacidade para evoluir o negócio sem crescer além do que sua operação consegue sustentar.",
+  "objective": "Construir uma rotina de governança e um plano integrado de otimização e crescimento, com decisões rastreáveis, riscos priorizados, limites claros e aprendizagem por etapas.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Governança prática e direitos de decisão",
+      "outcome": "Definir quem decide o quê, com quais informações, limites e registros, em uma matriz de decisões aplicável à rotina do negócio.",
+      "lesson": "Governança prática é tornar explícito como o negócio decide, acompanha e corrige sua atuação. Ela não exige comitês complexos: começa por separar decisões operacionais, táticas e estratégicas, identificar o responsável por cada uma e definir quando uma questão precisa ser escalada. Um direito de decisão combina autoridade, limite e prestação de contas. Por exemplo, em uma pequena distribuidora, a pessoa do estoque pode ajustar a reposição dentro de um limite previamente definido; compras maiores ou mudanças de fornecedor exigem avaliação do responsável financeiro e da operação. A decisão deve registrar fato observado, hipótese, alternativa considerada, responsável, prazo de revisão e evidência esperada. Assim, uma escolha não depende apenas de memória ou hierarquia informal. Antes de mudar, observe como o negócio já decide, onde surgem atrasos e quais conflitos se repetem. Use IA, se conveniente, para organizar informações ou sugerir perguntas, mas mantenha a decisão e a validação com pessoas que conhecem o contexto. Governança leve aumenta clareza sem criar burocracia desproporcional.",
+      "activity": "Em 30 a 60 minutos, liste de cinco a oito decisões recorrentes do negócio. Para cada uma, registre responsável, pessoas consultadas, limite de autonomia, informação mínima necessária, prazo e condição de revisão. Marque as decisões sem dono claro e escolha uma para testar a nova rotina nesta semana. Produto observável: uma matriz de direitos de decisão com data de revisão.",
+      "book_prompt": "Abra uma página do Book chamada Matriz de decisões do meu negócio. Escolha cinco a oito decisões recorrentes que realmente acontecem na operação e registre, para cada uma, o responsável final, quem precisa ser consultado, o limite de autonomia, a informação mínima, o prazo e a data de revisão. Destaque uma decisão sem dono claro e escreva como você testará esse novo acordo nesta semana. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e deixe explícitas as suposições.",
+      "quiz": {
+        "question": "Qual prática torna uma decisão recorrente mais rastreável sem criar burocracia desproporcional?",
+        "options": [
+          "Concentrar todas as decisões na pessoa proprietária para evitar divergências.",
+          "Registrar responsável, limite, informação usada, alternativa considerada e data de revisão.",
+          "Criar uma reunião fixa para aprovar qualquer decisão, independentemente do impacto.",
+          "Delegar a decisão e dispensar registros quando a pessoa responsável tiver experiência."
+        ],
+        "answer_index": 1,
+        "explanation": "Uma decisão rastreável combina autoridade e limite com contexto, responsável e revisão. Isso preserva agilidade e permite aprender ou corrigir sem depender apenas da memória ou da hierarquia."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Controles, responsabilidades e rastreabilidade",
+      "outcome": "Criar um mapa enxuto de controles para processos críticos, com responsável, evidência e frequência de verificação.",
+      "lesson": "Controle é uma prática que reduz a chance de erro, perda, atraso ou decisão sem base; não é sinônimo de fiscalização excessiva. Um controle útil responde a quatro perguntas: o que precisa ser protegido, quem executa, que evidência fica registrada e quem verifica em qual frequência. Em uma clínica pequena, por exemplo, confirmar a agenda do dia, registrar alterações e conferir recebimentos são controles diferentes, ainda que ocorram no mesmo fluxo. A responsabilidade deve ser clara: quem executa não precisa ser a única pessoa a verificar, sobretudo quando há dinheiro, dados sensíveis, estoque ou compromissos relevantes envolvidos. Comece pelos processos que, se falharem, interrompem a operação ou geram retrabalho expressivo. Preserve controles que funcionam e elimine registros que ninguém consulta. Uma planilha, checklist ou pasta compartilhada pode bastar, desde que tenha versão, data e critério de conferência. Rastreabilidade não é guardar tudo: é conseguir reconstruir o que aconteceu, por que aconteceu e qual ação foi tomada. IA pode ajudar a encontrar lacunas em um fluxo descrito, mas não deve aprovar evidências por conta própria.",
+      "activity": "Escolha um processo crítico, como vendas, compras, atendimento ou fechamento financeiro, e desenhe suas cinco a sete etapas. Ao lado de cada etapa, indique risco evitado, responsável, evidência mínima e frequência de conferência. Remova um controle redundante ou adicione um ponto de verificação necessário. Produto observável: mapa de controles com uma primeira checagem registrada.",
+      "book_prompt": "No Book, registre o Mapa de controles de um processo crítico do seu negócio (vendas, compras, atendimento ou fechamento financeiro). Descreva as cinco a sete etapas reais, o risco que cada controle reduz, quem executa, qual evidência mínima fica guardada e com que frequência alguém confere. Inclua a primeira checagem realizada, apontando um controle redundante removido ou uma lacuna corrigida. Se estiver estudando um caso, diferencie evidência observada de hipótese.",
+      "quiz": {
+        "question": "Ao desenhar controles para um processo crítico, qual combinação oferece a evidência mais útil para acompanhamento?",
+        "options": [
+          "Uma lista extensa de regras, mesmo que ninguém saiba quem as verifica.",
+          "Um registro único no fim do mês, sem relação com as etapas do processo.",
+          "Apenas a assinatura da pessoa que executou, sem critério de conferência.",
+          "Para cada etapa, risco reduzido, responsável, evidência mínima e frequência de verificação."
+        ],
+        "answer_index": 3,
+        "explanation": "O controle é útil quando liga a etapa ao risco, define execução e deixa uma evidência que outra pessoa pode conferir em frequência adequada. Quantidade de registros, sozinha, não garante controle."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Riscos do negócio e mitigação proporcional",
+      "outcome": "Priorizar riscos relevantes por impacto e probabilidade, associando sinais de alerta, resposta proporcional e responsável.",
+      "lesson": "Risco é a possibilidade de um evento afetar objetivos do negócio, e não uma previsão certa de problema. O diagnóstico deve distinguir fatos observados, hipóteses e evidências ainda ausentes. Comece perguntando o que pode interromper a operação, reduzir valor para clientes, gerar perda financeira, comprometer dados ou sobrecarregar a equipe. Depois estime impacto e probabilidade com uma escala simples, explicando o motivo da classificação. Um pequeno restaurante pode considerar a ausência de um fornecedor essencial: o fato é que existe dependência; a hipótese é que uma interrupção comprometeria o cardápio; a evidência pode ser o histórico de atrasos. A mitigação deve ser proporcional: alternativa de fornecimento, estoque mínimo definido pela realidade local ou comunicação antecipada, em vez de um projeto caro sem validação. Para cada risco prioritário, registre proprietário, sinal de alerta, ação preventiva, resposta se ocorrer e data de revisão. Não transforme uma lista em falsa precisão. A classificação serve para conversar e agir, não para esconder incerteza. IA pode apoiar a elaboração de cenários, mas a equipe deve confirmar relevância e viabilidade no contexto real.",
+      "activity": "Faça uma sessão de 30 a 60 minutos com quem conhece a operação. Liste de seis a dez riscos, classifique impacto e probabilidade em baixo, médio ou alto e justifique cada escolha com fatos disponíveis. Selecione os três prioritários e registre sinal, ação preventiva, resposta, responsável e data de revisão. Produto observável: registro priorizado de riscos.",
+      "book_prompt": "Crie no Book o Registro priorizado de riscos da operação. Liste de seis a dez riscos ligados a interrupção, clientes, finanças, dados ou equipe; classifique impacto e probabilidade como baixo, médio ou alto e justifique cada classificação com fatos disponíveis. Para os três prioritários, registre sinal de alerta, ação preventiva, resposta caso ocorram, responsável e data de revisão. Marque claramente o que ainda é hipótese e, em um caso de estudo, quais informações você precisaria confirmar.",
+      "quiz": {
+        "question": "Uma pequena empresa identifica dependência de um fornecedor, mas não possui histórico suficiente para estimar a chance de interrupção. Qual é a resposta mais adequada?",
+        "options": [
+          "Registrar a dependência como fato, tratar a chance como hipótese e criar um sinal, uma mitigação proporcional e uma data de revisão.",
+          "Classificar imediatamente o risco como alto e contratar uma solução cara para eliminá-lo.",
+          "Ignorar o risco até ocorrer um atraso, pois sem probabilidade calculada não há decisão possível.",
+          "Usar uma porcentagem genérica de mercado para produzir uma pontuação objetiva."
+        ],
+        "answer_index": 0,
+        "explanation": "A ausência de dados é uma incerteza a registrar, não motivo para paralisar ou simular precisão. O negócio pode acompanhar sinais e testar uma mitigação compatível enquanto busca evidências."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Conformidade: perguntas, fontes e especialistas",
+      "outcome": "Organizar um roteiro de conformidade que diferencie obrigação conhecida, dúvida, fonte oficial e necessidade de orientação especializada.",
+      "lesson": "Conformidade começa por fazer perguntas verificáveis, não por copiar listas genéricas de obrigações. O negócio deve identificar quais atividades, contratos, dados, pessoas, produtos ou ambientes podem estar sujeitos a regras e registrar o que já sabe, o que supõe e o que precisa confirmar. Para cada dúvida, procure a fonte oficial aplicável, observe a data e o escopo da informação e anote a interpretação provisória. Quando a questão exigir análise jurídica, contábil, tributária, trabalhista, sanitária ou técnica, encaminhe-a a profissional habilitado, levando contexto e documentos. Isso evita tratar uma resposta de internet ou uma sugestão de IA como autorização. Uma loja que passa a vender por canal digital pode perguntar como deve informar clientes, proteger dados e documentar trocas; as respostas dependem da operação e da jurisdição, portanto não devem ser inventadas. Conformidade proporcional prioriza exposições relevantes e estabelece responsáveis por acompanhar mudanças. O objetivo desta rotina é reduzir incerteza e evidenciar diligência, não prometer que uma lista substitui aconselhamento profissional. Registre também perguntas abertas, prazo de consulta e decisão tomada após a confirmação.",
+      "activity": "Escolha uma atividade ou processo com maior exposição regulatória percebida. Em até 60 minutos, monte uma tabela com pergunta, fato conhecido, hipótese, fonte oficial a consultar, especialista necessário, responsável e prazo. Não responda com suposição: marque cada item como confirmado, pendente ou encaminhado. Produto observável: roteiro de conformidade com links ou referências das fontes consultadas.",
+      "book_prompt": "Registre no Book um Roteiro de conformidade para a atividade ou processo de maior exposição percebida. Para cada pergunta, anote o fato conhecido, a hipótese, a fonte oficial a consultar, eventual especialista habilitado, responsável e prazo; marque o status como confirmado, pendente ou encaminhado e inclua os links ou referências que você realmente consultou. Não invente respostas jurídicas, tributárias ou regulatórias: registre também quais documentos e perguntas serão levados ao profissional apropriado. Se trabalhar com um caso, identifique a jurisdição e as lacunas de informação.",
+      "quiz": {
+        "question": "Diante de uma dúvida sobre tratamento de dados e regras aplicáveis ao canal digital, qual procedimento demonstra diligência?",
+        "options": [
+          "Adotar a primeira resposta encontrada em uma busca e arquivar a página.",
+          "Pedir à IA uma conclusão definitiva e tratá-la como autorização para operar.",
+          "Formular a pergunta, registrar fatos e hipóteses, consultar fonte oficial e encaminhar a análise especializada quando necessário.",
+          "Copiar uma lista de conformidade de outra empresa, mesmo com atividade e jurisdição diferentes."
+        ],
+        "answer_index": 2,
+        "explanation": "Conformidade exige perguntas verificáveis, fonte oficial, contexto e registro do que está confirmado ou pendente. Questões que demandam interpretação profissional devem ser encaminhadas com os documentos relevantes."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Continuidade operacional e resiliência",
+      "outcome": "Definir um plano simples para manter funções essenciais e recuperar a operação diante de interrupções plausíveis.",
+      "lesson": "Continuidade operacional é a capacidade de manter funções essenciais, reduzir danos e retomar o trabalho depois de uma interrupção. Resiliência não significa prever todos os desastres; significa conhecer dependências, preparar respostas praticáveis e aprender com incidentes. Primeiro, identifique o que não pode parar por muito tempo: atendimento, recebimento, entrega, acesso a dados ou comunicação com clientes. Depois mapeie recursos indispensáveis, como pessoas-chave, sistemas, fornecedores, energia e canais de contato. Para uma empresa de serviços que depende de um único sistema, uma rotina de exportação autorizada, um canal alternativo e instruções de atendimento manual podem ser mais úteis que um plano extenso. Defina gatilho de ativação, responsável, sequência de ações, mensagem para públicos afetados e critério de retorno. Teste uma parte pequena, como localizar contatos ou operar por um período curto com o procedimento alternativo. O teste revela lacunas sem causar uma interrupção real. Registre fatos do teste e hipóteses que ainda precisam de comprovação. IA pode ajudar a transformar anotações em checklist, mas não deve decidir prioridades durante uma crise sem supervisão humana.",
+      "activity": "Selecione uma interrupção plausível, como queda de sistema, falta de pessoa-chave ou atraso de fornecedor. Em 30 a 60 minutos, documente funções essenciais, dependências, gatilho, responsável, ações das primeiras horas, comunicação e critério de retomada. Faça um teste de mesa com outra pessoa e registre duas lacunas. Produto observável: plano de continuidade de uma página e registro do teste.",
+      "book_prompt": "Abra no Book uma página de Plano de continuidade de uma página para uma interrupção plausível do negócio, como queda de sistema, ausência de pessoa-chave ou atraso de fornecedor. Registre as funções essenciais, dependências, gatilho de ativação, responsável, ações das primeiras horas, mensagem para as pessoas afetadas e critério de retomada. Faça um teste de mesa curto com outra pessoa, anote o que foi observado e registre duas lacunas ou hipóteses a validar. Para um caso de estudo, indique quais partes foram inferidas.",
+      "quiz": {
+        "question": "Qual elemento torna um plano de continuidade testável e útil durante uma interrupção plausível?",
+        "options": [
+          "Uma descrição ampla de todos os desastres possíveis, sem responsáveis definidos.",
+          "Funções essenciais, gatilho, responsável, ações iniciais, comunicação, critério de retomada e teste de mesa.",
+          "A promessa de que a equipe improvisará, pois planos ficam desatualizados.",
+          "A compra antecipada de ferramentas, mesmo sem identificar dependências ou prioridades."
+        ],
+        "answer_index": 1,
+        "explanation": "Um plano operacional precisa orientar decisões nas primeiras horas e indicar quando retomar. Um teste de mesa revela lacunas com baixo custo antes de uma interrupção real."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Crescimento por capacidade e maturidade",
+      "outcome": "Estabelecer limites de capacidade e critérios de maturidade para escolher uma melhoria ou expansão segura antes de aumentar a demanda.",
+      "lesson": "Crescimento sustentável não é apenas vender mais; é aumentar valor sem romper a capacidade de entregar, controlar e aprender. Capacidade envolve pessoas, tempo, caixa disponível, equipamentos, fornecedores, qualidade, atendimento e sistemas. Maturidade é o grau em que um processo é compreendido, repetível, medido e capaz de absorver variação. Antes de ampliar uma oferta, observe onde o fluxo já trava e quais resultados são consistentes. Uma assistência técnica pode ter demanda crescente, mas se o diagnóstico não é padronizado e os prazos não são visíveis, captar mais clientes pode elevar retrabalho e reclamações. Nesse caso, a etapa adequada pode ser testar um procedimento, medir tempo e qualidade e só então ampliar o volume. Defina um limite operacional, sinais de saturação e condições para avançar, pausar ou recuar. Diferencie fato, como horas realmente disponíveis, de hipótese, como uma contratação resolveria o gargalo. Faça mudanças em ambiente controlado e preserve uma rota de retorno. IA pode apoiar análise de capacidade e documentação, porém não substitui a avaliação de contexto, pessoas e consequências. Crescer por maturidade é escolher o próximo passo suportável, não acelerar por pressão.",
+      "activity": "Mapeie um fluxo que o negócio deseja ampliar. Registre capacidade atual, principal gargalo, variação observada, limite de segurança, indicador de qualidade e sinais de saturação. Classifique o processo como não padronizado, em teste, repetível ou estável, justificando com evidências. Escolha um experimento pequeno e defina critérios de avançar ou parar. Produto observável: quadro de capacidade e maturidade com decisão registrada.",
+      "book_prompt": "No Book, documente o Quadro de capacidade e maturidade de um fluxo que o negócio deseja ampliar. Registre capacidade atual com evidências disponíveis, principal gargalo, variação observada, limite de segurança, indicador de qualidade e sinais de saturação. Classifique o processo como não padronizado, em teste, repetível ou estável e justifique. Feche com um experimento pequeno, seu critério de avançar ou parar e a rota de retorno. Se usar um caso, separe números observados de estimativas e não invente medições.",
+      "quiz": {
+        "question": "Uma operação recebe mais pedidos, mas o diagnóstico ainda varia entre atendentes e os prazos não são visíveis. Qual decisão está mais alinhada ao crescimento por maturidade?",
+        "options": [
+          "Aumentar a divulgação imediatamente para aproveitar a demanda.",
+          "Adicionar várias pessoas antes de medir o fluxo, pois capacidade sempre se resolve com contratação.",
+          "Aceitar qualquer volume e corrigir reclamações apenas depois que surgirem.",
+          "Padronizar e testar o diagnóstico, medir tempo e qualidade, definir limite e só então decidir se amplia."
+        ],
+        "answer_index": 3,
+        "explanation": "Crescimento sustentável requer processo compreendido e repetível, além de limites e sinais de saturação. Um teste controlado produz evidência para avançar, pausar ou recuar."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Plano integrado de otimização para 90 dias",
+      "outcome": "Consolidar um plano de 90 dias com prioridades, responsáveis, controles, riscos, marcos de aprendizagem e critérios de revisão.",
+      "lesson": "Um plano integrado conecta governança, controles, riscos, conformidade, continuidade e capacidade em uma sequência executável. Ele não é uma coleção de desejos: começa pelo diagnóstico do estado atual, preserva o que funciona e escolhe poucas prioridades que removem gargalos ou reduzem exposições relevantes. Para cada iniciativa, registre problema observado, hipótese de melhoria, ação, responsável, dependências, esforço aproximado, evidência esperada e risco associado. Organize os 90 dias em ciclos curtos: primeiro estabilizar e medir, depois testar e ajustar, e por fim decidir o que padronizar, interromper ou ampliar. Inclua decisões com dono, pontos de controle e revisão periódica. Uma empresa de serviços pode priorizar um fluxo de atendimento, um backup verificável e uma consulta de conformidade antes de investir em nova divulgação. O plano deve mostrar limites: o que não será feito agora e qual capacidade precisa existir antes do próximo passo. Separe resultados observados de interpretações e mantenha um registro de aprendizagem. IA pode ajudar a sintetizar o plano e apontar dependências, mas pessoas responsáveis devem revisar, aprovar e responder pelas decisões. O objetivo é transformar intenção em rotina rastreável e ajustável.",
+      "activity": "Em 60 minutos, reúna os produtos dos módulos anteriores e selecione até três prioridades para os próximos 90 dias. Para cada uma, defina resultado observável, responsável, marcos de 30, 60 e 90 dias, risco, controle, dependência, indicador e critério de continuar ou parar. Reserve uma revisão quinzenal e registre o que ficará fora do ciclo. Produto observável: plano integrado de 90 dias com calendário de revisões.",
+      "book_prompt": "Consolide no Book o Plano integrado de otimização para 90 dias. Selecione até três prioridades a partir dos registros anteriores e, para cada uma, escreva o problema observado, hipótese, resultado mensurável, responsável, marcos de 30/60/90 dias, risco, controle, dependência, indicador e critério de continuar ou parar. Inclua a revisão quinzenal, o que ficará fora do ciclo e quais decisões exigem validação. Diferencie fatos de interpretações e, em um caso de estudo, liste as premissas que precisam ser testadas.",
+      "quiz": {
+        "question": "Qual plano de 90 dias melhor integra governança, riscos e capacidade em vez de apenas listar intenções?",
+        "options": [
+          "Até três prioridades com responsáveis, marcos, indicadores, controles, riscos, dependências, critérios de decisão e revisões quinzenais.",
+          "Uma lista de todas as melhorias desejadas, ordenada pela urgência percebida da direção.",
+          "Uma meta de crescimento sem explicitar o que ficará fora ou quais limites operacionais existem.",
+          "Um calendário fixo de tarefas, mesmo que não contenha evidências esperadas nem critérios de parar."
+        ],
+        "answer_index": 0,
+        "explanation": "A integração aparece quando poucas prioridades têm dono, evidência esperada, marcos, riscos, controles, dependências e critérios de continuar ou parar. Revisões permitem ajustar o plano ao aprendizado real."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: plano de gestão aplicada para 90 dias",
+    "challenge": "Use os sete registros do Book para transformar evidências do seu negócio ativo em uma decisão de gestão executável: escolha até três prioridades que reduzam uma exposição relevante, removam um gargalo ou aumentem a capacidade de entregar sem perder controle. Não produza um pitch de startup; mostre como a operação atual será estabilizada, testada e revisada.",
+    "deliverable": "Entregue um plano integrado de 90 dias, em formato editável, com diagnóstico e distinção entre fatos, hipóteses e lacunas; matriz de decisões e responsáveis; controles e evidências; três riscos prioritários com sinais e respostas; perguntas de conformidade com fontes oficiais ou encaminhamento profissional; plano de continuidade; quadro de capacidade e maturidade; marcos de 30, 60 e 90 dias; indicador, revisão quinzenal, critérios de continuar ou parar e itens explicitamente fora do ciclo.",
+    "rubric": [
+      "Integração e rastreabilidade: conectei cada prioridade a fatos do negócio, responsável, decisão, controle, risco, dependência, indicador e evidência de revisão.",
+      "Proporcionalidade e segurança: defini limites de capacidade, respostas praticáveis, continuidade e critérios de avançar ou parar sem inventar números ou tratar dúvidas regulatórias como certezas.",
+      "Aplicabilidade e aprendizagem: o plano cabe na operação atual, tem marcos executáveis, revisão quinzenal, registro de hipóteses e um modo claro de ajustar ou interromper o que não funcionar."
+    ]
+  }
+}

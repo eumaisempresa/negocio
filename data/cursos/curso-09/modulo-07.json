@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Segurança, privacidade, governança e adoção",
+  "outcome": "Criar um plano enxuto de uso responsável, com classificação de informações, acessos, responsáveis, revisão, resposta a incidentes e orientação à equipe.",
+  "lesson": "Tecnologia sustentável depende de confiança. Comece classificando as informações usadas no processo: públicas, internas, pessoais, confidenciais ou críticas para a operação. Quanto maior o impacto de exposição, alteração ou perda, mais restritos devem ser acesso, compartilhamento, armazenamento e uso em ferramentas externas. Conceda apenas o acesso necessário, use contas individuais quando possível e mantenha cópias ou registros que permitam recuperar e revisar decisões. Defina responsáveis por dado, ferramenta, aprovação e resposta quando algo der errado. Uma rotina de governança simples inclui inventário de ferramentas, revisão periódica de permissões, atualização de procedimentos e canal para relatar incidentes. Ao envolver a equipe, explique o propósito, demonstre a rotina e acolha riscos percebidos; adoção não se sustenta por imposição. Quando houver dúvida sobre obrigação regulatória, registre a pergunta e consulte fonte oficial ou profissional habilitado, sem presumir uma regra. Segurança e privacidade entram no desenho inicial, não como correção posterior.",
+  "activity": "Em até 60 minutos, faça uma ficha de governança para o piloto escolhido: tipos de informação, quem acessa, onde fica, finalidade, responsável, prazo de revisão, sinais de incidente e primeira ação. Compartilhe a ficha com a equipe envolvida e registre duas dúvidas ou melhorias. Entregável: ficha aprovada para o próximo ciclo e lista de pendências.",
+  "book_prompt": "Feche o Book com uma ficha de governança para o piloto: classifique informações, finalidade, acessos, armazenamento, responsáveis por dado, ferramenta, aprovação e incidente, prazo de revisão, sinais de problema e primeira ação. Registre duas dúvidas da equipe, fontes oficiais ou apoio profissional a consultar em obrigações específicas e pendências do próximo ciclo. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Quando há dúvida sobre uma obrigação regulatória específica, qual conduta é mais responsável?",
+    "options": [
+      "Aplicar uma regra de postagem não confirmada.",
+      "Ignorar até ocorrer incidente.",
+      "Registrar a pergunta, limitar o uso enquanto necessário e consultar fonte oficial ou profissional habilitado.",
+      "Compartilhar todas as informações para alguém responder."
+    ],
+    "answer_index": 2,
+    "explanation": "Dúvidas de conformidade não devem ser resolvidas por suposição. Documentação, redução de exposição e consulta qualificada melhoram a governança."
+  },
+  "course_id": "curso-09",
+  "course_title": "Dados, Tecnologia e IA Aplicada"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Integração, aprendizagem e desenvolvimento",
+  "outcome": "Roteiro de integração e desenvolvimento para uma função, com competências observáveis e prática acompanhada.",
+  "lesson": "Integração e desenvolvimento funcionam melhor quando partem do trabalho real, não de uma coleção genérica de cursos. Primeiro descreva o que a pessoa precisa entregar, quais decisões tomará, com quem se relacionará e quais riscos exigem cuidado. Separe competência observável, como registrar um pedido sem erro, de traços vagos, como ter iniciativa. Na integração, organize uma sequência proporcional: contexto do negócio, responsabilidades, ferramentas, exemplos de qualidade, prática acompanhada e primeira entrega revisada. Para quem já está na equipe, escolha uma lacuna relevante e combine prática, orientação e evidência de evolução. Um salão pode acompanhar uma nova atendente em um agendamento, observar o registro e revisar o contato com o cliente no mesmo dia. Desenvolvimento não é promessa de promoção nem substitui condições adequadas de trabalho. Registre o que foi ensinado, o que a pessoa conseguiu fazer sozinha e o que ainda requer apoio. IA pode ajudar a criar exemplos ou perguntas de prática, desde que alguém verifique o conteúdo, preserve informações sensíveis e mantenha a decisão humana.",
+  "activity": "Escolha uma função atual ou de entrada. Escreva um roteiro de uma página com três entregas, quatro competências observáveis, uma pessoa de apoio, duas práticas acompanhadas e a evidência que indicará autonomia inicial. Combine uma data para revisar a primeira entrega.",
+  "book_prompt": "Acrescente ao Book uma ficha de desenvolvimento para uma função real do negócio. Descreva três entregas da função, quatro competências observáveis, a sequência de integração ou aprendizagem, duas práticas acompanhadas, a pessoa de apoio e a evidência que indicará autonomia inicial. Inclua uma data de revisão da primeira entrega e um campo para registrar o que foi aprendido após a prática. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Qual evidência melhor demonstra que uma pessoa está desenvolvendo autonomia em uma função?",
+    "options": [
+      "Concluiu um curso genérico sobre o tema",
+      "Diz sentir-se motivada e demonstra iniciativa em uma conversa",
+      "Recebeu uma descrição extensa da função, sem prática observada",
+      "Executou uma entrega real com qualidade definida, após prática acompanhada, e precisou de menos apoio na revisão"
+    ],
+    "answer_index": 3,
+    "explanation": "Autonomia inicial deve ser observável no trabalho real: entrega, padrão de qualidade, prática acompanhada e redução verificável da necessidade de apoio."
+  },
+  "course_id": "curso-08",
+  "course_title": "Pessoas, Liderança e Organização"
+}

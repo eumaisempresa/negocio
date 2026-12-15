@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Alocação de recursos e execução estratégica",
+  "outcome": "Plano de execução de curto ciclo que vincula prioridades a responsáveis, blocos de tempo, recursos disponíveis, restrições e pontos de controle.",
+  "lesson": "Uma estratégia só se torna real quando recebe atenção, tempo, dinheiro, informação e capacidade de decisão. Alocar recursos não significa gastar mais; significa proteger o que é prioritário contra a urgência diária. Converta cada escolha em poucas iniciativas executáveis, com responsável, dependências, sequência e critério de conclusão. Uma loja de bairro que quer fortalecer clientes recorrentes pode reservar um bloco semanal para contatos pós-venda, revisar o estoque das ofertas prioritárias e simplificar um processo de reposição. Se tudo é prioridade, nada é protegido. Por isso, explicite o que será reduzido, adiado ou interrompido, além do que será feito. Considere riscos de concentração, gargalos e capacidade real da equipe; uma mudança que depende de uma pessoa sobrecarregada precisa de alternativa ou escopo menor. Experimente primeiro em ambiente controlado, registre o que ocorreu e só depois padronize. Ferramentas de IA podem ajudar a decompor tarefas, organizar informações e sugerir cenários, mas não devem definir sozinhas compromissos, prioridades ou critérios de qualidade. Execução estratégica é disciplina de escolhas, não acúmulo de tarefas.",
+  "activity": "Escolha no máximo três iniciativas derivadas dos módulos anteriores e monte um quadro de ciclo de 2 a 4 semanas: iniciativa, resultado ligado ao objetivo, responsável, bloco de tempo ou recurso protegido, dependência, risco, critério de conclusão e data de controle. Adicione uma coluna “não faremos agora” com pelo menos dois itens. Produto observável: quadro de execução compartilhável com a equipe.",
+  "book_prompt": "Adicione ao Book um quadro de execução de 2 a 4 semanas com até três iniciativas derivadas dos registros anteriores. Para cada iniciativa, conecte o resultado ao objetivo, nomeie responsável, bloco de tempo ou recurso protegido, dependência, risco, critério de conclusão e data de controle. Inclua pelo menos dois itens que não serão feitos agora e explique que prioridade protegem. Deixe uma coluna de atualização para registrar o que foi concluído, bloqueado ou redimensionado; não atribua compromissos sem confirmar a capacidade real.",
+  "quiz": {
+    "question": "Uma equipe quer executar três iniciativas estratégicas, mas todas dependem da mesma pessoa já sobrecarregada. Qual ajuste é mais coerente?",
+    "options": [
+      "Manter as três como prioridade e aumentar a cobrança sobre a pessoa.",
+      "Adicionar mais tarefas à equipe sem definir critérios de conclusão.",
+      "Reduzir ou sequenciar o escopo, explicitar a restrição e proteger recursos e pontos de controle realistas.",
+      "Eliminar o objetivo estratégico inteiro sem investigar alternativas de capacidade."
+    ],
+    "answer_index": 2,
+    "explanation": "Execução estratégica exige capacidade real; sequenciar, reduzir escopo e tornar a restrição visível protege a prioridade sem transformar o plano em uma lista inviável."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

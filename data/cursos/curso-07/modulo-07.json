@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Ciclo de melhoria contínua e sustentação",
+  "outcome": "Estabelecer um ciclo simples de melhoria para acompanhar uma mudança, decidir sua adoção e manter o padrão sem perder capacidade de aprender.",
+  "lesson": "Melhoria sustentável combina observar, interpretar, testar, decidir e revisar. Comece com um problema ou oportunidade delimitado, uma hipótese e uma evidência que possa ser acompanhada na rotina. Durante o teste, registre também efeitos indesejados e percepções da equipe; um ganho local que cria fila em outra etapa não é melhoria do fluxo. Ao final do período combinado, decida manter, adaptar, interromper ou investigar mais. Se a mudança for adotada, atualize o padrão, explique o porquê, defina responsável e escolha um ponto de revisão. Sustentação não é burocracia: é tornar o novo modo de trabalho fácil de consultar e detectar quando deixou de funcionar. Use reuniões curtas ou um quadro visível, respeitando o ritmo do negócio. IA pode ajudar a resumir registros e comparar versões, mas fatos, prioridades e decisões continuam sob responsabilidade humana. Retorne ao mapa ponta a ponta sempre que uma alteração revelar efeitos em capacidade, qualidade, dependências ou experiência do cliente.",
+  "activity": "Reúna os produtos dos seis módulos e escolha um experimento para fechar o ciclo. Faça uma revisão de 30 minutos com a equipe ou responsável: compare evidências disponíveis com a hipótese, registre efeitos colaterais e decida manter, adaptar, interromper ou investigar. Se mantiver, atualize o padrão, nomeie responsável e marque uma data de revisão; se não, documente o aprendizado. O produto observável é um registro de decisão com evidências, versão do padrão, próximo acompanhamento e uma melhoria futura priorizada.",
+  "book_prompt": "Feche o Book com um registro de decisão sobre um experimento do seu negócio. Compare a hipótese com as evidências, registre efeitos colaterais e percepções da equipe, escolha manter, adaptar, interromper ou investigar, e explique por quê. Se mantiver, anexe a nova versão do padrão, responsável e data de revisão; se não, documente o aprendizado. Termine com uma melhoria futura priorizada e um modo simples de acompanhar sua sustentação. Para um estudo de caso, identifique claramente as decisões simuladas e suas fontes.",
+  "quiz": {
+    "question": "Depois de testar uma mudança, qual decisão sustenta melhor a melhoria contínua?",
+    "options": [
+      "Manter a mudança automaticamente, pois qualquer resultado local positivo prova que o fluxo melhorou.",
+      "Comparar a hipótese com evidências e efeitos colaterais e então manter, adaptar, interromper ou investigar, atualizando o padrão se adotada.",
+      "Descartar o teste se ele não produzir ganho financeiro imediato, mesmo que revele uma causa importante.",
+      "Delegar a decisão a uma ferramenta de IA para evitar que percepções da equipe influenciem o resultado."
+    ],
+    "answer_index": 1,
+    "explanation": "O ciclo fecha com uma decisão baseada em evidências e efeitos no fluxo; quando a mudança permanece, padrão, responsável e revisão tornam a prática sustentável."
+  },
+  "course_id": "curso-07",
+  "course_title": "Operações e Produtividade"
+}

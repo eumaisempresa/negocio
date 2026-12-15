@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Processo comercial e arquitetura de receita",
+  "outcome": "Desenhar um mapa simples do processo comercial atual, com etapas, responsáveis, critérios de passagem e fontes de receita identificadas.",
+  "lesson": "Um processo comercial é a sequência observável que leva uma oportunidade do primeiro contexto conhecido até a decisão e o relacionamento posterior. Arquitetura de receita é a visão de como diferentes ofertas, públicos, canais, recorrências e formas de pagamento sustentam o negócio ativo. Comece pelo que acontece hoje, não pelo processo ideal: registre etapas reais, pontos de espera, decisões e perdas. Separe fato (há três propostas em aberto), hipótese (o prazo afasta clientes) e evidência (registros de conversas ou motivos de perda). Por exemplo, uma pequena empresa de manutenção pode mapear indicação, contato, visita, orçamento, aprovação, execução e renovação. O desenho deve mostrar onde a receita nasce, quando é reconhecida na operação e quais atividades consomem tempo. Não é necessário adotar um software novo; uma planilha bem mantida pode bastar. O objetivo inicial é tornar o fluxo visível, comparável e melhorável, preservando o que já funciona.",
+  "activity": "Em 30 a 60 minutos, liste as últimas oportunidades comerciais e reconstrua o caminho que cada uma percorreu. Desenhe de cinco a oito etapas, indique responsável, critério de passagem e principal saída em cada etapa. Marque em cores diferentes fatos, hipóteses e lacunas de evidência. Produto observável: um mapa do processo atual e uma lista de até três gargalos para investigar.",
+  "book_prompt": "Registre o retrato atual do seu processo comercial: liste as etapas que uma oportunidade realmente percorre, quem participa, qual evidência permite passar de etapa e onde a receita é gerada ou reconhecida na operação. Feche com até três gargalos que você investigará primeiro, distinguindo fatos, hipóteses e lacunas. Se ainda não tiver um negócio ativo, use um caso de negócio em operação escolhido para estudo.",
+  "quiz": {
+    "question": "Ao mapear o processo comercial atual, qual registro ajuda mais a decidir o que melhorar primeiro?",
+    "options": [
+      "Descrever as etapas reais, seus critérios de passagem e evidências, separando fatos de hipóteses.",
+      "Adotar imediatamente um CRM sofisticado com etapas padrão do mercado.",
+      "Escolher a etapa com maior aparência de urgência, mesmo sem dados de perdas ou espera.",
+      "Substituir o processo atual por um funil ideal antes de ouvir quem o executa."
+    ],
+    "answer_index": 0,
+    "explanation": "O mapa deve tornar o fluxo real visível e comparável. Separar evidência, hipótese e lacuna evita investir em uma melhoria baseada apenas em impressão."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

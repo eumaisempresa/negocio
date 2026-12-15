@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Portfólio de ofertas e coerência do modelo",
+  "outcome": "Inventário priorizado de ofertas, classificado por papel estratégico, esforço, evidência de valor e coerência com o posicionamento.",
+  "lesson": "Portfólio é o conjunto de ofertas que o negócio mantém, desenvolve, combina ou deixa de priorizar. Analisá-lo evita que cada produto ou serviço seja tratado isoladamente, ignorando a capacidade total da operação. Comece identificando o papel de cada oferta: atrair, converter, gerar recorrência, complementar uma compra ou atender uma exceção. Depois compare demanda observada, contribuição para o posicionamento, esforço de entrega, dependências e evidência de valor. Uma empresa de manutenção pode ter contratos preventivos como base recorrente, chamados avulsos como entrada e peças como complemento; cada elemento precisa reforçar, e não desorganizar, o modelo. Uma oferta que vende bem pode consumir atenção e prejudicar as prioritárias. Outra, com pouca venda direta, pode reduzir custo de aquisição ao abrir relacionamento. Não conclua apenas pela receita bruta nem elimine algo sem verificar compromissos e efeitos sobre clientes. A decisão proporcional pode ser manter, simplificar, testar com limite, combinar ou pausar. Registre hipóteses e observe o conjunto por um ciclo antes de padronizar mudanças maiores.",
+  "activity": "Liste todas as ofertas ativas e preencha uma tabela com: cliente principal, papel no portfólio, evidência de demanda, esforço de entrega, dependências, relação com o posicionamento e decisão provisória (manter, simplificar, testar, combinar ou pausar). Destaque uma oferta que dispersa foco e uma que sustenta o modelo. Produto observável: matriz de portfólio com duas decisões para o próximo ciclo.",
+  "book_prompt": "Monte no Book um inventário editável de todas as ofertas ativas do negócio ou caso estudado. Para cada uma, registre cliente principal, papel no portfólio, evidência de demanda, esforço, dependências, relação com o posicionamento e decisão provisória. Destaque uma oferta que dispersa foco e outra que sustenta o modelo, explicando quais observações levaram a essa leitura. Termine com duas decisões para o próximo ciclo e uma pergunta que ainda precisa de dados antes de uma mudança maior.",
+  "quiz": {
+    "question": "Ao priorizar o portfólio, por que não basta ordenar as ofertas pela receita bruta?",
+    "options": [
+      "Porque receita nunca deve ser considerada em decisões de portfólio.",
+      "Porque uma oferta pode ter papel estratégico, como atrair ou gerar recorrência, e também consumir capacidade ou dispersar o posicionamento.",
+      "Porque toda oferta com receita alta deve ser pausada para reduzir risco.",
+      "Porque o portfólio deve conter somente ofertas novas e experimentais."
+    ],
+    "answer_index": 1,
+    "explanation": "O papel da oferta, sua contribuição para o posicionamento, esforço, dependências e evidência de valor precisam ser vistos em conjunto; receita isolada não mostra a coerência do modelo."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Do modelo atual às escolhas estratégicas",
+  "outcome": "Mapa visual do modelo atual, com fatos, hipóteses, evidências, tensões e três escolhas estratégicas prioritárias registradas.",
+  "lesson": "Estratégia começa pela compreensão do negócio que existe, não por uma lista de desejos. Descreva como o negócio atende clientes, entrega valor, recebe recursos e sustenta sua operação. Separe fatos observáveis, como pedidos registrados e canais usados, de hipóteses, como a ideia de que determinado público valoriza rapidez. Evidências podem confirmar, enfraquecer ou deixar uma hipótese em aberto. Em seguida, procure tensões: crescer vendas pode pressionar a capacidade; ampliar o mix pode reduzir foco; atender mais perfis pode tornar a comunicação menos clara. Uma escolha estratégica é uma prioridade acompanhada de um critério de renúncia: decidir o que receberá atenção e o que ficará em segundo plano por agora. Por exemplo, uma pequena confeitaria pode constatar que encomendas corporativas têm recorrência, enquanto pedidos urgentes de baixo valor interrompem a produção. A escolha pode ser priorizar contratos planejados, sem eliminar totalmente os pedidos avulsos. O diagnóstico não precisa ser perfeito; precisa ser explícito o suficiente para orientar a próxima decisão.",
+  "activity": "Desenhe em uma página o fluxo atual do negócio: cliente e necessidade, oferta, canal, entrega, recebimento, custos de atenção e principais capacidades. Ao lado de cada afirmação, marque F (fato), H (hipótese) ou E (evidência). Registre duas tensões e escreva três escolhas prioritárias, cada uma com a renúncia correspondente. Produto observável: mapa datado para revisão posterior.",
+  "book_prompt": "Abra o Book com um retrato do seu modelo de negócio atual: registre, usando o fluxo da atividade, quem compra, qual necessidade é atendida, como a oferta chega ao cliente, como o negócio recebe e quais capacidades sustentam a operação. Em cada etapa, anote a fonte ou data do registro e marque fato, hipótese ou evidência. Feche com duas tensões reais e três escolhas prioritárias, incluindo o que ficará em segundo plano. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e identifique claramente o que é observação e o que é inferência.",
+  "quiz": {
+    "question": "Ao analisar um negócio ativo antes de escolher uma prioridade estratégica, qual procedimento produz uma base mais confiável para a decisão?",
+    "options": [
+      "Começar pela meta de crescimento desejada e adaptar o diagnóstico para justificá-la.",
+      "Mapear como o negócio funciona, separar fatos de hipóteses e evidências e explicitar as renúncias de cada escolha.",
+      "Listar todas as ideias de novos produtos para garantir que nenhuma oportunidade seja perdida.",
+      "Escolher o canal mais popular do setor e replicar sua estratégia sem alterar o modelo atual."
+    ],
+    "answer_index": 1,
+    "explanation": "O diagnóstico explícito distingue o que é observado do que precisa ser investigado e conecta prioridade a renúncia, evitando decisões baseadas apenas em desejos ou imitação."
+  },
+  "course_id": "curso-02",
+  "course_title": "Estratégia e Modelo de Negócio"
+}

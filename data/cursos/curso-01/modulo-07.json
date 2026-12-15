@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Prioridades de gestão: impacto, esforço e risco",
+  "outcome": "Backlog priorizado de ações diagnósticas e decisões, com impacto esperado, esforço, risco, evidência e próximo passo definidos.",
+  "lesson": "Priorizar é escolher o que merece atenção primeiro, não listar tudo que poderia melhorar. Use o diagnóstico para comparar opções por impacto no gargalo, esforço necessário, risco de interromper a operação e qualidade da evidência. Uma ação de alto impacto e baixo esforço pode ser um bom próximo passo, mas uma ação de alto impacto e alta incerteza precisa de teste controlado. Registre também dependências, responsável e critério de revisão. Em uma distribuidora pequena, padronizar a conferência de pedidos pode vir antes de trocar o sistema, se o problema for informação inconsistente e a mudança tecnológica tiver alto risco. Prioridade não significa promessa de resultado; significa uma decisão provisória, revisável conforme novos dados. Diferencie ação para confirmar diagnóstico de ação para corrigir causa já evidenciada. A IA pode ajudar a ordenar um backlog conforme critérios explícitos, mas a decisão deve considerar contexto, capacidade, pessoas afetadas e continuidade do negócio. Feche o ciclo preservando evidências para a próxima rodada.",
+  "activity": "Em 45–60 minutos, liste de cinco a oito questões ou ações surgidas no diagnóstico. Atribua, com justificativa curta, impacto, esforço, risco e nível de evidência; destaque dependências e escolha uma prioridade de confirmação ou correção. Produto observável: backlog ordenado com responsável, próximo passo e data de revisão.",
+  "book_prompt": "No registro 7 do Book, consolide de cinco a oito questões ou ações do diagnóstico em um backlog de gestão. Para cada item, preencha impacto esperado no gargalo, esforço, risco para a operação, nível de evidência, dependências, responsável, próximo passo e data de revisão; justifique as avaliações em uma linha. Diferencie ações para confirmar o diagnóstico de ações para corrigir uma causa já evidenciada e destaque uma prioridade provisória, sem prometer resultado. Para um caso de estudo, explique quais decisões dependeriam de validação com os responsáveis reais.",
+  "quiz": {
+    "question": "Ao priorizar ações de gestão, qual combinação justifica melhor um próximo passo?",
+    "options": [
+      "Impacto esperado no gargalo, esforço, risco e qualidade da evidência, com dependências e revisão registradas.",
+      "A ação mais moderna, independentemente da evidência e da capacidade da equipe.",
+      "A ação mais barata, mesmo que não tenha relação com o gargalo.",
+      "A ação que promete maior resultado, sem registrar responsável ou data de revisão."
+    ],
+    "answer_index": 0,
+    "explanation": "Priorizar exige comparar impacto, esforço, risco e evidência no contexto real, além de explicitar dependências, responsável e quando a decisão será revisada."
+  },
+  "course_id": "curso-01",
+  "course_title": "Raio-X da Gestão: diagnóstico do negócio ativo"
+}

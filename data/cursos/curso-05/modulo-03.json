@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Diagnóstico de necessidades e apresentação da oferta",
+  "outcome": "Conduzir um diagnóstico documentado e apresentar uma oferta conectada à necessidade confirmada, com escopo, limites e próximos passos claros.",
+  "lesson": "Diagnosticar é compreender a situação antes de prescrever uma solução. Pergunte sobre o que acontece, quem é afetado, qual impacto é percebido, o que já foi tentado e como a pessoa avaliará uma alternativa. Escute contradições e confirme o entendimento com um resumo; não transforme uma resposta isolada em certeza. Depois, conecte somente os elementos da oferta que respondem ao diagnóstico. Uma consultoria de organização, por exemplo, pode descobrir que o problema não é falta de ferramentas, mas tarefas sem responsável e prioridades conflitantes. A apresentação deve explicar escopo, entregáveis, premissas, o que fica fora, investimento conforme a política vigente do negócio, prazo estimado e forma de decisão. Diferencie fato confirmado, hipótese a testar e condição dependente do cliente. Uma proposta clara reduz desalinhamentos e permite dizer não quando não há aderência. IA pode ajudar a organizar anotações ou sugerir perguntas, mas a validação do contexto, da linguagem e da promessa permanece humana.",
+  "activity": "Escolha uma oportunidade real e faça um roteiro de diagnóstico com sete perguntas abertas e três perguntas de confirmação. Ao final, escreva um resumo de uma página contendo situação, necessidade confirmada, evidências, hipótese restante, solução pertinente, limites e próximo passo. Produto observável: roteiro preenchido e rascunho de oferta coerente com o diagnóstico.",
+  "book_prompt": "Escolha uma oportunidade e transforme o diagnóstico em um registro editável do seu negócio: situação observada, pessoas afetadas, impacto, tentativas anteriores, necessidade confirmada, evidências, hipótese restante, solução pertinente, escopo, limites, premissas e próximo passo. Anexe um rascunho de oferta que responda somente ao que foi confirmado. Se ainda não tiver negócio ativo, use uma oportunidade documentada do caso estudado.",
+  "quiz": {
+    "question": "Depois de um diagnóstico, como apresentar uma oferta com maior aderência?",
+    "options": [
+      "Listar todos os recursos disponíveis para aumentar a percepção de valor.",
+      "Usar a mesma proposta para todas as oportunidades comparáveis.",
+      "Conectar apenas os elementos pertinentes à necessidade confirmada e explicitar escopo, limites e próximo passo.",
+      "Omitir premissas e condições para reduzir dúvidas antes da decisão."
+    ],
+    "answer_index": 2,
+    "explanation": "Uma oferta coerente responde ao diagnóstico e deixa claro o que será entregue, o que fica fora e de que depende a decisão, reduzindo desalinhamentos."
+  },
+  "course_id": "curso-05",
+  "course_title": "Vendas e Gestão de Receita"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Padrões de serviço e desenho da experiência",
+  "outcome": "Definir padrões de serviço proporcionais à capacidade atual e desenhar uma melhoria de ponta a ponta, incluindo condição de execução e sinal de qualidade.",
+  "lesson": "Desenhar experiência é transformar uma intenção, como “atender bem”, em comportamentos e condições observáveis. Um padrão de serviço descreve o que deve acontecer, em qual situação, por quem e com que sinal mínimo de qualidade. Ele não precisa engessar pessoas: pode indicar princípios, limites e alternativas para lidar com variações. Relacione o padrão aos momentos críticos da jornada, verificando se a operação consegue sustentá-lo com os recursos existentes. Uma loja de bairro pode definir: confirmar disponibilidade antes de prometer, informar prazo quando o pedido é aceito e avisar proativamente se houver atraso. O desenho também deve mostrar bastidores: informação necessária, responsável, canal, passagem de tarefa e exceção. Comece por uma mudança pequena e reversível, preservando o que já funciona. Se houver várias causas possíveis para um atrito, não crie um procedimento amplo de imediato; formule uma hipótese e teste a intervenção em um contexto controlado. A experiência desejada só é real quando o cliente a percebe e a equipe consegue repeti-la.",
+  "activity": "Escolha um momento crítico e desenhe o fluxo atual em cinco a oito passos, incluindo cliente, equipe e informação. Depois escreva um padrão em formato “quando..., fazemos..., para que...” e defina uma exceção. Produto observável: fluxo revisado com responsável, condição necessária e sinal de qualidade.",
+  "book_prompt": "Registre no Book um desenho de melhoria para um momento crítico selecionado: fluxo atual em cinco a oito passos, participantes (cliente e equipe), informações necessárias, passagem de tarefa e exceções. Depois escreva o padrão de serviço no formato “quando..., fazemos..., para que...”, nomeie o responsável, a condição de execução e o sinal mínimo de qualidade. Mantenha a proposta pequena e reversível; um caso de negócio em operação pode ser usado para estudo.",
+  "quiz": {
+    "question": "Qual definição representa melhor um padrão de serviço aplicável a uma melhoria de experiência?",
+    "options": [
+      "Uma promessa ampla de que a equipe sempre atenderá bem, sem indicar condições.",
+      "Um procedimento extenso que elimina toda variação, independentemente da capacidade do negócio.",
+      "Uma meta financeira anual para medir se a experiência foi bem desenhada.",
+      "Uma orientação observável que define situação, ação, responsável ou condição e sinal mínimo de qualidade."
+    ],
+    "answer_index": 3,
+    "explanation": "Um padrão útil transforma intenção em comportamento repetível, considerando recursos, responsáveis, exceções e um sinal observável de qualidade."
+  },
+  "course_id": "curso-03",
+  "course_title": "Clientes e Experiência"
+}

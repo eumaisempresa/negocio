@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Objetivos de marketing e públicos prioritários",
+  "outcome": "Definir um objetivo de marketing mensurável e priorizar públicos com base em relevância, acesso e capacidade de atendimento.",
+  "lesson": "Um plano de marketing útil traduz uma necessidade do negócio em um objetivo observável. Vender mais não basta: é preciso indicar qual oferta, para qual público, em que etapa da jornada e por qual sinal será acompanhado. Antes de escolher ações, examine a situação atual: de onde vêm os clientes, quais canais já geram conversas, onde há perda e que capacidade existe para atender nova demanda. Público prioritário não é qualquer pessoa que poderia comprar; é o grupo para o qual o problema é relevante, o negócio consegue ser encontrado e a operação consegue entregar valor. Diferencie usuários, compradores, influenciadores e parceiros. Um objetivo pode ser aumentar pedidos de orçamento qualificados para um serviço já disponível, sem confundir marketing com criação de uma nova empresa. A métrica deve ter definição, fonte, período e responsável. Hipóteses sobre o público precisam ser verificadas em conversas, histórico de atendimento ou comportamento observado. Se o negócio ainda não mede, comece com um registro simples e consistente, sem criar uma estrutura desproporcional.",
+  "activity": "Revise os últimos atendimentos ou pedidos disponíveis e agrupe-os por tipo de cliente, necessidade e origem. Escolha até dois públicos prioritários e registre, para cada um, problema, urgência, acesso atual e capacidade de atendimento. Depois escreva um objetivo no formato “Até [período], queremos gerar [sinal observável] de [público] para [oferta], acompanhando [métrica e fonte]”. Produto observável: uma matriz de prioridades e um objetivo com período, métrica e fonte definidos.",
+  "book_prompt": "No Book, crie a seção ‘Foco de marketing do próximo ciclo’. A partir de atendimentos, pedidos ou registros disponíveis, descreva até dois públicos prioritários, a necessidade de cada um, como chegam ao negócio e qual capacidade de atendimento existe. Feche com um objetivo para um período definido, incluindo sinal observável, métrica, fonte e responsável; registre também o que ainda precisa ser medido. Para um caso de estudo, cite a fonte usada e separe dados observados de suposições.",
+  "quiz": {
+    "question": "Qual objetivo de marketing é mais útil para orientar uma decisão no próximo ciclo?",
+    "options": [
+      "Ficar mais conhecido e vender mais.",
+      "Publicar bastante em todas as redes sociais.",
+      "Melhorar a imagem da marca de forma geral.",
+      "Até o fim do mês, gerar 12 pedidos de orçamento qualificados da oferta de manutenção, registrados no formulário de atendimento."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta opção define período, sinal observável, oferta, público implícito e fonte de acompanhamento, tornando o objetivo verificável."
+  },
+  "course_id": "curso-04",
+  "course_title": "Marketing e Posicionamento"
+}

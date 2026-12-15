@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Conformidade: perguntas, fontes e especialistas",
+  "outcome": "Organizar um roteiro de conformidade que diferencie obrigação conhecida, dúvida, fonte oficial e necessidade de orientação especializada.",
+  "lesson": "Conformidade começa por fazer perguntas verificáveis, não por copiar listas genéricas de obrigações. O negócio deve identificar quais atividades, contratos, dados, pessoas, produtos ou ambientes podem estar sujeitos a regras e registrar o que já sabe, o que supõe e o que precisa confirmar. Para cada dúvida, procure a fonte oficial aplicável, observe a data e o escopo da informação e anote a interpretação provisória. Quando a questão exigir análise jurídica, contábil, tributária, trabalhista, sanitária ou técnica, encaminhe-a a profissional habilitado, levando contexto e documentos. Isso evita tratar uma resposta de internet ou uma sugestão de IA como autorização. Uma loja que passa a vender por canal digital pode perguntar como deve informar clientes, proteger dados e documentar trocas; as respostas dependem da operação e da jurisdição, portanto não devem ser inventadas. Conformidade proporcional prioriza exposições relevantes e estabelece responsáveis por acompanhar mudanças. O objetivo desta rotina é reduzir incerteza e evidenciar diligência, não prometer que uma lista substitui aconselhamento profissional. Registre também perguntas abertas, prazo de consulta e decisão tomada após a confirmação.",
+  "activity": "Escolha uma atividade ou processo com maior exposição regulatória percebida. Em até 60 minutos, monte uma tabela com pergunta, fato conhecido, hipótese, fonte oficial a consultar, especialista necessário, responsável e prazo. Não responda com suposição: marque cada item como confirmado, pendente ou encaminhado. Produto observável: roteiro de conformidade com links ou referências das fontes consultadas.",
+  "book_prompt": "Registre no Book um Roteiro de conformidade para a atividade ou processo de maior exposição percebida. Para cada pergunta, anote o fato conhecido, a hipótese, a fonte oficial a consultar, eventual especialista habilitado, responsável e prazo; marque o status como confirmado, pendente ou encaminhado e inclua os links ou referências que você realmente consultou. Não invente respostas jurídicas, tributárias ou regulatórias: registre também quais documentos e perguntas serão levados ao profissional apropriado. Se trabalhar com um caso, identifique a jurisdição e as lacunas de informação.",
+  "quiz": {
+    "question": "Diante de uma dúvida sobre tratamento de dados e regras aplicáveis ao canal digital, qual procedimento demonstra diligência?",
+    "options": [
+      "Adotar a primeira resposta encontrada em uma busca e arquivar a página.",
+      "Pedir à IA uma conclusão definitiva e tratá-la como autorização para operar.",
+      "Formular a pergunta, registrar fatos e hipóteses, consultar fonte oficial e encaminhar a análise especializada quando necessário.",
+      "Copiar uma lista de conformidade de outra empresa, mesmo com atividade e jurisdição diferentes."
+    ],
+    "answer_index": 2,
+    "explanation": "Conformidade exige perguntas verificáveis, fonte oficial, contexto e registro do que está confirmado ou pendente. Questões que demandam interpretação profissional devem ser encaminhadas com os documentos relevantes."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

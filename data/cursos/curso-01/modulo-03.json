@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Cadeia de valor e interfaces",
+  "outcome": "Fluxo da cadeia de valor com interfaces críticas, responsáveis, esperas, retrabalhos e dependências identificados.",
+  "lesson": "A cadeia de valor mostra como o trabalho atravessa funções até gerar valor percebido. Interface é o ponto de passagem entre pessoas, equipes, fornecedores, canais ou sistemas; ali informação pode se perder, duplicar ou chegar tarde. Em uma clínica pequena, o agendamento passa por mensagem, confirmação, recepção, atendimento, cobrança e retorno. Cada passagem tem uma entrada esperada, um responsável e uma saída. Se a recepção não recebe a confirmação de convênio, o atendimento atrasa e o faturamento precisa corrigir dados. Não confunda atividade com valor: preencher uma planilha pode ser necessário, mas só agrega se melhorar decisão, atendimento ou controle. Observe também filas, handoffs, exceções e dependências externas. O objetivo não é redesenhar tudo, e sim encontrar onde o fluxo perde continuidade. Registre o que ocorre de fato, não o procedimento ideal. Uma IA pode transformar notas em um fluxograma preliminar, desde que alguém valide cada etapa com a operação.",
+  "activity": "Escolha um pedido ou atendimento recente e acompanhe sua trajetória por 30–45 minutos, conversando brevemente com os envolvidos. Registre etapas, responsável, entrada, saída, tempo de espera, retrabalho e dependência em cada interface. Produto observável: fluxograma simples com três pontos de atenção e a evidência que os sustenta.",
+  "book_prompt": "No registro 3 do Book, escolha um pedido, atendimento ou entrega recente e reconstrua sua cadeia de valor ponta a ponta. Para cada passagem entre pessoas, funções, fornecedores, canais ou sistemas, registre entrada esperada, responsável, saída, espera, retrabalho e dependência. Destaque três interfaces críticas e escreva, ao lado de cada uma, o indício concreto que justifica a atenção. Use o fluxo que ocorreu de fato, não o procedimento ideal; em um caso de estudo, anote a fonte de cada etapa.",
+  "quiz": {
+    "question": "Por que as interfaces da cadeia de valor merecem atenção especial?",
+    "options": [
+      "Porque toda interface é necessariamente uma atividade que agrega valor ao cliente.",
+      "Porque mapear interfaces permite eliminar todos os responsáveis intermediários.",
+      "Porque uma interface só importa quando envolve um sistema digital.",
+      "Porque nas passagens entre pessoas, funções ou sistemas podem ocorrer perdas de informação, esperas e retrabalho."
+    ],
+    "answer_index": 3,
+    "explanation": "Interfaces são pontos de passagem; nelas entradas podem chegar incompletas ou tarde, gerando espera, retrabalho e perda de continuidade no fluxo."
+  },
+  "course_id": "curso-01",
+  "course_title": "Raio-X da Gestão: diagnóstico do negócio ativo"
+}

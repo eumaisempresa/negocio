@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Crescimento por capacidade e maturidade",
+  "outcome": "Estabelecer limites de capacidade e critérios de maturidade para escolher uma melhoria ou expansão segura antes de aumentar a demanda.",
+  "lesson": "Crescimento sustentável não é apenas vender mais; é aumentar valor sem romper a capacidade de entregar, controlar e aprender. Capacidade envolve pessoas, tempo, caixa disponível, equipamentos, fornecedores, qualidade, atendimento e sistemas. Maturidade é o grau em que um processo é compreendido, repetível, medido e capaz de absorver variação. Antes de ampliar uma oferta, observe onde o fluxo já trava e quais resultados são consistentes. Uma assistência técnica pode ter demanda crescente, mas se o diagnóstico não é padronizado e os prazos não são visíveis, captar mais clientes pode elevar retrabalho e reclamações. Nesse caso, a etapa adequada pode ser testar um procedimento, medir tempo e qualidade e só então ampliar o volume. Defina um limite operacional, sinais de saturação e condições para avançar, pausar ou recuar. Diferencie fato, como horas realmente disponíveis, de hipótese, como uma contratação resolveria o gargalo. Faça mudanças em ambiente controlado e preserve uma rota de retorno. IA pode apoiar análise de capacidade e documentação, porém não substitui a avaliação de contexto, pessoas e consequências. Crescer por maturidade é escolher o próximo passo suportável, não acelerar por pressão.",
+  "activity": "Mapeie um fluxo que o negócio deseja ampliar. Registre capacidade atual, principal gargalo, variação observada, limite de segurança, indicador de qualidade e sinais de saturação. Classifique o processo como não padronizado, em teste, repetível ou estável, justificando com evidências. Escolha um experimento pequeno e defina critérios de avançar ou parar. Produto observável: quadro de capacidade e maturidade com decisão registrada.",
+  "book_prompt": "No Book, documente o Quadro de capacidade e maturidade de um fluxo que o negócio deseja ampliar. Registre capacidade atual com evidências disponíveis, principal gargalo, variação observada, limite de segurança, indicador de qualidade e sinais de saturação. Classifique o processo como não padronizado, em teste, repetível ou estável e justifique. Feche com um experimento pequeno, seu critério de avançar ou parar e a rota de retorno. Se usar um caso, separe números observados de estimativas e não invente medições.",
+  "quiz": {
+    "question": "Uma operação recebe mais pedidos, mas o diagnóstico ainda varia entre atendentes e os prazos não são visíveis. Qual decisão está mais alinhada ao crescimento por maturidade?",
+    "options": [
+      "Aumentar a divulgação imediatamente para aproveitar a demanda.",
+      "Adicionar várias pessoas antes de medir o fluxo, pois capacidade sempre se resolve com contratação.",
+      "Aceitar qualquer volume e corrigir reclamações apenas depois que surgirem.",
+      "Padronizar e testar o diagnóstico, medir tempo e qualidade, definir limite e só então decidir se amplia."
+    ],
+    "answer_index": 3,
+    "explanation": "Crescimento sustentável requer processo compreendido e repetível, além de limites e sinais de saturação. Um teste controlado produz evidência para avançar, pausar ou recuar."
+  },
+  "course_id": "curso-10",
+  "course_title": "Governança, Riscos e Crescimento Sustentável"
+}

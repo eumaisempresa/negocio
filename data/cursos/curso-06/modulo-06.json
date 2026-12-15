@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Cenários financeiros para decidir",
+  "outcome": "Construir cenários base, prudente e favorável para uma decisão financeira, explicitando premissas, sinais de alerta e gatilhos de revisão.",
+  "lesson": "Cenários não são previsões exatas; são formas disciplinadas de pensar sobre incerteza. Escolha uma decisão concreta, como contratar apoio, comprar estoque, ajustar uma oferta ou reduzir uma despesa. Primeiro registre a situação atual e os fatos disponíveis. Depois defina poucas variáveis que realmente podem mudar o resultado: volume de vendas, prazo de recebimento, preço, custo direto, capacidade ou gasto fixo. O cenário base representa a hipótese mais sustentada pelas evidências atuais; o prudente incorpora riscos plausíveis; o favorável mostra o que ocorreria se sinais positivos se confirmassem. Para cada um, descreva entradas, saídas, necessidade de caixa, margem e compromissos, sem esconder premissas. A utilidade está em comparar decisões e identificar limites: qual atraso ou queda exigiria rever o plano? Que sinal confirmaria a hipótese? Evite números inventados; use histórico próprio, documentos, cotações identificadas ou intervalos explicitamente marcados como estimativas. A IA pode ajudar a estruturar a tabela e testar combinações, mas a escolha dos pressupostos, dos riscos aceitáveis e do momento de agir continua humana.",
+  "activity": "Em até 30–60 minutos, escolha uma decisão pendente e crie três cenários em uma página. Para cada um, liste fatos usados, hipóteses, evidências, incertezas, impacto esperado no caixa e na margem, além de um gatilho de revisão. Termine com a menor ação reversível que permita obter informação antes de um compromisso maior. Produto observável: quadro de cenários com decisão provisória e critérios de acompanhamento.",
+  "book_prompt": "Escolha uma decisão financeira pendente e registre no Book um quadro com cenário base, prudente e favorável. Para cada cenário, liste fatos, hipóteses, evidências, incertezas, efeito sobre caixa e margem, compromissos e gatilho de revisão. Termine com a menor ação reversível que produza informação antes de compromisso maior. Valores estimados devem estar explicitamente marcados como estimativas.",
+  "quiz": {
+    "question": "Qual é a função mais adequada de cenários financeiros diante de uma decisão incerta?",
+    "options": [
+      "Produzir uma previsão exata para eliminar a necessidade de revisão.",
+      "Escolher o cenário favorável para justificar o investimento.",
+      "Comparar hipóteses e identificar sinais ou limites que indiquem quando revisar a decisão.",
+      "Substituir documentos e histórico por números inventados para completar a tabela."
+    ],
+    "answer_index": 2,
+    "explanation": "Cenários disciplinam o raciocínio sobre incerteza: mostram como premissas diferentes afetam caixa e margem e definem gatilhos de acompanhamento."
+  },
+  "course_id": "curso-06",
+  "course_title": "Finanças, Caixa e Rentabilidade"
+}

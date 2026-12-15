@@ -1,0 +1,262 @@
+[
+  {
+    "course_id": "curso-01",
+    "slug": "diagnostico-da-gestao",
+    "title": "Raio-X da Gestão: diagnóstico do negócio ativo",
+    "summary": "Aprenda a compreender o funcionamento real do negócio antes de propor mudanças, reunindo evidências sobre proposta de valor, clientes, operação, equipe, finanças e dados.",
+    "objective": "Construir um diagnóstico integrado e priorizado do negócio em operação, distinguindo fatos, hipóteses e lacunas e identificando o gargalo que mais limita resultados no momento.",
+    "final_assessment": {
+      "title": "Mini-prova: diagnóstico integrado e prioridade de gestão",
+      "challenge": "Use os sete registros do Book para produzir um diagnóstico aplicado do negócio ativo (ou de um caso de negócio em operação escolhido para estudo). Conecte o mapa do sistema, a visão 360°, a cadeia de valor, a linha de base, as escutas e a hipótese de gargalo; em seguida, escolha uma prioridade provisória de confirmação ou correção. Não crie um pitch nem proponha um novo empreendimento: mostre como uma decisão de gestão pode ser tomada com evidências, incertezas e limites explícitos.",
+      "deliverable": "Entregue um diagnóstico executivo editável de 2 a 4 páginas, ou equivalente em quadro digital, contendo: (1) síntese do fluxo e do problema observado; (2) quadro fato–hipótese–evidência–lacuna; (3) três interfaces ou pontos de atenção; (4) linha de base com três a cinco indicadores e limitações; (5) síntese das escutas; (6) árvore da hipótese de gargalo com dependências e teste de confirmação; e (7) backlog priorizado de cinco a oito itens, com uma prioridade destacada, responsável, próximo passo e data de revisão. Inclua fontes, datas e perguntas pendentes; para finanças, governança ou conformidade, registre dúvidas, fontes oficiais a consultar e quando buscar apoio profissional, sem inventar números ou afirmar regras específicas.",
+      "rubric": [
+        "Evidências e distinções: registra fatos com fonte ou data, separa hipóteses de conclusões e explicita lacunas, limitações e perguntas pendentes.",
+        "Integração diagnóstica: conecta fluxo, interfaces, indicadores, escutas e dependências a uma hipótese de gargalo plausível, indicando um teste de confirmação de baixo risco.",
+        "Decisão aplicável: apresenta backlog ordenado por impacto, esforço, risco e evidência, com responsável, próximo passo e revisão definidos para a continuidade da operação."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-01/modulo-01.json",
+      "cursos/curso-01/modulo-02.json",
+      "cursos/curso-01/modulo-03.json",
+      "cursos/curso-01/modulo-04.json",
+      "cursos/curso-01/modulo-05.json",
+      "cursos/curso-01/modulo-06.json",
+      "cursos/curso-01/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-02",
+    "slug": "estrategia-e-modelo-de-negocio",
+    "title": "Estratégia e Modelo de Negócio",
+    "summary": "Transforme o diagnóstico do negócio ativo em escolhas estratégicas explícitas sobre posicionamento, valor, prioridades, recursos e adaptação.",
+    "objective": "Definir prioridades e escolhas coerentes para evoluir um negócio já em operação, conectando posicionamento, modelo de negócio, objetivos, capacidades e revisão estratégica.",
+    "final_assessment": {
+      "title": "Plano de gestão estratégica aplicada do próximo ciclo",
+      "challenge": "Usando o diagnóstico, o posicionamento, a proposta de valor, o painel, a matriz de portfólio e o quadro de execução construídos ao longo do curso, escolha um negócio ativo e prepare uma decisão integrada para o próximo ciclo de gestão. Não faça um pitch nem proponha a criação de uma startup: mostre como o negócio em operação fará uma escolha, protegerá recursos, acompanhará sinais e aprenderá com a execução. Se não tiver acesso a um negócio, trabalhe com um caso em operação e identifique as limitações das evidências.",
+      "deliverable": "Entregue um dossiê de 3 a 5 páginas ou equivalente editável, com: (1) modelo atual resumido, fatos, hipóteses, evidências e tensões; (2) segmento prioritário, posicionamento, renúncias e proposta de valor com provas e pendências; (3) até dois objetivos com indicadores, fontes e regras de decisão; (4) portfólio priorizado com pelo menos uma decisão de manter, simplificar, testar, combinar ou pausar; (5) plano de execução de 2 a 4 semanas com responsáveis, recursos protegidos, riscos, itens não priorizados e controles; e (6) ata prevista de revisão, incluindo até dois experimentos, evidência esperada e condição de revisão. Em temas financeiros, de governança ou conformidade, registre perguntas, fontes oficiais a consultar e quando buscar apoio profissional, sem inventar números ou oferecer aconselhamento individualizado.",
+      "rubric": [
+        "Coerência estratégica: o diagnóstico, posicionamento, proposta de valor, objetivos e decisões de portfólio se conectam ao negócio ativo e deixam claras as renúncias.",
+        "Gestão executável: o plano define prioridades limitadas, responsáveis, recursos protegidos, riscos, indicadores, fontes e critérios de decisão compatíveis com a capacidade observada.",
+        "Aprendizagem e responsabilidade: a entrega distingue fatos, hipóteses e evidências, explicita incertezas e prevê revisão proporcional, documentação de fontes e apoio profissional quando apropriado."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-02/modulo-01.json",
+      "cursos/curso-02/modulo-02.json",
+      "cursos/curso-02/modulo-03.json",
+      "cursos/curso-02/modulo-04.json",
+      "cursos/curso-02/modulo-05.json",
+      "cursos/curso-02/modulo-06.json",
+      "cursos/curso-02/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-03",
+    "slug": "clientes-e-experiencia",
+    "title": "Clientes e Experiência",
+    "summary": "Entenda necessidades e jornadas de clientes atuais para reduzir atritos, melhorar a entrega e fortalecer relacionamento e retenção.",
+    "objective": "Mapear segmentos, necessidades, jornadas e pontos de contato do cliente e desenhar melhorias de experiência que possam ser observadas e ajustadas.",
+    "final_assessment": {
+      "title": "Ciclo aplicado de melhoria da experiência",
+      "challenge": "Escolha uma oferta ativa e um segmento prioritário. A partir das evidências e da jornada construídas no curso, selecione um momento crítico, proponha uma melhoria pequena e reversível, planeje sua execução e defina como aprenderá com a primeira rodada. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e deixe explícitas as suposições.",
+      "deliverable": "Entregue um dossiê de gestão de 3 a 5 páginas (ou equivalente editável) contendo: segmento e contexto de uso; quadro resumido de evidências com fatos, hipóteses e lacunas; jornada atual com até três momentos críticos; fluxo ou padrão de serviço proposto com responsável e exceção; roteiro de recuperação ou relacionamento relacionado ao problema; ficha do experimento com hipótese, público, mudança, período, indicadores de resultado e processo, linha de base, critério de decisão e registro de limitações. Termine com uma decisão provisória: manter, adaptar, interromper ou investigar mais.",
+      "rubric": [
+        "Evidência e foco: Consigo mostrar um segmento e um momento crítico sustentados por registros de clientes ou comportamentos, separando claramente fatos, interpretações, hipóteses e lacunas.",
+        "Aplicabilidade operacional: A melhoria é pequena e executável: apresenta fluxo ou padrão observável, responsável, condição necessária, tratamento de exceção e cuidado proporcional com o cliente.",
+        "Aprendizado e decisão: O experimento tem hipótese, medidas de resultado e processo, linha de base ou limitação declarada, período e critério de decisão que orientam o próximo passo."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-03/modulo-01.json",
+      "cursos/curso-03/modulo-02.json",
+      "cursos/curso-03/modulo-03.json",
+      "cursos/curso-03/modulo-04.json",
+      "cursos/curso-03/modulo-05.json",
+      "cursos/curso-03/modulo-06.json",
+      "cursos/curso-03/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-04",
+    "slug": "marketing-e-posicionamento",
+    "title": "Marketing e Posicionamento",
+    "summary": "Organize mensagem, presença e canais de marketing para tornar a oferta compreensível, relevante e mensurável no mercado atendido.",
+    "objective": "Planejar marketing para um negócio ativo com posicionamento claro, comunicação coerente, canais adequados, orçamento proporcional e ciclos de aprendizado.",
+    "final_assessment": {
+      "title": "Plano aplicado de marketing e posicionamento",
+      "challenge": "Escolha uma oferta que o negócio ativo já entrega e, usando os registros dos sete módulos, monte um ciclo integrado de gestão de marketing para um período curto e realista. O plano deve conectar posicionamento, público prioritário, mensagem e evidências, conteúdo, canais, campanha, orçamento ou limite de esforço, jornada de atendimento, métricas, experimento, critérios de pausa e ritual de revisão. Não crie um novo projeto nem um pitch: trabalhe sobre uma operação existente e explicite fatos, hipóteses, limites e fontes. Se não houver acesso a um negócio ativo, use um caso em operação escolhido para estudo e sinalize as informações que precisam ser confirmadas.",
+      "deliverable": "Entregue um documento editável de 3 a 5 páginas ou equivalente que contenha: declaração de posicionamento e promessa responsável; público e objetivo mensurável; cartão de mensagem com pelo menos três evidências contextualizadas; pauta de quatro conteúdos; matriz com canal principal e canal de apoio; plano de campanha de até duas semanas com orçamento ou limite de esforço, responsáveis e critérios de pausa; tabela de hipótese, métrica, fonte, linha de base, resultado esperado e decisão; e calendário de duas revisões. Inclua uma seção final com lacunas, perguntas a verificar em fontes oficiais ou registros do negócio e quando buscar apoio profissional, se necessário.",
+      "rubric": [
+        "Coerência e aplicabilidade: o plano conecta posicionamento, público, mensagem, canais e jornada a uma oferta real, respeitando a capacidade operacional e distinguindo fatos de hipóteses.",
+        "Qualidade da gestão e das evidências: objetivos, métricas, fontes, orçamento ou esforço, critérios de pausa e experimento são claros, proporcionais e suficientes para orientar decisões sem inventar resultados.",
+        "Execução e aprendizado: a entrega tem responsáveis, prazos, materiais editáveis e rituais de revisão; registra limites, incertezas e próximos ajustes de forma que outra pessoa consiga acompanhar o ciclo."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-04/modulo-01.json",
+      "cursos/curso-04/modulo-02.json",
+      "cursos/curso-04/modulo-03.json",
+      "cursos/curso-04/modulo-04.json",
+      "cursos/curso-04/modulo-05.json",
+      "cursos/curso-04/modulo-06.json",
+      "cursos/curso-04/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-05",
+    "slug": "vendas-e-receita",
+    "title": "Vendas e Gestão de Receita",
+    "summary": "Estruture uma rotina comercial que conecte prospecção, diagnóstico, oferta, acompanhamento, previsão e relacionamento pós-venda.",
+    "objective": "Gerenciar um processo de vendas previsível e ético, melhorando conversão, qualidade de previsão e produtividade comercial sem perder foco na necessidade do cliente.",
+    "final_assessment": {
+      "title": "Plano aplicado de vendas e gestão de receita",
+      "challenge": "Use evidências do negócio ativo para diagnosticar o processo comercial, escolher um gargalo prioritário e desenhar uma rotina integrada que conecte pipeline, acompanhamento, previsão e pós-venda. A entrega deve apoiar decisões reais de gestão e melhoria da operação, não ser um pitch de startup. Se ainda não tiver acesso a um negócio ativo, use um caso de negócio em operação escolhido para estudo e identifique claramente as hipóteses.",
+      "deliverable": "Um documento editável de 3 a 5 páginas com: mapa resumido do processo e gargalo; pipeline com campos, responsáveis e próximos passos; uma oportunidade diagnosticada com oferta e limites; previsão de curto prazo com evidências, premissas e riscos; roteiro de acompanhamento e pós-venda; duas ações controláveis, indicador de qualidade ou produtividade e data de revisão. Inclua fontes dos registros, lacunas de evidência e perguntas a encaminhar a fontes oficiais ou profissionais quando houver tema jurídico, tributário ou de conformidade.",
+      "rubric": [
+        "Evidência e clareza: identifica fatos, hipóteses, fontes, lacunas e próximos passos sem transformar incerteza em certeza.",
+        "Aplicação à operação: conecta processo, diagnóstico, pipeline, previsão e pós-venda a uma decisão ou melhoria executável no negócio ativo.",
+        "Responsabilidade e aprendizagem: define limites, respeita capacidade e contexto do cliente, evita promessas indevidas e estabelece revisão para aprender com os resultados."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-05/modulo-01.json",
+      "cursos/curso-05/modulo-02.json",
+      "cursos/curso-05/modulo-03.json",
+      "cursos/curso-05/modulo-04.json",
+      "cursos/curso-05/modulo-05.json",
+      "cursos/curso-05/modulo-06.json",
+      "cursos/curso-05/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-06",
+    "slug": "financas-e-rentabilidade",
+    "title": "Finanças, Caixa e Rentabilidade",
+    "summary": "Use informações financeiras essenciais para proteger liquidez, entender margem, tomar decisões de preço e alocar recursos com mais clareza.",
+    "objective": "Interpretar os principais sinais financeiros de um negócio ativo e criar rotinas simples para acompanhar caixa, custos, margem, orçamento e cenários.",
+    "final_assessment": {
+      "title": "Painel integrado e plano de decisão financeira do negócio",
+      "challenge": "Use os registros dos sete módulos para escolher uma decisão de gestão que o negócio ativo precisa tomar agora, como proteger liquidez, ajustar uma oferta, controlar gastos ou preparar um compromisso. Integre fatos, fontes, lacunas, fluxo de caixa, margem, orçamento, cenários e rotina de indicadores. Não trate estimativas como fatos e, em dúvidas contábeis, tributárias, jurídicas ou de conformidade, documente a pergunta, consulte fonte oficial e indique quando buscar apoio profissional.",
+      "deliverable": "Entregue um dossiê aplicado de até cinco páginas ou equivalente: painel datado com fatos, fontes e lacunas; fluxo de caixa projetado com alertas; matriz de ofertas e decisão de preço/mix; orçamento com variações e ações; três cenários da decisão; e rotina de indicadores com responsáveis, próxima revisão e uma decisão provisória reversível. Em caso de estudo, identifique hipóteses e o que precisaria ser confirmado na operação real.",
+      "rubric": [
+        "Evidência e clareza: diferencia fatos, hipóteses e lacunas; usa fontes e datas; conecta caixa, custos, margem e gastos sem inventar números.",
+        "Qualidade da decisão: apresenta ação de gestão coerente com os dados, compara riscos e cenários, define indicador ou gatilho e preserva alternativa reversível.",
+        "Execução e continuidade: entrega rotina viável com responsáveis, frequência, proteção das informações e data de revisão, incluindo perguntas para fontes oficiais ou apoio profissional quando necessário."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-06/modulo-01.json",
+      "cursos/curso-06/modulo-02.json",
+      "cursos/curso-06/modulo-03.json",
+      "cursos/curso-06/modulo-04.json",
+      "cursos/curso-06/modulo-05.json",
+      "cursos/curso-06/modulo-06.json",
+      "cursos/curso-06/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-07",
+    "slug": "operacoes-e-produtividade",
+    "title": "Operações e Produtividade",
+    "summary": "Melhore a entrega cotidiana mapeando processos, reduzindo retrabalho, equilibrando capacidade e elevando qualidade com mudanças proporcionais.",
+    "objective": "Desenhar e melhorar operações de um negócio ativo, tornando o fluxo de trabalho mais claro, eficiente, confiável e sustentável para clientes e equipe.",
+    "final_assessment": {
+      "title": "Plano aplicado de melhoria operacional",
+      "challenge": "Escolha uma entrega recorrente do negócio ativo e, usando os sete registros do Book, identifique uma restrição ou falha relevante e conduza um ciclo curto de melhoria. A mini-prova deve sintetizar fluxo, padrão, capacidade, desperdício, qualidade, dependências e sustentação; não é um pitch nem um plano para criar um novo projeto. Se não houver acesso a negócio ativo, aplique o trabalho a um caso de negócio em operação escolhido para estudo, distinguindo evidências do caso de hipóteses.",
+      "deliverable": "Entregue um dossiê editável de gestão aplicada contendo: mapa ponta a ponta; padrão de trabalho versionado; diagnóstico de fila ou restrição; ficha do experimento de melhoria; cartão de qualidade; matriz de dependências; e registro final de decisão com evidências, efeitos colaterais, responsável, próxima revisão e prioridade futura. Inclua fontes ou registros usados, lacunas de informação e perguntas que exigem validação profissional ou consulta a fonte oficial quando aplicável.",
+      "rubric": [
+        "Evidência e diagnóstico: consigo distinguir fatos, fontes e hipóteses, explicitar a restrição ou falha escolhida e relacioná-la ao impacto na entrega e no cliente?",
+        "Ação proporcional: defini um teste reversível ou uma mudança aplicável, com responsável, critérios de qualidade, prevenção, dependências e acompanhamento, sem inventar dados nem assumir aconselhamento jurídico, tributário ou financeiro individualizado?",
+        "Aprendizado e sustentação: registrei o resultado e efeitos colaterais, tomei uma decisão justificável, atualizei ou descartei o padrão quando necessário e deixei uma próxima revisão e melhoria priorizada?"
+      ]
+    },
+    "module_files": [
+      "cursos/curso-07/modulo-01.json",
+      "cursos/curso-07/modulo-02.json",
+      "cursos/curso-07/modulo-03.json",
+      "cursos/curso-07/modulo-04.json",
+      "cursos/curso-07/modulo-05.json",
+      "cursos/curso-07/modulo-06.json",
+      "cursos/curso-07/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-08",
+    "slug": "pessoas-e-lideranca",
+    "title": "Pessoas, Liderança e Organização",
+    "summary": "Alinhe papéis, capacidade, desenvolvimento e comunicação para que pessoas e equipes entreguem resultados sem depender de improviso constante.",
+    "objective": "Organizar responsabilidades, desenvolvimento, delegação, feedback e rituais de equipe de forma justa, clara e adequada ao porte e à maturidade do negócio.",
+    "final_assessment": {
+      "title": "Painel de gestão aplicada e cadência de melhoria",
+      "challenge": "Use o seu negócio ativo (ou um caso de negócio em operação escolhido para estudo) para integrar os sete registros do Book em uma intervenção de gestão para as próximas duas semanas. Escolha um fluxo recorrente que envolva pessoas e organização; conecte mapa de papéis, capacidade, desenvolvimento, delegação, feedback, comunicação e sustentabilidade. Declare as evidências atuais, as hipóteses ainda não verificadas, os riscos e o que ficará fora do escopo.",
+      "deliverable": "Entregue um painel editável de até quatro páginas ou equivalente: (1) mapa do fluxo com papéis, decisões e evidências; (2) plano de duas semanas com capacidade, prioridades, responsáveis e marcos; (3) um acordo de desenvolvimento ou delegação e um roteiro de feedback; (4) protocolo de comunicação e cadência de revisão com no máximo cinco sinais, ação, responsável, data e critério de ajuste. Inclua fontes ou perguntas a consultar e indique quando será necessário apoio profissional, sem inventar números ou regras específicas.",
+      "rubric": [
+        "Clareza e aplicabilidade: consigo identificar responsáveis, decisões, prioridades, limites e evidências no fluxo escolhido, e outra pessoa conseguiria usar o material sem depender de explicações informais?",
+        "Base em evidências e aprendizagem: distingui fatos, hipóteses e decisões, considerei capacidade e contexto, e defini práticas de revisão que permitam ajustar o plano com o que for observado?",
+        "Sustentabilidade e responsabilidade: a proposta protege qualidade, carga e respeito às pessoas, explicita canais e apoio necessário e transforma a gestão em acordos verificáveis, sem prometer resultados que não posso sustentar?"
+      ]
+    },
+    "module_files": [
+      "cursos/curso-08/modulo-01.json",
+      "cursos/curso-08/modulo-02.json",
+      "cursos/curso-08/modulo-03.json",
+      "cursos/curso-08/modulo-04.json",
+      "cursos/curso-08/modulo-05.json",
+      "cursos/curso-08/modulo-06.json",
+      "cursos/curso-08/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-09",
+    "slug": "dados-tecnologia-e-ia",
+    "title": "Dados, Tecnologia e IA Aplicada",
+    "summary": "Use dados, ferramentas digitais, automação e IA para reduzir esforço e melhorar decisões, mantendo qualidade, segurança e supervisão humana.",
+    "objective": "Identificar e implementar usos proporcionais de dados, tecnologia e IA em um negócio ativo, com critérios de qualidade, privacidade, responsabilidade e revisão humana.",
+    "final_assessment": {
+      "title": "Mini-prova: ciclo de melhoria digital responsável",
+      "challenge": "Escolha uma rotina real de um negócio ativo e proponha um ciclo curto de melhoria que conecte diagnóstico, indicador, painel, priorização, automação ou IA e governança. A entrega deve ser de gestão aplicada, não um pitch de startup, e explicitar limites, riscos, revisão humana e próximos passos. Se ainda não tiver acesso a um negócio ativo, use um caso em operação escolhido para estudo.",
+      "deliverable": "Entregue um dossiê editável de 3 a 5 páginas: mapa da rotina e lacuna; ficha de indicador e painel mínimo; justificativa de priorização; desenho do piloto ou experimento com teste, registro e critério de sucesso; ficha de governança com acessos, responsáveis, revisão, pendências e fontes a consultar. Inclua a decisão de continuar, ajustar ou interromper e o plano do próximo ciclo.",
+      "rubric": [
+        "Diagnóstico e decisão: descrevi rotina, problema e prioridade com fatos observáveis, decisão concreta, indicador definido e justificativa proporcional.",
+        "Execução responsável: entreguei piloto ou experimento testável, com critérios, exceções, registro, revisão humana e limites claros.",
+        "Governança e aprendizagem: identifiquei informações, acessos, responsáveis, riscos, revisão e pendências; registrei aprendizados e próximo passo verificável."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-09/modulo-01.json",
+      "cursos/curso-09/modulo-02.json",
+      "cursos/curso-09/modulo-03.json",
+      "cursos/curso-09/modulo-04.json",
+      "cursos/curso-09/modulo-05.json",
+      "cursos/curso-09/modulo-06.json",
+      "cursos/curso-09/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-10",
+    "slug": "governanca-riscos-e-crescimento",
+    "title": "Governança, Riscos e Crescimento Sustentável",
+    "summary": "Integre responsabilidades, controles, riscos, continuidade e capacidade para evoluir o negócio sem crescer além do que sua operação consegue sustentar.",
+    "objective": "Construir uma rotina de governança e um plano integrado de otimização e crescimento, com decisões rastreáveis, riscos priorizados, limites claros e aprendizagem por etapas.",
+    "final_assessment": {
+      "title": "Mini-prova: plano de gestão aplicada para 90 dias",
+      "challenge": "Use os sete registros do Book para transformar evidências do seu negócio ativo em uma decisão de gestão executável: escolha até três prioridades que reduzam uma exposição relevante, removam um gargalo ou aumentem a capacidade de entregar sem perder controle. Não produza um pitch de startup; mostre como a operação atual será estabilizada, testada e revisada.",
+      "deliverable": "Entregue um plano integrado de 90 dias, em formato editável, com diagnóstico e distinção entre fatos, hipóteses e lacunas; matriz de decisões e responsáveis; controles e evidências; três riscos prioritários com sinais e respostas; perguntas de conformidade com fontes oficiais ou encaminhamento profissional; plano de continuidade; quadro de capacidade e maturidade; marcos de 30, 60 e 90 dias; indicador, revisão quinzenal, critérios de continuar ou parar e itens explicitamente fora do ciclo.",
+      "rubric": [
+        "Integração e rastreabilidade: conectei cada prioridade a fatos do negócio, responsável, decisão, controle, risco, dependência, indicador e evidência de revisão.",
+        "Proporcionalidade e segurança: defini limites de capacidade, respostas praticáveis, continuidade e critérios de avançar ou parar sem inventar números ou tratar dúvidas regulatórias como certezas.",
+        "Aplicabilidade e aprendizagem: o plano cabe na operação atual, tem marcos executáveis, revisão quinzenal, registro de hipóteses e um modo claro de ajustar ou interromper o que não funcionar."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-10/modulo-01.json",
+      "cursos/curso-10/modulo-02.json",
+      "cursos/curso-10/modulo-03.json",
+      "cursos/curso-10/modulo-04.json",
+      "cursos/curso-10/modulo-05.json",
+      "cursos/curso-10/modulo-06.json",
+      "cursos/curso-10/modulo-07.json"
+    ]
+  }
+]

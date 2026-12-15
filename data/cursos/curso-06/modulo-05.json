@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Orçamento e controle de gastos",
+  "outcome": "Montar um orçamento operacional simples, com limites de gasto, responsáveis, justificativas e rotina de comparação entre previsto e realizado.",
+  "lesson": "Orçamento é uma hipótese organizada sobre como os recursos serão usados; não é uma promessa de que o futuro obedecerá à planilha. Comece pelo diagnóstico: identifique gastos recorrentes, variáveis, discricionários e compromissos já assumidos. Relacione cada item a uma finalidade e a uma pessoa responsável por acompanhar. Em vez de cortar tudo de forma indiscriminada, proteja o que sustenta entrega, segurança, relacionamento e continuidade; questione o que não tem uso comprovado ou pode ser substituído. Compare previsto e realizado com periodicidade compatível com a velocidade do negócio. Quando surgir uma diferença, registre a causa: volume, preço, atraso, erro de classificação, decisão deliberada ou evento inesperado. Um pequeno estúdio pode descobrir que várias assinaturas são pouco usadas, enquanto uma manutenção essencial foi adiada. O orçamento deve permitir corrigir a rota sem esconder problemas. Crie níveis de decisão proporcionais à maturidade: em operação simples, uma lista categorizada e uma revisão periódica podem bastar. Se usar IA para classificar gastos, confira amostras e mantenha a aprovação humana.",
+  "activity": "Em até 30–60 minutos, consolide os gastos recorrentes e previstos em categorias, finalidade, responsável e prioridade. Registre o previsto, o realizado quando disponível, a diferença e a explicação. Escolha apenas uma ou duas ações de controle reversíveis, como cancelar uso comprovadamente desnecessário ou exigir justificativa antes de novo compromisso. Produto observável: orçamento operacional enxuto, com responsáveis e regra de revisão.",
+  "book_prompt": "Monte no Book um orçamento operacional de uma página para um ciclo definido pelo negócio: categorize gastos recorrentes, variáveis, discricionários e compromissos assumidos; informe finalidade, responsável, prioridade, previsto e realizado quando disponível. Explique as principais diferenças e selecione no máximo duas ações de controle reversíveis, com regra de revisão. Registre perguntas para confirmar obrigações com documentos ou orientação profissional, sem presumir regra específica.",
+  "quiz": {
+    "question": "O que diferencia um orçamento operacional útil de uma lista fixa de cortes?",
+    "options": [
+      "Relacionar gastos a finalidade, responsável, prioridade e comparação entre previsto e realizado.",
+      "Cortar todos os gastos variáveis, independentemente do efeito na operação.",
+      "Registrar apenas o total mensal, sem explicar diferenças.",
+      "Delegar a classificação à IA e aceitar suas categorias sem conferência."
+    ],
+    "answer_index": 0,
+    "explanation": "O orçamento orienta recursos e corrige a rota. Finalidade, responsabilidade e análise das variações ajudam a proteger o que sustenta a operação."
+  },
+  "course_id": "curso-06",
+  "course_title": "Finanças, Caixa e Rentabilidade"
+}
