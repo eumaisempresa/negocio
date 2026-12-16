@@ -104,7 +104,7 @@ class CurriculumTests(unittest.TestCase):
         self.assertIn("href=\"#volume\"", index)
         self.assertIn("https://www.eumaisempresa.com.br", index)
         for front in ("empreender", "negocio", "gestor", "vida", "missao"):
-            self.assertIn(f"https://eumaisempresa.github.io/{front}/", index)
+            self.assertIn(f"https://trilhas.eumaisempresa.com.br/{front}/", index)
         self.assertIn("Responsável pela formação: Bruno Vieira", index)
         self.assertIn("CRA-ES 28692", index)
         self.assertNotIn("EU+ Empresa ·", index)
