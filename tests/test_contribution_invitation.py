@@ -23,13 +23,11 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn('if (courseProgress(course).assessment)', self.app)
         self.assertIn('panel.appendChild(invitation)', self.app)
 
-    def test_prepared_certificate_includes_printable_learning_record_and_actions(self):
-        self.assertIn('certificate-learning', self.app)
-        self.assertIn('learning.appendChild(preparedInvitation)', self.app)
-        self.assertIn("preparedInvitation.classList.remove('no-print')", self.app)
-        self.assertIn("preparedInvitation.classList.remove('hidden')", self.app)
-        self.assertIn('.certificate-learning .contribution-actions .button{display:inline-flex!important}', self.css)
-        self.assertIn('break-before:page', self.css)
+    def test_certificate_requires_consent_and_backend_validation(self):
+        self.assertIn('Li e concordo com', self.app)
+        self.assertIn("consent.checked", self.app)
+        self.assertIn('serviço de validação precisa ser ativado', self.app)
+        self.assertNotIn('window.print()', self.app[self.app.index('function renderCertificate'):self.app.index('function renderVolume')])
 
     def test_contribution_and_sharing_have_equal_visual_weight(self):
         self.assertIn("actionButton('Contribuição voluntária', 'button button-primary'", self.app)

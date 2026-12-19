@@ -1,4 +1,4 @@
-/* EU+ Access UI — código temporário obrigatório; cadastro e salvamento opcionais. */
+/* EU+ Access UI — conteúdo aberto; cadastro/sincronização opcionais quando backend estiver ativo. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -150,10 +150,10 @@
     var doc = root.ownerDocument, panel = doc.createElement('section');
     panel.className = 'euplus-sync-panel euplus-access-panel'; panel.setAttribute('aria-labelledby', 'euplus-sync-title');
     panel.innerHTML = '<div class="euplus-sync-head"><div><p class="euplus-eyebrow">EU+ · acesso à trilha</p><h2 id="euplus-sync-title"></h2></div><span class="euplus-account-badge" data-badge hidden></span></div>' +
-      '<p class="euplus-lead">Formação aberta, sem cobrança. O certificado não exige pagamento. Para acessar, confirme seu e-mail com um código de uso único.</p>' +
-      '<p class="euplus-help">O código expira em 10 minutos e é de uso único. Se não chegar, confira o spam/lixo eletrônico e solicite outro após 60 segundos; o novo substitui o anterior.</p>' +
-      '<p class="euplus-notice">O passe vale 60 dias a partir da primeira validação. Se perder a sessão enquanto estiver ativo, solicite e valide novo código para recuperar o acesso sem alterar o vencimento; depois de vencido, validar outro código inicia novo passe. Sem cadastro, Books, respostas, textos e progresso ficam somente nesta sessão; não enviamos novidades.</p>' +
-      '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> salve seu progresso, Books, respostas e textos na conta para retomar depois. Você também pode escolher, separadamente, receber novidades e novos materiais por e-mail.</p>' +
+      '<p class="euplus-lead">Formação aberta, sem cobrança e sem código de e-mail. O conteúdo está disponível diretamente.</p>' +
+      '<p class="euplus-help">Não há código de acesso nem passe de 60 dias nesta trilha.</p>' +
+      '<p class="euplus-notice">Você pode estudar sem cadastro. O andamento fica apenas neste navegador nesta cópia; não há backend ativo comprovado para sincronizar ou expurgar dados.</p>' +
+      '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> será disponibilizado para salvar progresso, Books, respostas e textos somente quando a integração de backend estiver ativa e testada. Você também pode escolher, separadamente, receber novidades e novos materiais por e-mail.</p>' +
       '<div data-access-flow><form data-send><label>E-mail para receber o código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="euplus-primary">Solicitar código</button></form>' +
       '<div class="euplus-form-actions" data-entry-choices><button type="button" class="euplus-secondary" data-action="use-existing-code">Já tenho um código</button><button type="button" class="euplus-secondary" data-action="existing-account">Já tenho cadastro? Entrar</button></div>' +
       '<form data-verify hidden><p class="euplus-help" data-verify-intro>Digite o e-mail usado no pedido e o código de 6 dígitos que você recebeu.</p><label>E-mail do código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Código recebido<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><div class="euplus-form-actions"><button type="submit" class="euplus-primary" data-verify-submit>Validar e liberar acesso</button><button type="button" class="euplus-secondary" data-action="resend-guest-code">Solicitar outro código</button><button type="button" class="euplus-secondary" data-action="request-account-code">Solicitar código de login</button><button type="button" class="euplus-secondary" data-action="back-to-access">Voltar</button></div></form></div>' +
@@ -163,6 +163,13 @@
       '<div data-account hidden><strong data-account-label></strong><label class="euplus-consent-check"><input type="checkbox" data-news><span>Autorizo receber novidades por e-mail (opcional).</span></label><button type="button" class="euplus-secondary" data-action="save-news">Salvar preferência</button><button type="button" class="euplus-secondary" data-action="logout">Sair da conta</button></div>' +
       '<div class="euplus-conflict" hidden><strong>Há versões diferentes do andamento.</strong><p>Nenhuma foi sobrescrita; escolha qual manter.</p><button type="button" class="euplus-secondary" data-action="keep-local">Manter este dispositivo</button><button type="button" class="euplus-secondary" data-action="keep-remote">Usar a conta</button></div><div class="euplus-status" data-status role="status" aria-live="polite"></div>';
     root.appendChild(panel);
+    panel.querySelector('[data-access-flow]').hidden = true;
+    panel.querySelector('[data-options]').hidden = false;
+    panel.querySelector('[data-access-summary]').textContent = 'Conteúdo aberto diretamente. Cadastro e sincronização não estão disponíveis nesta cópia porque o backend não está ativo e validado.';
+    panel.querySelector('[data-action=temporary]').hidden = true;
+    panel.querySelector('[data-action=register]').hidden = true;
+    panel.querySelector('[data-action=resume]').hidden = true;
+    panel.querySelector('[data-options] .euplus-form-actions').insertAdjacentHTML('afterbegin', '<p class="euplus-notice">Estude sem conta. Não afirmamos que progresso ou trabalhos são salvos remotamente.</p>');
     panel.querySelector('#euplus-sync-title').textContent = text(o.title || 'Acesso e andamento opcional', 120);
     var sendForm = panel.querySelector('[data-send]'), verifyForm = panel.querySelector('[data-verify]'), registerForm = panel.querySelector('[data-register]'), optionsBox = panel.querySelector('[data-options]'), temporaryReentry = panel.querySelector('[data-temporary-reentry]'), flow = panel.querySelector('[data-access-flow]'), accountBox = panel.querySelector('[data-account]'), status = panel.querySelector('[data-status]'), conflictBox = panel.querySelector('.euplus-conflict'), emailInput = sendForm.elements.email, accessToken = '', verifiedEmail = '', temporaryMode = false, registerOriginTemporary = false;
     var entryChoices = panel.querySelector('[data-entry-choices]'), verifyEmailInput = verifyForm.elements.email, resumeIntent = false;

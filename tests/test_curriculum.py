@@ -99,8 +99,9 @@ class CurriculumTests(unittest.TestCase):
         self.assertIn("module.quiz.options", app)
         self.assertIn("final_assessment.rubric", app)
         self.assertIn("window.print()", app)
-        self.assertIn("print.classList.add('hidden')", app)
-        self.assertIn("savedCertificate?.prepared", app)
+        self.assertIn("Li e concordo com", app)
+        self.assertIn("serviço de validação precisa ser ativado", app)
+        self.assertNotIn("savedCertificate?.prepared", app)
         self.assertIn("href=\"#volume\"", index)
         self.assertIn("https://www.eumaisempresa.com.br", index)
         for front in ("empreender", "negocio", "gestor", "vida", "missao"):
@@ -114,7 +115,8 @@ class CurriculumTests(unittest.TestCase):
         self.assertIn("ASSESSMENT_MIN_CHARS = 150", progress)
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)
         self.assertIn("euplus.negocio.progress.v1", app)
-        self.assertIn("Certificado de Formação em Negócios", app)
+        self.assertIn("Solicitação de certificado", app)
+        self.assertIn("nome completo impresso", app)
         self.assertNotIn("google.script.run", app)
         self.assertNotIn("EMPREENDER", app)
 

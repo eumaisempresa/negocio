@@ -6,7 +6,7 @@ Portal responsivo da trilha de gestão, produtividade, estratégia e otimizaçã
 
 Cada curso contém sete microaulas, atividades aplicadas, quizzes de quatro alternativas com explicações e um Book progressivo preenchível. Ao fim de cada curso, uma mini-prova aplicada propõe uma entrega concreta e autoavaliação por três critérios. O portal reúne os dez Books em um volume final que pode ser impresso ou salvo em PDF.
 
-O progresso é salvo localmente neste navegador. Para evitar mistura com EU+ Empreender, usa uma chave própria (`euplus.negocio.progress.v1`). A faixa superior permite baixar um backup JSON ou apagar os dados locais. Não há cadastro nem sincronização com servidor nesta versão. O certificado individual fica disponível somente após aprovação dos sete quizzes, registro de conteúdo nas sete atividades do Book e conclusão da mini-prova; é gerado localmente para registro pessoal.
+O conteúdo abre diretamente, sem código de e-mail e sem passe de 60 dias, inclusive em rotas diretas. O progresso é salvo apenas localmente neste navegador, usando uma chave própria (`euplus.negocio.progress.v1`); não há backend ativo e validado nesta cópia para cadastro, sincronização ou expurgo. A faixa superior permite baixar um backup JSON ou apagar os dados locais. Cadastro é opcional e só poderá afirmar salvamento remoto quando a integração for ativada e testada. Atualizações têm opt-in separado. O certificado exige cadastro, nome completo e consentimento explícito desmarcado por padrão, mas a emissão, impressão e exportação permanecem bloqueadas até que o serviço real de validação crie o registro permanente com nome, curso, data, código e status; a consulta pública deve mascarar o nome.
 
 ## Abrir localmente
 
