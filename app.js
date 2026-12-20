@@ -19,7 +19,7 @@
 
   function persist(message) {
     if (typeof recordCompletionDates === 'function') recordCompletionDates();
-    saveStatus.textContent = message || 'Andamento atualizado apenas neste navegador. O cadastro e a sincronização estão indisponíveis nesta cópia.';
+    saveStatus.textContent = message || 'Andamento atualizado neste navegador. Não há salvamento em conta confirmado.';
     dispatchLearningChange('persist');
   }
 
@@ -350,7 +350,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica apenas neste navegador nesta cópia; não há backend ativo para sincronizar cadastro ou progresso. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador; o salvamento em conta não está confirmado. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -499,7 +499,7 @@
   function renderBook(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
-    heading.append(el('p', 'eyebrow', `EU+ NEGÓCIO · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Nesta cópia, as respostas ficam apenas neste navegador; não há backend ativo para salvar em conta. Você pode imprimir ou salvar o Book em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ NEGÓCIO · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam neste navegador; o salvamento em conta não está confirmado. Você pode imprimir ou salvar o Book em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -641,7 +641,7 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `O registro permanente contém somente nome completo impresso, curso, data, código de verificação e status. Ele exige validação por serviço ativo; esta cópia não emite registros locais.`));
+    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `O registro permanente contém somente nome completo impresso, curso, data, código de verificação e status. Ele exige validação por serviço ativo; esta versão não emite registros locais.`));
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 registros do Book com pelo menos ${MIN_BOOK_CHARS} caracteres.`), el('p', '', `Mini-prova escrita: ${progress.assessment ? 'concluída' : 'pendente'}.`));
     const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos de aprendizagem concluídos. A emissão permanece bloqueada até a ativação e validação do serviço de certificados.' : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova.');
@@ -665,7 +665,7 @@
         if (!consent.checked) { certStatus.textContent = 'Marque o consentimento explícito antes de emitir, imprimir ou exportar.'; consent.focus(); return; }
         certStatus.textContent = 'Emissão bloqueada: o serviço de validação precisa ser ativado para criar um registro permanente.';
       });
-      form.append(label, input, el('p', 'field-help', 'O cadastro é necessário para solicitar certificado, mas não está disponível nesta cópia porque não há backend de validação ativo.'), consentLabel, el('p', 'field-help', 'Retenção prevista para dados não permanentes: 180 dias após a última atividade. Este site não confirma expurgo ativo sem backend.'), el('div', 'actions-row no-print'));
+      form.append(label, input, el('p', 'field-help', 'O cadastro é necessário para solicitar certificado, mas não está disponível porque o serviço de validação está inativo.'), consentLabel, el('p', 'field-help', 'Retenção prevista para dados não permanentes: 180 dias após a última atividade. Este site não confirma expurgo automático.'), el('div', 'actions-row no-print'));
       form.querySelector('.actions-row').appendChild(show); form.appendChild(certStatus); wrap.appendChild(form);
     }
     const nav = el('div', 'actions-row no-print');
@@ -769,7 +769,7 @@
   function updateAccountControls() {
     exportButton.hidden = false;
     clearButton.hidden = false;
-    saveStatus.textContent = 'Conteúdo aberto. Andamento local neste navegador; cadastro e sincronização indisponíveis nesta cópia.';
+    saveStatus.textContent = 'Conteúdo aberto. Andamento neste navegador; não há salvamento em conta confirmado.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Negócio', state: getLearningState() }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -800,7 +800,7 @@
     document.querySelectorAll('.print-value-source').forEach((field) => field.classList.remove('print-value-source'));
   });
   window.addEventListener('hashchange', () => {
-    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível apenas nesta sessão.';
+    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível neste dispositivo durante o acesso.';
     render();
   });
   let curriculumLoading = false;
@@ -874,8 +874,8 @@
     // Render again after committing the new mode so logout/expiration cannot leave
     // a previously visible Book (or any other learning screen) in the main area.
     render();
-    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro recebido, mas a sincronização não está disponível nesta cópia.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto; andamento apenas neste navegador.';
+    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro recebido; o salvamento em conta ainda não foi confirmado.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto; andamento neste navegador.';
     loadCurriculum();
   });
   updateAccountControls();
