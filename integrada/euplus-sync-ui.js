@@ -152,7 +152,7 @@
     panel.innerHTML = '<div class="euplus-sync-head"><div><p class="euplus-eyebrow">EU+ · acesso à trilha</p><h2 id="euplus-sync-title"></h2></div><span class="euplus-account-badge" data-badge hidden></span></div>' +
       '<p class="euplus-lead">Formação aberta, sem cobrança e sem código de e-mail. O conteúdo está disponível diretamente.</p>' +
       '<p class="euplus-help">Não há código de acesso nem passe de 60 dias nesta trilha.</p>' +
-      '<p class="euplus-notice">Você pode estudar sem cadastro. O andamento fica neste navegador; não há salvamento em conta nem expurgo automático confirmado.</p>' +
+      '<p class="euplus-notice">Você pode estudar sem cadastro. O andamento fica neste navegador e pode ser perdido ao recarregar ou fechar este navegador; não há salvamento em conta nem expurgo automático confirmado.</p>' +
       '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> poderá salvar progresso, Books, respostas e textos somente quando o salvamento em conta estiver disponível e confirmado. Você também pode escolher, separadamente, receber novidades e novos materiais por e-mail.</p>' +
       '<div data-access-flow><form data-send><label>E-mail para receber o código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="euplus-primary">Solicitar código</button></form>' +
       '<div class="euplus-form-actions" data-entry-choices><button type="button" class="euplus-secondary" data-action="use-existing-code">Já tenho um código</button><button type="button" class="euplus-secondary" data-action="existing-account">Já tenho cadastro? Entrar</button></div>' +
@@ -165,11 +165,11 @@
     root.appendChild(panel);
     panel.querySelector('[data-access-flow]').hidden = true;
     panel.querySelector('[data-options]').hidden = false;
-    panel.querySelector('[data-access-summary]').textContent = 'Conteúdo aberto diretamente. O andamento fica neste navegador; não há salvamento em conta confirmado.';
+    panel.querySelector('[data-access-summary]').textContent = 'Conteúdo aberto diretamente. O andamento fica neste navegador e pode ser perdido ao recarregar ou fechar este navegador; não há salvamento em conta confirmado.';
     panel.querySelector('[data-action=temporary]').hidden = true;
     panel.querySelector('[data-action=register]').hidden = true;
     panel.querySelector('[data-action=resume]').hidden = true;
-    panel.querySelector('[data-options] .euplus-form-actions').insertAdjacentHTML('afterbegin', '<p class="euplus-notice">Estude sem conta. Não afirmamos que progresso ou trabalhos são salvos remotamente.</p>');
+    panel.querySelector('[data-options] .euplus-form-actions').insertAdjacentHTML('afterbegin', '<p class="euplus-notice">Estude sem conta. O progresso ou os trabalhos podem ser perdidos ao recarregar ou fechar este navegador; não afirmamos que são salvos remotamente.</p>');
     panel.querySelector('#euplus-sync-title').textContent = text(o.title || 'Acesso e andamento opcional', 120);
     var sendForm = panel.querySelector('[data-send]'), verifyForm = panel.querySelector('[data-verify]'), registerForm = panel.querySelector('[data-register]'), optionsBox = panel.querySelector('[data-options]'), temporaryReentry = panel.querySelector('[data-temporary-reentry]'), flow = panel.querySelector('[data-access-flow]'), accountBox = panel.querySelector('[data-account]'), status = panel.querySelector('[data-status]'), conflictBox = panel.querySelector('.euplus-conflict'), emailInput = sendForm.elements.email, accessToken = '', verifiedEmail = '', temporaryMode = false, registerOriginTemporary = false;
     var entryChoices = panel.querySelector('[data-entry-choices]'), verifyEmailInput = verifyForm.elements.email, resumeIntent = false;

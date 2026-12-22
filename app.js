@@ -19,7 +19,7 @@
 
   function persist(message) {
     if (typeof recordCompletionDates === 'function') recordCompletionDates();
-    saveStatus.textContent = message || 'Andamento atualizado neste navegador. Não há salvamento em conta confirmado.';
+    saveStatus.textContent = message || 'Andamento atualizado neste navegador; ele pode ser perdido ao recarregar ou fechar este navegador. Não há salvamento em conta confirmado.';
     dispatchLearningChange('persist');
   }
 
@@ -350,7 +350,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador; o salvamento em conta não está confirmado. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador e pode ser perdida ao recarregar ou fechar este navegador; o salvamento em conta não está confirmado. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -809,7 +809,7 @@
   function updateAccountControls() {
     exportButton.hidden = false;
     clearButton.hidden = false;
-    saveStatus.textContent = 'Conteúdo aberto. Andamento neste navegador; não há salvamento em conta confirmado.';
+    saveStatus.textContent = 'Conteúdo aberto. O andamento fica neste navegador e pode ser perdido ao recarregar ou fechar este navegador; não há salvamento em conta confirmado.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Negócio', state: getLearningState() }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -915,7 +915,7 @@
     // a previously visible Book (or any other learning screen) in the main area.
     render();
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro recebido; o salvamento em conta ainda não foi confirmado.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto; andamento neste navegador.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto; o andamento fica neste navegador e pode ser perdido ao recarregar ou fechar este navegador. Não há salvamento em conta confirmado.';
     loadCurriculum();
   });
   updateAccountControls();
