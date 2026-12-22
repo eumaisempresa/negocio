@@ -302,7 +302,7 @@
     });
     wrap.appendChild(list);
     const assessment = el('section', 'assessment-card');
-    assessment.append(el('p', 'eyebrow', 'FECHAMENTO DO CURSO'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A mini-prova integra os aprendizados ao negócio em operação: registre uma entrega concreta e faça uma autoavaliação pelos critérios apresentados.'));
+    assessment.append(el('p', 'eyebrow', 'FECHAMENTO DO CURSO'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A mini-prova integra os aprendizados ao negócio em operação: registre uma entrega concreta e atribua uma nota de 0 a 10 para cada um dos três critérios. A aprovação exige pelo menos 21 de 30 pontos.'));
     assessment.appendChild(link(progress.assessment ? 'Revisar mini-prova' : 'Fazer mini-prova aplicada →', `#prova/${course.course_id}`, 'button button-secondary'));
     wrap.appendChild(assessment);
     page.appendChild(wrap);
@@ -564,7 +564,7 @@
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card');
-    panel.append(el('p', 'eyebrow', 'APLIQUE AO NEGÓCIO'), el('h2', '', 'Prepare uma entrega pequena e concreta'), el('p', '', 'Use seu negócio em operação ou um caso real que esteja estudando. A mini-prova é uma atividade de aprendizagem e autoavaliação, não uma nota externa.'));
+    panel.append(el('p', 'eyebrow', 'APLIQUE AO NEGÓCIO'), el('h2', '', 'Prepare uma entrega pequena e concreta'), el('p', '', 'Use seu negócio em operação ou um caso real que esteja estudando. A mini-prova é uma atividade de aprendizagem: atribua notas de 0 a 10 aos três critérios, somando até 30 pontos; a aprovação começa em 21.'));
     const saved = state.assessments[course.course_id] || {};
     const status = el('p', 'status-line');
     status.setAttribute('role', 'status');
@@ -849,7 +849,7 @@
     return courses.map((course) => ({
       course_id: course.course_id,
       modules: (Array.isArray(course.modules) ? course.modules : []).map((module) => ({ number: module.number, leadership_profile_tool: module.leadership_profile_tool === true })),
-      final_assessment: { rubric: Array.isArray(course.final_assessment && course.final_assessment.rubric) ? course.final_assessment.rubric.map(() => true) : [] }
+      final_assessment: { rubric: Array.isArray(course.final_assessment && course.final_assessment.rubric) ? course.final_assessment.rubric.map((criterion) => criterion && typeof criterion === 'object' ? { ...criterion } : criterion) : [] }
     }));
   }
   function normalizeLegacyState(legacy) {

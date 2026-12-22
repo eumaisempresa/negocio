@@ -42,6 +42,13 @@ async function makeDom() {
     await new Promise((resolve) => setTimeout(resolve, 5));
   }
   assert.ok(window.document.querySelector('select[id^="assessment-score-"]'), 'currículo local carregado');
+  const bridgeCourse = window.EUPlusFrontStagingBridge.getCourses().find((course) => course.course_id === COURSE_ID);
+  assert.deepEqual(bridgeCourse.final_assessment.rubric, [
+    'Evidências e distinções: registra fatos com fonte ou data, separa hipóteses de conclusões e explicita lacunas, limitações e perguntas pendentes.',
+    'Integração diagnóstica: conecta fluxo, interfaces, indicadores, escutas e dependências a uma hipótese de gargalo plausível, indicando um teste de confirmação de baixo risco.',
+    'Decisão aplicável: apresenta backlog ordenado por impacto, esforço, risco e evidência, com responsável, próximo passo e revisão definidos para a continuidade da operação.',
+  ]);
+  assert.equal(bridgeCourse.final_assessment.rubric.some((criterion) => criterion === true), false);
   return dom;
 }
 
