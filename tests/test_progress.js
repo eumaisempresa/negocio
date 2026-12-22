@@ -4,6 +4,7 @@ const {
   BOOK_MIN_CHARS,
   ASSESSMENT_MIN_CHARS,
   ASSESSMENT_JUSTIFICATION_MIN_CHARS,
+  calculateRubricScore,
   shuffleOptionOrder,
   shuffleQuizOptions,
   isValidOptionOrder,
@@ -23,7 +24,7 @@ function fullState() {
     assessments: { 'curso-01': {
       text: 'x'.repeat(ASSESSMENT_MIN_CHARS),
       justification: 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS),
-      rubric: { '0': true, '1': true, '2': true },
+      rubricScores: [10, 10, 10],
       completed: true,
     } },
   };
@@ -31,7 +32,11 @@ function fullState() {
 
 test('certificado só é liberado após sete testes, sete Books e mini-prova escrita completa', () => {
   const result = courseProgress(course, fullState());
-  assert.deepEqual(result, { modules: 7, books: 7, total: 7, assessment: true, complete: true });
+  assert.equal(result.modules, 7);
+  assert.equal(result.books, 7);
+  assert.equal(result.assessment, true);
+  assert.equal(result.complete, true);
+  assert.equal(result.assessmentScore.scorePercent, 100);
 });
 
 test('resposta do Book abaixo do mínimo impede conclusão sem apagar o texto', () => {
@@ -43,7 +48,7 @@ test('resposta do Book abaixo do mínimo impede conclusão sem apagar o texto', 
   assert.equal(state.books['curso-01']['4'].length, BOOK_MIN_CHARS - 1);
 });
 
-test('mini-prova abaixo do mínimo impede conclusão mesmo com critérios marcados', () => {
+test('mini-prova com entrega abaixo do mínimo impede conclusão mesmo com notas máximas', () => {
   const state = fullState();
   state.assessments['curso-01'].text = 'x'.repeat(ASSESSMENT_MIN_CHARS - 1);
   assert.equal(courseProgress(course, state).assessment, false);
@@ -69,10 +74,54 @@ test('um teste pendente impede a conclusão', () => {
   assert.equal(courseProgress(course, state).complete, false);
 });
 
-test('rubrica incompleta impede a mini-prova concluída', () => {
+test('notas abaixo de 70% impedem mini-prova e certificado', () => {
   const state = fullState();
-  state.assessments['curso-01'].rubric['1'] = false;
+  state.assessments['curso-01'].rubricScores = [7, 7, 6];
   assert.equal(courseProgress(course, state).assessment, false);
+  assert.equal(courseProgress(course, state).assessmentScore.scorePercent, 67);
+  assert.equal(courseProgress(course, state).complete, false);
+});
+
+test('pontuação parcial aprova a partir de 70% sem exigir nota máxima em cada critério', () => {
+  const result = calculateRubricScore([8, 7, 7]);
+  assert.equal(result.rawScore, 22);
+  assert.equal(result.maxScore, 30);
+  assert.equal(result.scorePercent, 73);
+  assert.equal(result.passed, true);
+});
+
+test('exatamente 70% aprova: 21 de 30 pontos', () => {
+  const result = calculateRubricScore([7, 7, 7]);
+  assert.equal(result.rawScore, 21);
+  assert.equal(result.scorePercent, 70);
+  assert.equal(result.passed, true);
+});
+
+test('20 de 30 pontos fica abaixo de 70% e reprova', () => {
+  const result = calculateRubricScore([6, 7, 7]);
+  assert.equal(result.rawScore, 20);
+  assert.equal(result.scorePercent, 67);
+  assert.equal(result.passed, false);
+});
+
+test('validação rejeita nota ausente, texto, fracionária e fora do intervalo', () => {
+  assert.equal(calculateRubricScore([7, 7]), null);
+  assert.equal(calculateRubricScore([7, '7', 7]), null);
+  assert.equal(calculateRubricScore([7, 7.5, 7]), null);
+  assert.equal(calculateRubricScore([-1, 10, 10]), null);
+  assert.equal(calculateRubricScore([11, 10, 10]), null);
+});
+
+test('registro legado é preservado, mas não comprova elegibilidade por nota', () => {
+  const state = fullState();
+  delete state.assessments['curso-01'].rubricScores;
+  state.assessments['curso-01'].rubric = { '0': true, '1': true, '2': true };
+  const result = courseProgress(course, state);
+  assert.equal(result.assessment, false);
+  assert.equal(result.complete, false);
+  assert.deepEqual(result.assessmentScore, { legacy: true, passed: false, numeric: false });
+  assert.deepEqual(state.assessments['curso-01'].rubric, { '0': true, '1': true, '2': true });
+  assert.equal(Object.hasOwn(state.assessments['curso-01'], 'rubricScores'), false);
 });
 
 test('dados antigos são preservados, mas não contam sem evidência mínima', () => {
@@ -98,4 +147,35 @@ test('embaralhamento mantém cada alternativa associada ao seu índice original'
     { text: 'D', originalIndex: 3 },
     { text: 'A', originalIndex: 0 },
   ]);
+});
+
+test('extremos válidos 0/30 reprova e 30/30 aprova sem arredondamento indevido', () => {
+  const zero = calculateRubricScore([0, 0, 0]);
+  assert.deepEqual(zero, {
+    rubricScores: [0, 0, 0], rawScore: 0, maxScore: 30,
+    scorePercent: 0, passScore: 70, passed: false,
+  });
+  const maximum = calculateRubricScore([10, 10, 10]);
+  assert.equal(maximum.rawScore, 30);
+  assert.equal(maximum.scorePercent, 100);
+  assert.equal(maximum.passed, true);
+});
+
+test('notas inválidas não são aceitas nem alteram o estado salvo', () => {
+  const state = fullState();
+  const before = JSON.stringify(state);
+  for (const scores of [[7, 7], [7, 7, 7, 7], [7, '7', 7], [7, 7.5, 7], [-1, 7, 7], [11, 7, 7], [7, null, 7], [true, 7, 7], [NaN, 7, 7]]) {
+    assert.equal(calculateRubricScore(scores), null, `rejeita ${JSON.stringify(scores)}`);
+  }
+  assert.equal(JSON.stringify(state), before);
+});
+
+test('pontuação nova não apaga campos de progresso existentes', () => {
+  const state = fullState();
+  state.books['curso-01']['1'] = 'TESTE rascunho preservado';
+  state.journey = { 'curso-01': 'TESTE próximo passo' };
+  const result = courseProgress(course, state);
+  assert.equal(result.assessment, true);
+  assert.equal(state.books['curso-01']['1'], 'TESTE rascunho preservado');
+  assert.equal(state.journey['curso-01'], 'TESTE próximo passo');
 });

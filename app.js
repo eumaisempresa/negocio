@@ -571,9 +571,9 @@
     let finish;
     const updateDraft = (field, value) => {
       const assessment = ensureObject(state, 'assessments');
-      assessment[course.course_id] = { ...assessment[course.course_id], [field]: value, completed: false };
+      assessment[course.course_id] = { ...assessment[course.course_id], [field]: value, completed: false, remoteValidated: false };
       persist();
-      status.textContent = 'Mini-prova alterada. Revise a entrega, a justificativa e os critérios antes de concluir novamente.';
+      status.textContent = 'Mini-prova alterada. Revise a entrega, a justificativa e as notas antes de concluir novamente.';
       if (finish) finish.textContent = 'Concluir mini-prova';
     };
     panel.appendChild(textAreaField('Sua entrega', saved.text || '', 'Descreva o artefato, a decisão, o teste ou o plano que produziu. Inclua contexto suficiente para você retomar depois.', (value) => {
@@ -583,42 +583,76 @@
       updateDraft('justification', value);
     }, `assessment-justification-${course.course_id}`, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS));
     panel.appendChild(el('h3', '', 'Revise sua entrega'));
-    panel.appendChild(el('p', '', 'Marque os critérios que sua entrega atende. Você pode voltar, editar e revisar a mini-prova.'));
+    panel.appendChild(el('p', '', 'Dê uma nota inteira de 0 a 10 em cada critério. A soma máxima é 30 pontos; a aprovação começa em 70% (21 de 30). Você pode voltar, editar e revisar a mini-prova.'));
     const rubric = el('div', 'rubric');
+    const hasNumericScores = Array.isArray(saved.rubricScores);
+    const hasLegacyCompletion = !hasNumericScores
+      && course.final_assessment.rubric.length > 0
+      && course.final_assessment.rubric.every((_, index) => saved.rubric?.[String(index)] === true);
+    const savedScores = hasNumericScores ? saved.rubricScores : [];
+    const scoreInputs = [];
     course.final_assessment.rubric.forEach((criterion, index) => {
-      const label = el('label', '');
-      const input = document.createElement('input');
-      input.type = 'checkbox';
-      input.checked = Boolean(saved.rubric?.[String(index)]);
+      const label = el('label', 'rubric-score');
+      const title = typeof criterion === 'string' ? criterion : String(criterion?.criterion || criterion?.title || `Critério ${index + 1}`);
+      const description = typeof criterion === 'string' ? '' : String(criterion?.description || '');
+      const copy = el('span', 'rubric-score-copy');
+      copy.append(el('strong', '', title));
+      if (description) copy.appendChild(el('span', '', description));
+      const input = document.createElement('select');
+      input.id = `assessment-score-${course.course_id}-${index}`;
+      input.setAttribute('aria-label', `Nota de 0 a 10 — ${title}`);
+      const placeholder = el('option', '', 'Selecione uma nota');
+      placeholder.value = '';
+      placeholder.disabled = true;
+      placeholder.selected = !Number.isSafeInteger(savedScores[index]);
+      input.appendChild(placeholder);
+      for (let value = EUPlusProgress.RUBRIC_SCORE_MIN; value <= EUPlusProgress.RUBRIC_SCORE_MAX; value += 1) {
+        const option = el('option', '', String(value));
+        option.value = String(value);
+        option.selected = savedScores[index] === value;
+        input.appendChild(option);
+      }
       input.addEventListener('change', () => {
         const assessment = ensureObject(state, 'assessments');
-        if (!assessment[course.course_id]) assessment[course.course_id] = { text: '', rubric: {}, completed: false };
-        if (!assessment[course.course_id].rubric) assessment[course.course_id].rubric = {};
-        assessment[course.course_id].rubric[String(index)] = input.checked;
+        if (!assessment[course.course_id]) assessment[course.course_id] = { text: '', rubricScores: [], completed: false };
+        assessment[course.course_id].rubricScores = scoreInputs.map((field) => field.value === '' ? null : Number(field.value));
         assessment[course.course_id].completed = false;
+        assessment[course.course_id].remoteValidated = false;
         persist();
-        status.textContent = 'Critérios alterados. Revise a entrega e conclua a mini-prova novamente.';
+        const currentScore = EUPlusProgress.calculateRubricScore(assessment[course.course_id].rubricScores, course.final_assessment.rubric.length);
+        status.textContent = currentScore
+          ? `${currentScore.scorePercent}% (${currentScore.rawScore}/${currentScore.maxScore}); ${currentScore.passed ? 'atingiu' : 'ainda não atingiu'} o mínimo de ${currentScore.passScore}%.`
+          : 'Atribua uma nota de 0 a 10 para cada critério. A mini-prova ainda não foi concluída.';
         if (finish) finish.textContent = 'Concluir mini-prova';
       });
-      label.append(input, el('span', '', criterion));
+      scoreInputs.push(input);
+      label.append(copy, input);
       rubric.appendChild(label);
     });
     panel.appendChild(rubric);
     const assessmentComplete = courseProgress(course).assessment;
-    status.textContent = assessmentComplete
-      ? 'Mini-prova concluída com entrega, justificativa e critérios registrados.'
-      : `Para concluir, escreva uma entrega com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres, uma justificativa com ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres e marque os critérios atendidos.`;
-    finish = actionButton(assessmentComplete ? 'Atualizar conclusão' : 'Concluir mini-prova', 'button button-primary', () => {
+    const currentScore = EUPlusProgress.calculateRubricScore(savedScores, course.final_assessment.rubric.length);
+    status.textContent = hasLegacyCompletion
+      ? 'Seu registro anterior foi preservado, mas não tinha nota numérica. Para a elegibilidade atual, atribua notas de 0 a 10 aos três critérios e conclua a mini-prova.'
+      : assessmentComplete
+        ? `Mini-prova aprovada com ${saved.scorePercent ?? currentScore?.scorePercent}% nesta sessão. A aprovação exige pelo menos 70%.`
+        : currentScore && !currentScore.passed
+        ? `Pontuação atual: ${currentScore.scorePercent}% (${currentScore.rawScore}/${currentScore.maxScore}), abaixo do mínimo de 70%. Revise e envie novamente.`
+        : `Para concluir, escreva uma entrega com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres, uma justificativa com ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres e atribua nota a todos os três critérios.`;
+    finish = actionButton(assessmentComplete ? 'Atualizar mini-prova' : 'Concluir mini-prova', 'button button-primary', () => {
       const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
       const justification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
-      const checks = Array.from(rubric.querySelectorAll('input[type="checkbox"]'));
       if (!EUPlusProgress.hasMinimumText(text, MIN_ASSESSMENT_CHARS)) { status.textContent = `Escreva uma entrega própria com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres.`; panel.querySelector(`#assessment-${course.course_id}`).focus(); return; }
       if (!EUPlusProgress.hasMinimumText(justification, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS)) { status.textContent = `Escreva uma justificativa própria com pelo menos ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres.`; panel.querySelector(`#assessment-justification-${course.course_id}`).focus(); return; }
-      if (checks.some((input) => !input.checked)) { status.textContent = 'Revise os critérios e marque os que sua entrega atende antes de concluir.'; return; }
+      const rubricScores = scoreInputs.map((input) => input.value === '' ? null : Number(input.value));
+      const scoreResult = EUPlusProgress.calculateRubricScore(rubricScores, course.final_assessment.rubric.length);
+      if (!scoreResult) { status.textContent = 'Atribua uma nota inteira de 0 a 10 para cada critério antes de enviar.'; scoreInputs.find((input) => input.value === '')?.focus(); return; }
       const assessment = ensureObject(state, 'assessments');
-      assessment[course.course_id] = { ...assessment[course.course_id], text, justification, completed: true };
-      persist('Mini-prova concluída e salva neste navegador.');
-      status.textContent = 'Mini-prova concluída com evidência escrita. Para liberar o certificado, aprove os sete testes e registre pelo menos 80 caracteres em cada atividade do Book.';
+      assessment[course.course_id] = { ...assessment[course.course_id], text, justification, rubricScores: scoreResult.rubricScores, rawScore: scoreResult.rawScore, maxScore: scoreResult.maxScore, scorePercent: scoreResult.scorePercent, passScore: scoreResult.passScore, completed: scoreResult.passed, remoteValidated: false };
+      persist(scoreResult.passed ? 'Mini-prova aprovada nesta sessão.' : `Mini-prova registrada nesta sessão com ${scoreResult.scorePercent}%; abaixo do mínimo de 70%.`);
+      status.textContent = scoreResult.passed
+        ? `Resultado local: ${scoreResult.scorePercent}%. Nenhuma aprovação remota foi confirmada.`
+        : `Resultado local: ${scoreResult.scorePercent}%, abaixo do mínimo de 70%. Revise e reenvie.`;
       renderAssessment(course);
     });
     panel.append(status, finish);

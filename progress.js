@@ -8,9 +8,39 @@
   const BOOK_MIN_CHARS = 80;
   const ASSESSMENT_MIN_CHARS = 150;
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80;
+  const RUBRIC_SCORE_MIN = 0;
+  const RUBRIC_SCORE_MAX = 10;
+  const RUBRIC_PASS_SCORE_PERCENT = 70;
+  const RUBRIC_CRITERION_COUNT = 3;
 
   function hasMinimumText(value, minimum) {
     return typeof value === 'string' && value.trim().length >= minimum;
+  }
+
+  function calculateRubricScore(scores, criterionCount = RUBRIC_CRITERION_COUNT) {
+    if (!Array.isArray(scores) || scores.length !== criterionCount
+      || scores.some((score) => typeof score !== 'number' || !Number.isSafeInteger(score) || score < RUBRIC_SCORE_MIN || score > RUBRIC_SCORE_MAX)) return null;
+    const rawScore = scores.reduce((total, score) => total + score, 0);
+    const maxScore = scores.length * RUBRIC_SCORE_MAX;
+    const scorePercent = Math.round(rawScore * 100 / maxScore);
+    return {
+      rubricScores: scores.slice(),
+      rawScore,
+      maxScore,
+      scorePercent,
+      passScore: RUBRIC_PASS_SCORE_PERCENT,
+      passed: rawScore * 100 >= RUBRIC_PASS_SCORE_PERCENT * maxScore,
+    };
+  }
+
+  function assessmentRubricResult(savedAssessment, criterionCount) {
+    if (Array.isArray(savedAssessment.rubricScores)) return calculateRubricScore(savedAssessment.rubricScores, criterionCount);
+    // Preserva o registro legado sem presumir pontuação ou elegibilidade atual.
+    const legacyMarks = savedAssessment.rubric;
+    if (criterionCount > 0 && legacyMarks && Array.from({ length: criterionCount }, (_, index) => legacyMarks[String(index)]).every((mark) => mark === true)) {
+      return { legacy: true, passed: false, numeric: false };
+    }
+    return null;
   }
 
   function shuffleOptionOrder(length, random = Math.random) {
@@ -41,16 +71,17 @@
     const completedBooks = modules.filter((module) => hasMinimumText(bookAnswers[String(module.number)], BOOK_MIN_CHARS)).length;
     const savedAssessment = state.assessments?.[courseId] || {};
     const criteria = Array.isArray(course.final_assessment?.rubric) ? course.final_assessment.rubric : [];
-    const rubricComplete = criteria.length > 0 && criteria.every((_, index) => savedAssessment.rubric?.[String(index)] === true);
+    const rubricResult = assessmentRubricResult(savedAssessment, criteria.length);
     const assessment = savedAssessment.completed === true
       && hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)
       && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS)
-      && rubricComplete;
+      && rubricResult !== null && rubricResult.passed === true;
     return {
       modules: passedModules,
       books: completedBooks,
       total: modules.length,
       assessment,
+      assessmentScore: rubricResult,
       complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length && assessment,
     };
   }
@@ -59,9 +90,14 @@
     BOOK_MIN_CHARS,
     ASSESSMENT_MIN_CHARS,
     ASSESSMENT_JUSTIFICATION_MIN_CHARS,
+    RUBRIC_SCORE_MIN,
+    RUBRIC_SCORE_MAX,
+    RUBRIC_PASS_SCORE_PERCENT,
+    RUBRIC_CRITERION_COUNT,
     MIN_BOOK_CHARS: BOOK_MIN_CHARS,
     MIN_ASSESSMENT_CHARS: ASSESSMENT_MIN_CHARS,
     hasMinimumText,
+    calculateRubricScore,
     shuffleOptionOrder,
     isValidOptionOrder,
     shuffleQuizOptions,

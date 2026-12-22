@@ -11,8 +11,14 @@
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
   function hasMinimumText(value, minimum) { return typeof value === 'string' && value.trim().length >= minimum; }
-  function courseProgress(course, state) {
+  function negocioRubricComplete(savedAssessment) {
+    const scores = savedAssessment.rubricScores;
+    return Array.isArray(scores) && scores.length === 3 && scores.every((score) => Number.isInteger(score) && score >= 0 && score <= 10)
+      && scores.reduce((total, score) => total + score, 0) >= 21;
+  }
+  function courseProgress(course, state, frontId) {
     const safeCourse = object(course); const safeState = object(state);
+    const front = String(frontId || '').trim().toLowerCase();
     const modules = Array.isArray(safeCourse.modules) ? safeCourse.modules : [];
     const courseId = safeCourse.course_id;
     const moduleState = safeState.modules && safeState.modules[courseId] || {};
@@ -22,8 +28,9 @@
     const completedBooks = modules.filter((m) => hasMinimumText(books[String(m.number)], BOOK_MIN_CHARS)).length;
     const criteria = Array.isArray(safeCourse.final_assessment && safeCourse.final_assessment.rubric) ? safeCourse.final_assessment.rubric : [];
     const rubricComplete = criteria.length > 0 && criteria.every((_, i) => savedAssessment.rubric && savedAssessment.rubric[String(i)] === true);
+    const assessmentRubricComplete = front === 'negocio' ? negocioRubricComplete(savedAssessment) : rubricComplete;
     const assessment = savedAssessment.completed === true && hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)
-      && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS) && rubricComplete;
+      && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS) && assessmentRubricComplete;
     const profileModules = modules.filter((m) => m && m.leadership_profile_tool);
     const profileTools = profileModules.filter((m) => moduleState[String(m.number)] && moduleState[String(m.number)].profile_complete === true).length;
     return {
@@ -53,7 +60,7 @@
       if (moduleComplete) markers.modulos[number] = { concluido: true };
       if (bookComplete) markers.books[number] = { concluido: true };
     });
-    const progress = courseProgress(safeCourse, safeState);
+    const progress = courseProgress(safeCourse, safeState, front);
     if (progress.assessment) markers.avaliacoes['mini-prova'] = { concluida: true };
     if (front === 'gestor' && courseId === 'curso-06' && progress.profileTools === progress.profileToolsTotal) markers.gestorProfileComplete = true;
     return {
