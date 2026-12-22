@@ -139,3 +139,9 @@
 .rubric-score-copy { display: grid; gap: .25rem; }
 .rubric-score select { min-height: 2.5rem; }
 @media (max-width: 640px) { .rubric-score { grid-template-columns: 1fr; } }
+/* Mobile: mantém a navegação do cabeçalho dentro da largura disponível. */
+@media (max-width: 600px) {
+  .topbar { height: auto; min-height: 76px; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
+  .main-nav { flex: 1 1 100%; max-width: 100%; justify-content: flex-end; flex-wrap: wrap; gap: .25rem; }
+  .main-nav a { padding: .4rem .55rem; font-size: .82rem; }
+}
