@@ -809,7 +809,7 @@
   function updateAccountControls() {
     exportButton.hidden = false;
     clearButton.hidden = false;
-    saveStatus.textContent = 'Conteúdo aberto. O andamento fica neste navegador e pode ser perdido ao recarregar ou fechar este navegador; não há salvamento em conta confirmado.';
+    saveStatus.textContent = 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Negócio', state: getLearningState() }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -915,7 +915,7 @@
     // a previously visible Book (or any other learning screen) in the main area.
     render();
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro recebido; o salvamento em conta ainda não foi confirmado.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto; o andamento fica neste navegador e pode ser perdido ao recarregar ou fechar este navegador. Não há salvamento em conta confirmado.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.';
     loadCurriculum();
   });
   updateAccountControls();
