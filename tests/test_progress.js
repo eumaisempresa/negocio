@@ -30,7 +30,7 @@ function fullState() {
   };
 }
 
-test('certificado só é liberado após sete testes, sete Books e mini-prova escrita completa', () => {
+test('certificado é elegível com avaliação final aprovada, mesmo antes dos itens opcionais', () => {
   const result = courseProgress(course, fullState());
   assert.equal(result.modules, 7);
   assert.equal(result.books, 7);
@@ -39,12 +39,12 @@ test('certificado só é liberado após sete testes, sete Books e mini-prova esc
   assert.equal(result.assessmentScore.scorePercent, 100);
 });
 
-test('resposta do Book abaixo do mínimo impede conclusão sem apagar o texto', () => {
+test('resposta do Book abaixo do mínimo não impede conclusão e preserva o texto', () => {
   const state = fullState();
   state.books['curso-01']['4'] = 'x'.repeat(BOOK_MIN_CHARS - 1);
   const result = courseProgress(course, state);
   assert.equal(result.books, 6);
-  assert.equal(result.complete, false);
+  assert.equal(result.complete, true);
   assert.equal(state.books['curso-01']['4'].length, BOOK_MIN_CHARS - 1);
 });
 
@@ -68,10 +68,10 @@ test('entrega e justificativa escritas com tamanho mínimo permitem conclusão',
   assert.equal(courseProgress(course, state).complete, true);
 });
 
-test('um teste pendente impede a conclusão', () => {
+test('um teste pendente não impede a conclusão', () => {
   const state = fullState();
   state.modules['curso-01']['7'].passed = false;
-  assert.equal(courseProgress(course, state).complete, false);
+  assert.equal(courseProgress(course, state).complete, true);
 });
 
 test('notas abaixo de 70% impedem mini-prova e certificado', () => {

@@ -36,8 +36,10 @@
     return {
       modules: passedModules, books: completedBooks, total: modules.length, assessment,
       profileTools, profileToolsTotal: profileModules.length,
-      complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length
-        && profileTools === profileModules.length && assessment
+      complete: modules.length > 0 && (front === 'negocio'
+        ? assessment
+        : passedModules === modules.length && completedBooks === modules.length
+          && profileTools === profileModules.length && assessment)
     };
   }
   function deriveCourseMarkers(course, state, frontId) {

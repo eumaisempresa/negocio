@@ -82,7 +82,10 @@
       total: modules.length,
       assessment,
       assessmentScore: rubricResult,
-      complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length && assessment,
+      // Cursos são abertos: quizzes e Books acompanham o estudo, mas não
+      // bloqueiam o certificado. A única exigência acadêmica é a avaliação
+      // final aprovada com pelo menos 70%.
+      complete: modules.length > 0 && assessment,
     };
   }
 

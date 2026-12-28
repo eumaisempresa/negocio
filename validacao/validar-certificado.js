@@ -30,24 +30,28 @@
     if (parts.length === 2 && !parts.every(function (part) { return /^[^*\s]\*{3}$/.test(part); })) return '';
     return source;
   }
-  function canonical(response, requestedSerial) {
+  function defensiveFirstName(value) {
+    var source = string(value, 60);
+    return /^[\p{L}][\p{L}'-]{0,59}$/u.test(source) ? source : '';
+  }
+  function defensiveDate(value) {
+    var source = string(value, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(source)) return '';
+    var parsed = new Date(source + 'T00:00:00Z');
+    return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== source ? '' : source;
+  }
+  function canonical(response) {
     var source = unwrap(response);
     if (!source || source.valid !== true) return null;
-    if (typeof source.verificationCode !== 'string' || source.verificationCode !== requestedSerial) return null;
-    var result = {
-      printedName: defensivePrintedName(source.printedName),
-      verificationCode: source.verificationCode,
-      course: string(source.course, 240),
-      date: string(source.date, 80),
-      status: string(source.status, 80)
-    };
-    return result.printedName && result.verificationCode && result.course && result.date && result.status ? result : null;
+    var firstName = defensiveFirstName(source.firstName);
+    var date = defensiveDate(source.date);
+    return firstName && date ? { firstName: firstName, date: date } : null;
   }
   function showResult(certificate) {
     resultBox.replaceChildren();
     var heading = document.createElement('h2');
     var details = document.createElement('dl');
-    var pairs = [['Nome mascarado', certificate.printedName], ['Código de verificação', certificate.verificationCode], ['Curso', certificate.course], ['Data', certificate.date], ['Status', certificate.status]];
+    var pairs = [['Primeiro nome', certificate.firstName], ['Data', certificate.date]];
     heading.textContent = 'Registro ativo encontrado';
     pairs.forEach(function (pair) { var term = document.createElement('dt'); var value = document.createElement('dd'); term.textContent = pair[0]; value.textContent = pair[1]; details.append(term, value); });
     var explanation = document.createElement('p');
@@ -66,7 +70,7 @@
     if (!/^[A-Z0-9-]{12,80}$/.test(serial)) { failClosed(); status.textContent = 'O formato do código deve ter entre 12 e 80 caracteres alfanuméricos, hífens incluídos.'; return; }
     button.disabled = true; resultBox.hidden = true; status.textContent = 'Consultando o registro…';
     try {
-      var certificate = canonical(await transport.request('mfValidateCourseCertificate', { serial: serial }), serial);
+      var certificate = canonical(await transport.request('mfValidateCourseCertificate', { serial: serial }));
       if (!certificate) { failClosed(); return; }
       showResult(certificate); status.textContent = 'Consulta concluída.';
     } catch (error) { failClosed(); status.textContent = 'Não foi possível consultar agora. Tente novamente mais tarde.'; }

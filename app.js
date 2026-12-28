@@ -240,7 +240,7 @@
     const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
     const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
     overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
-    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso inclui uma mini-prova aplicada. A emissão de certificados está bloqueada até que o serviço de validação seja ativado e testado.'));
+    summary.append(overviewTop, progressBar(percent, 'Progresso opcional dos testes de módulo'), el('p', 'progress-label', 'Cursos abertos: quizzes, Books e atividades são opcionais. O certificado depende apenas da avaliação final aprovada; a emissão permanece indisponível enquanto a integração não estiver ativa.'));
     page.appendChild(summary);
 
     const content = el('div', 'content-wrap');
@@ -254,7 +254,7 @@
       top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
       card.append(top, el('h3', '', course.title), el('p', '', course.summary));
       const mini = el('div', 'progress-mini');
-      const activityStatus = progress.complete ? 'Atividades concluídas. O certificado ainda não está disponível para emissão.' : `${progress.books}/7 atividades do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`;
+      const activityStatus = progress.complete ? 'Avaliação final aprovada. Quizzes, Book e atividades são opcionais.' : `${progress.books}/7 atividades do Book · avaliação final ${progress.assessment ? 'aprovada' : 'pendente'}`;
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
       card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
       grid.appendChild(card);
@@ -288,7 +288,7 @@
     const wrap = el('div', 'content-wrap narrow');
     const percent = Math.round(progress.modules / progress.total * 100);
     const summary = el('section', 'panel');
-    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · ${progress.books} de 7 atividades do Book preenchidas · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`));
+    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso opcional em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · ${progress.books} de 7 atividades do Book preenchidas · avaliação final ${progress.assessment ? 'aprovada' : 'pendente'}; somente a avaliação final conta para o certificado.`));
     wrap.appendChild(summary);
     wrap.appendChild(sectionHeading('SETE PASSOS', 'Escolha um módulo e aplique ao negócio', 'Leia a microaula, experimente a atividade e responda ao teste. Suas anotações ficam no Book deste curso.'));
     const list = el('div', 'module-list');
@@ -303,7 +303,7 @@
     });
     wrap.appendChild(list);
     const assessment = el('section', 'assessment-card');
-    assessment.append(el('p', 'eyebrow', 'FECHAMENTO DO CURSO'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A mini-prova integra os aprendizados ao negócio em operação: registre uma entrega concreta e atribua uma nota de 0 a 10 para cada um dos três critérios. A aprovação exige pelo menos 21 de 30 pontos.'));
+    assessment.append(el('p', 'eyebrow', 'AVALIAÇÃO FINAL'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A avaliação final é a única exigência para elegibilidade ao certificado: registre uma entrega concreta e atribua uma nota de 0 a 10 para cada um dos três critérios. A aprovação exige pelo menos 21 de 30 pontos (70%). Quizzes, Book e atividades são opcionais.'));
     assessment.appendChild(link(progress.assessment ? 'Revisar mini-prova' : 'Fazer mini-prova aplicada →', `#prova/${course.course_id}`, 'button button-secondary'));
     wrap.appendChild(assessment);
     page.appendChild(wrap);
@@ -383,7 +383,7 @@
     const legend = el('legend', '', module.quiz.question);
     fieldset.appendChild(legend);
     const saved = moduleState(course.course_id, module.number);
-    const pendingNotice = el('p', 'status-line pending-test-notice', 'Teste do módulo pendente. Você pode avançar sem concluí-lo; os testes dos módulos são exigidos apenas para elegibilidade ao certificado.');
+    const pendingNotice = el('p', 'status-line pending-test-notice', 'Teste do módulo pendente. Você pode avançar sem concluí-lo; quizzes, Book e atividades não são exigências do certificado.');
     pendingNotice.setAttribute('role', 'note');
     pendingNotice.hidden = saved.passed === true;
     const hasPriorAnswer = saved.selected !== undefined && saved.selected !== null;
@@ -682,32 +682,39 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `O registro permanente contém somente nome completo impresso, curso, data, código de verificação e status. Ele exige validação por serviço ativo; esta versão não emite registros locais.`));
+    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `Cursos são abertos. A elegibilidade depende somente da avaliação final aprovada com pelo menos 70%; quizzes, Book e atividades são opcionais. O cadastro, a emissão e a validação pública exigem a integração real, atualmente desligada; esta versão não emite registros locais.`));
     const req = el('section', 'panel');
-    req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 registros do Book com pelo menos ${MIN_BOOK_CHARS} caracteres.`), el('p', '', `Mini-prova escrita: ${progress.assessment ? 'concluída' : 'pendente'}.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos de aprendizagem concluídos. A emissão permanece bloqueada até a ativação e validação do serviço de certificados.' : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova.');
+    req.append(el('h2', '', 'Requisito do certificado'), el('p', '', `Avaliação final: ${progress.assessment ? 'aprovada (70% ou mais).' : 'pendente ou abaixo de 70%.'}`), el('p', '', `${progress.modules} de 7 quizzes e ${progress.books} de 7 registros do Book acompanhados opcionalmente; eles não bloqueiam o certificado.`));
+    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Avaliação final aprovada. A emissão permanece indisponível porque cadastro e serviço de certificados ainda não estão ativos.' : 'Conclua a avaliação final e alcance pelo menos 70%; quizzes, Book e atividades não são exigências.');
     req.appendChild(status);
     wrap.append(heading, req);
     if (progress.complete) {
       const form = el('section', 'panel no-print');
-      const label = el('label', 'field-label', 'Nome completo impresso');
+      const label = el('label', 'field-label', 'nome completo impresso');
       label.htmlFor = `certificate-name-${course.course_id}`;
       const input = el('input', 'text-input');
       input.id = label.htmlFor; input.type = 'text'; input.autocomplete = 'name';
       input.value = state.certificates[course.course_id]?.name || '';
       const consentLabel = el('label', 'euplus-consent-check');
       const consent = document.createElement('input'); consent.type = 'checkbox'; consent.checked = false; consent.id = `certificate-consent-${course.course_id}`;
-      const consentText = el('span', '', 'Li e concordo com o registro permanente dos dados mínimos do certificado e com a consulta pública com o nome mascarado.');
+      const consentText = el('span', '', 'Li e concordo com o cadastro e o registro permanente dos dados mínimos do certificado (consentimento de emissão).');
       consentLabel.append(consent, consentText);
-      const certStatus = el('p', 'status-line', 'A emissão, impressão e exportação estão bloqueadas: o serviço de validação precisa ser ativado.');
+      const publicConsentLabel = el('label', 'euplus-consent-check');
+      const publicConsent = document.createElement('input'); publicConsent.type = 'checkbox'; publicConsent.checked = false; publicConsent.id = `certificate-public-consent-${course.course_id}`;
+      publicConsentLabel.append(publicConsent, el('span', '', 'Consentimento público separado (opcional): autorizo revelar somente meu primeiro nome e a data quando a integração real estiver ativa.'));
+      const progressConsentLabel = el('label', 'euplus-consent-check');
+      const progressConsent = document.createElement('input'); progressConsent.type = 'checkbox'; progressConsent.checked = false; progressConsent.id = `certificate-progress-consent-${course.course_id}`;
+      progressConsentLabel.append(progressConsent, el('span', '', 'Compartilhamento de progresso: opcional e separado; não é necessário para estudar ou obter o certificado.'));
+      const certStatus = el('p', 'status-line', 'Indisponível: o serviço de validação precisa ser ativado; cadastro, emissão, consulta pública e revogação remota dependem da integração V19, que permanece desligada.');
       const show = actionButton('Solicitar emissão', 'button button-primary', () => {
         const name = input.value.trim();
         if (name.split(/\s+/).filter(Boolean).length < 2) { certStatus.textContent = 'Informe o nome completo para solicitar o certificado.'; input.focus(); return; }
-        if (!consent.checked) { certStatus.textContent = 'Marque o consentimento explícito antes de emitir, imprimir ou exportar.'; consent.focus(); return; }
-        certStatus.textContent = 'Emissão bloqueada: o serviço de validação precisa ser ativado para criar um registro permanente.';
+        if (!consent.checked) { certStatus.textContent = 'Marque o consentimento de emissão explícito antes de solicitar o cadastro.'; consent.focus(); return; }
+        if (!publicConsent.checked) { certStatus.textContent = 'O consentimento público é separado e opcional; sem ele, nada será revelado publicamente.'; }
+        else certStatus.textContent = 'Solicitação indisponível: a integração V19 precisa ser ativada para criar ou publicar um registro.';
       });
-      form.append(label, input, el('p', 'field-help', 'O cadastro é necessário para solicitar certificado, mas não está disponível porque o serviço de validação está inativo.'), consentLabel, el('p', 'field-help', 'Retenção prevista para dados não permanentes: 180 dias após a última atividade. Este site não confirma expurgo automático.'), el('div', 'actions-row no-print'));
-      form.querySelector('.actions-row').appendChild(show); form.appendChild(certStatus); wrap.appendChild(form);
+      form.append(label, input, el('p', 'field-help', 'Cadastro necessário para solicitar o certificado; indisponível enquanto a integração estiver desligada.'), consentLabel, publicConsentLabel, progressConsentLabel, el('p', 'field-help', 'Sem consentimento público separado, nenhuma consulta deve revelar dados. A revogação remota só estará disponível quando a integração real for ativada.'), el('div', 'actions-row no-print'));
+      form.querySelector('.actions-row').append(show); form.appendChild(certStatus); wrap.appendChild(form);
     }
     const nav = el('div', 'actions-row no-print');
     nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha', '#trilha'));
