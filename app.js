@@ -684,11 +684,11 @@
     const heading = el('div', 'no-print');
     heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `Cursos são abertos. A elegibilidade depende somente da avaliação final aprovada com pelo menos 70%; quizzes, Book e atividades são opcionais. A emissão e a validação pública permanecem bloqueadas até que o serviço de certificados seja confirmado; esta versão não emite registros locais.`));
     const req = el('section', 'panel');
-    req.append(el('h2', '', 'Requisito do certificado'), el('p', '', `Avaliação final: ${progress.assessment ? 'aprovada (70% ou mais).' : 'pendente ou abaixo de 70%.'}`), el('p', '', `${progress.modules} de 7 quizzes e ${progress.books} de 7 registros do Book acompanhados opcionalmente; eles não bloqueiam o certificado.`));
-      const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Avaliação final aprovada. A emissão permanece indisponível porque o serviço de certificados ainda não foi confirmado.' : 'Conclua a avaliação final e alcance pelo menos 70%; quizzes, Book e atividades não são exigências.');
+    req.append(el('h2', '', 'Requisito do certificado'), el('p', '', 'O backend verifica a avaliação final e exige resultado de pelo menos 70%; o resultado local é apenas informativo.'), el('p', '', `${progress.modules} de 7 quizzes e ${progress.books} de 7 registros do Book acompanhados opcionalmente; eles não bloqueiam o certificado.`));
+      const status = el('p', 'feedback', 'A emissão só estará disponível quando o serviço de certificados estiver explicitamente ativado.');
     req.appendChild(status);
     wrap.append(heading, req);
-    if (progress.complete) {
+    {
       const form = el('section', 'panel no-print');
       const label = el('label', 'field-label', 'nome completo impresso');
       label.htmlFor = `certificate-name-${course.course_id}`;
@@ -705,15 +705,18 @@
       const progressConsentLabel = el('label', 'euplus-consent-check');
       const progressConsent = document.createElement('input'); progressConsent.type = 'checkbox'; progressConsent.checked = false; progressConsent.id = `certificate-progress-consent-${course.course_id}`;
       progressConsentLabel.append(progressConsent, el('span', '', 'Compartilhamento de progresso: opcional e separado; não é necessário para estudar ou obter o certificado.'));
-      const certStatus = el('p', 'status-line', 'Indisponível: o serviço de validação precisa ser ativado; cadastro, emissão, consulta pública e revogação remota dependem da integração V19, que permanece desligada.');
+      const certificateEnabled = typeof EUPlusMF_CERTIFICATE_ENABLED !== 'undefined' && EUPlusMF_CERTIFICATE_ENABLED === true;
+      const certStatus = el('p', 'status-line', certificateEnabled ? 'Serviço ativo: o backend verificará cadastro, consentimento e avaliação final antes de emitir.' : 'Indisponível: o serviço de validação precisa ser ativado; o serviço de certificados permanece desativado nesta versão.');
       const show = actionButton('Solicitar emissão', 'button button-primary', () => {
         const name = input.value.trim();
         if (name.split(/\s+/).filter(Boolean).length < 2) { certStatus.textContent = 'Informe o nome completo para solicitar o certificado.'; input.focus(); return; }
         if (!consent.checked) { certStatus.textContent = 'Marque o consentimento de emissão explícito antes de solicitar o cadastro.'; consent.focus(); return; }
+        if (!certificateEnabled) { certStatus.textContent = 'Solicitação indisponível: o serviço de certificados permanece desativado.'; return; }
         if (!publicConsent.checked) { certStatus.textContent = 'O consentimento público é separado e opcional; sem ele, nada será revelado publicamente.'; }
-        else certStatus.textContent = 'Solicitação indisponível: a integração V19 precisa ser ativada para criar ou publicar um registro.';
+        else certStatus.textContent = 'A solicitação será enviada somente após cadastro e sessão autenticada.';
       });
-      form.append(label, input, el('p', 'field-help', 'Cadastro e consentimento de emissão são necessários para solicitar o certificado; a emissão permanece bloqueada até que o serviço de certificados seja confirmado.'), consentLabel, publicConsentLabel, progressConsentLabel, el('p', 'field-help', 'Sem consentimento público separado, nenhuma consulta deve revelar dados. A revogação remota só estará disponível quando o serviço real for confirmado.'), el('div', 'actions-row no-print'));
+      show.disabled = !certificateEnabled;
+      form.append(label, input, el('p', 'field-help', 'Cadastro, sessão autenticada e consentimento de emissão são necessários; a avaliação final é verificada pelo backend. Books, quizzes, atividades e progresso não são enviados nem exigidos.'), consentLabel, publicConsentLabel, progressConsentLabel, el('p', 'field-help', 'Sem consentimento público separado, nenhuma consulta deve revelar dados. A revogação remota só estará disponível quando o serviço real for confirmado.'), el('div', 'actions-row no-print'));
       form.querySelector('.actions-row').append(show); form.appendChild(certStatus); wrap.appendChild(form);
     }
     const nav = el('div', 'actions-row no-print');
