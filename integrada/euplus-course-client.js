@@ -315,10 +315,8 @@
     function requestEmailCode(email) { const clean = cleanString(email, 254).toLowerCase(); if (!clean) return Promise.reject(new Error('Informe seu e-mail.')); return transport.request(API_ROUTE_BY_METHOD.requestEmailCode, { email: clean }); }
     function confirmEmailCode(email, code) { const clean = cleanString(email, 254).toLowerCase(), c = cleanString(code, 12).replace(/\s/g, ''); if (!clean || !/^\d{6}$/.test(c)) return Promise.reject(new Error('Informe o e-mail e o código de 6 dígitos.')); const generation = sessionGeneration; return transport.request(API_ROUTE_BY_METHOD.confirmEmailCode, { email: clean, code: c }).then((result) => rememberAccount(result, generation)); }
     function load() { const generation = sessionGeneration; return call('mfLoad', { sessionToken }).then((result) => rememberAccount(result, generation)); }
-    function saveProfile(profile, preferences) {
-      const clean = whitelistProfile(profile);
-      if (!clean.firstName || !clean.currentRole || !clean.desiredRole) throw new Error('firstName, currentRole e desiredRole são obrigatórios; email e whatsapp são opcionais.');
-      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent: true });
+    function saveProfile(profile, consent) {
+      return Promise.reject(new Error('saveProfile legado indisponível: o perfil é enviado no cadastro; não há RPC de edição de perfil contratado.'));
     }
     function setConsentPreferences(saveProgressConsent, newNewsConsent) {
       if (saveProgressConsent !== true && saveProgressConsent !== false) return Promise.reject(new Error('Escolha explicitamente se deseja salvar o andamento.'));

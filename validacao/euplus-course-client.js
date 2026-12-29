@@ -13,9 +13,7 @@
   const PROGRESS_KEYS = ['modules', 'books', 'miniProva'];
   const DELETE_CONFIRMATION = 'APAGAR MULTIFRENTE';
   const ACTIONS = new Set([
-    'mfCreateAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
-    'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfSaveCourseProgress',
-    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfIssueCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfValidateCourseCertificate'
   ]);
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
@@ -248,25 +246,28 @@
     function requestEmailCode(email) { return call('mfRequestEmailCode', { email: cleanString(email, 254), sessionToken }); }
     function confirmEmailCode(email, code) { const generation = sessionGeneration; return call('mfConfirmEmailCode', { email: cleanString(email, 254), code: cleanString(code, 12), sessionToken }).then((result) => rememberAccount(result, generation)); }
     function load() { const generation = sessionGeneration; return call('mfLoad', { sessionToken }).then((result) => rememberAccount(result, generation)); }
-    function saveProfile(profile) {
+    function saveProfile(profile, consent) {
+      if (consent !== true) return Promise.reject(new Error('Consentimento explícito para salvar o perfil necessário.'));
       const clean = whitelistProfile(profile);
       if (!clean.email || !clean.firstName || !clean.currentRole || !clean.desiredRole) throw new Error('firstName, currentRole, desiredRole e email são obrigatórios; whatsapp é opcional.');
       if (!accountState || accountState.emailVerified !== true || clean.email.toLowerCase() !== cleanString(accountState.email, 254).toLowerCase()) throw new Error('Confirme o e-mail da conta antes de salvar o perfil; ele deve coincidir com o e-mail verificado.');
-      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent: true });
+      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent });
     }
     function getProfile() { return call('mfGetStudentProfile', { sessionToken, frontId: settings.frontId }); }
-    function saveCourseProgress(courseId, progress) {
+    function saveCourseProgress(courseId, progress, consent) {
+      if (consent !== true) return Promise.reject(new Error('Consentimento explícito para salvar o progresso necessário.'));
       const base = coursePayload(courseId);
-      return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress), consent: true }));
+      return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress), consent }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
-    function issueCourseCertificate(courseId, derivedMarkers) {
+    function issueCourseCertificate(courseId, derivedMarkers, certificateConsent) {
+      if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
       const clean = whitelistProgress(derivedMarkers);
       if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão derivada localmente; não aceite um indicador livre.'));
       const expected = Object.keys(clean.modulos).length > 0 && Object.keys(clean.books).length === Object.keys(clean.modulos).length && clean.avaliacoes['mini-prova'] && clean.avaliacoes['mini-prova'].concluida === true;
       if (!expected) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão real de módulos, Books e mini-prova.'));
       if (settings.frontId === 'gestor' && courseId === 'curso-06' && clean.gestorProfileComplete !== true) return Promise.reject(new Error('Certificado Gestor curso-06 exige o perfil especial concluído.'));
-      return saveCourseProgress(courseId, clean).then(() => call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { consent: true, idempotencyKey: 'certificate-' + settings.frontId + '-' + cleanString(courseId, 120) })));
+      return saveCourseProgress(courseId, clean, true).then(() => call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { certificateConsent, idempotencyKey: 'certificate-' + settings.frontId + '-' + cleanString(courseId, 120) })));
     }
     function validateCourseCertificate(serial) { return call('mfValidateCourseCertificate', { serial: cleanString(serial, 120) }); }
     function deleteMultiFrontData(confirmation) {
@@ -278,7 +279,7 @@
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, createAccount, requestEmailCode, confirmEmailCode, load, saveProfile, getProfile, saveCourseProgress, getCourseProgress, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, validateCourseCertificate, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
   return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, whitelistProfile, whitelistProgress, createTransport, createClient };
 });
