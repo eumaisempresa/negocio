@@ -92,3 +92,92 @@ test('DOM público oferece cadastro/login sem gate e desmarca opt-ins por padrã
   mounted.destroy();
   dom.window.close();
 });
+
+
+test('integração DOM real isola contas, não condiciona estudo ao consentimento e recarrega conflito V22', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dom = new JSDOM('<!doctype html><main id="app" tabindex="-1"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button><section id="euplus-sync-root"></section><section id="euplus-legacy-recovery"></section>', { url: 'http://local.test/negocio/', runScripts: 'outside-only' });
+  const { window } = dom;
+  window.scrollTo = () => {};
+  window.HTMLElement.prototype.scrollIntoView = () => {};
+  window.fetch = () => new Promise(() => {});
+  window.EUPlusMF_STAGING_ENABLED = true;
+  window.EUPlusMF_BRIDGE_URL = 'https://bridge.test/exec';
+  window.EUPlusMF_BRIDGE_ORIGIN = 'https://bridge.test';
+  window.EUPlusMF_SITE_ORIGIN = 'http://local.test';
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'progress.js'), 'utf8'));
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-course-progress.js'), 'utf8'));
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8'));
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-course-client.js'), 'utf8'));
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-sync-ui.js'), 'utf8'));
+  const calls = [];
+  let account = 'a';
+  let conflictOnce = true;
+  const leaf = { length: 0, frames: [] };
+  const bridgeWindow = { length: 1, frames: [leaf] };
+  const host = window;
+  const originalCreate = window.document.createElement.bind(window.document);
+  window.document.createElement = function (tag) {
+    if (tag !== 'iframe') return originalCreate(tag);
+    const frame = originalCreate(tag);
+    Object.defineProperty(frame, 'contentWindow', { value: bridgeWindow });
+    return frame;
+  };
+  const appendChild = window.document.body.appendChild.bind(window.document.body);
+  window.document.body.appendChild = function (node) {
+    const result = appendChild(node);
+    if (node && node.tagName === 'IFRAME') queueMicrotask(() => window.dispatchEvent(new window.MessageEvent('message', { data: { channel: 'euplus-course-v1', type: 'ready' }, origin: 'https://bridge.test', source: leaf })));
+    return result;
+  };
+  const onMessage = (event) => {
+    const m = event.data;
+    if (!m || m.channel !== 'euplus-course-v1') return;
+    if (m.type === 'ready') return;
+  };
+  host.addEventListener('message', onMessage);
+  leaf.postMessage = (message, origin) => {
+    calls.push({ action: message.action, payload: message.payload, origin });
+    let result;
+    if (message.action === 'mfRegisterAccount') result = { signedIn: true, sessionToken: 'session-a', accountId: 'a', state: { email: message.payload.email, saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent } };
+    else if (message.action === 'mfSetConsentPreferences') result = { saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent };
+    else if (message.action === 'mfGetLearningState') result = { found: true, revision: 8, state: { modules: { remote: { passed: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} } };
+    else if (message.action === 'mfSaveLearningState' && conflictOnce) { conflictOnce = false; host.dispatchEvent(new window.MessageEvent('message', { data: { channel: 'euplus-course-v1', type: 'response', requestId: message.requestId, ok: false, error: { message: 'Conflito de revisão; recarregue o andamento.' } }, origin, source: leaf })); return; }
+    else result = { saved: true, revision: 9 };
+    host.dispatchEvent(new window.MessageEvent('message', { data: { channel: 'euplus-course-v1', type: 'response', requestId: message.requestId, ok: true, result }, origin, source: leaf }));
+  };
+  // Mount through the real adapter, with the real client and UI scripts.
+  const script = window.document.createElement('script');
+  script.dataset.frontId = 'negocio';
+  Object.defineProperty(window.document, 'currentScript', { configurable: true, value: script });
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'euplus-sync-adapter.js'), 'utf8'));
+  window.dispatchEvent(new window.MessageEvent('message', { data: { channel: 'euplus-course-v1', type: 'ready' }, origin: 'https://bridge.test', source: leaf }));
+  const root = window.document.getElementById('euplus-sync-root');
+  assert.ok(root.querySelector('[data-register]'));
+  const reg = root.querySelector('[data-register]');
+  for (const [name, value] of [['firstName', 'Ana'], ['currentRole', 'Analista'], ['desiredRole', 'Gestora'], ['email', 'ana@example.com'], ['code', '123456']]) reg.elements[name].value = value;
+  reg.elements.saveProgress.checked = false;
+  reg.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(window.EUPlusFrontStagingBridge.getMode(), 'account');
+  assert.match(window.document.getElementById('save-status').textContent, /cadastro recebido|não está sendo salvo|Cadastro ativo/i);
+  window.EUPlusFrontStagingBridge.replaceLearningState({ modules: { remote: { passed: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} });
+  const prefs = root.querySelector('[data-save-progress]');
+  prefs.checked = true;
+  root.querySelector('[data-action="save-preferences"]').click();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(calls.some((x) => x.action === 'mfSetConsentPreferences'), true);
+  assert.equal(calls.some((x) => x.action === 'mfSaveLearningState' && Object.prototype.hasOwnProperty.call(x.payload, 'consent')), false);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.match(root.textContent, /conflito de revisão|andamento seguro recarregado/i);
+  const beforeSwitch = window.EUPlusFrontStagingBridge.getLearningState();
+  assert.ok(beforeSwitch.modules && beforeSwitch.modules.remote);
+  window.dispatchEvent(new window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'negocio', identityKey: 'b' } }));
+  assert.equal(window.EUPlusFrontStagingBridge.getLearningState().modules.remote, undefined);
+  root.querySelector('[data-action="logout"]').click();
+  assert.equal(window.EUPlusFrontStagingBridge.getMode(), 'public');
+  assert.equal(JSON.stringify(window.EUPlusFrontStagingBridge.getLearningState().modules), '{}');
+  assert.equal(calls.every((x) => !Object.prototype.hasOwnProperty.call(x.payload || {}, 'consent')), true);
+  host.removeEventListener('message', onMessage);
+  // A ponte mockada usa uma janela filha sintética; o jsdom não consegue fechá-la.
+});
