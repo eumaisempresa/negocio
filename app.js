@@ -230,7 +230,7 @@
     const finishedCourses = courses.filter((course) => courseProgress(course).complete).length;
     const stat = el('aside', 'hero-stat');
     stat.setAttribute('aria-label', 'Resumo da jornada');
-    stat.append(el('strong', '', '10'), el('span', '', 'cursos para melhorar a gestão de negócios em operação'), el('small', '', `${finishedCourses} de 10 cursos com requisitos do certificado concluídos · ${totalPassed} de ${totalModules} testes aprovados`));
+    stat.append(el('strong', '', '10'), el('span', '', 'cursos para melhorar a gestão de negócios em operação'), el('small', '', `${finishedCourses} de 10 cursos com mini-prova de estudo aprovada · ${totalPassed} de ${totalModules} testes aprovados`));
     inner.append(heroCopy, stat);
     hero.appendChild(inner);
     page.appendChild(hero);
