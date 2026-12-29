@@ -22,10 +22,9 @@
   function isObject(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
   }
-  function hasExactKeys(value, expected) {
-    var actual = Object.keys(value).sort();
-    return actual.length === expected.length && actual.every(function (key, index) {
-      return key === expected[index];
+  function hasRequiredKeys(value, expected) {
+    return expected.every(function (key) {
+      return Object.prototype.hasOwnProperty.call(value, key);
     });
   }
   function validIsoDate(value) {
@@ -37,9 +36,12 @@
       date.getUTCDate() === parts[2];
   }
   function parsePublicResponse(raw) {
+    // A ponte pode encapsular o resultado em { ok, result }; somente o
+    // objeto interno do contrato público é considerado, sem propagar extras.
+    if (isObject(raw) && raw.ok === true && isObject(raw.result)) raw = raw.result;
     if (!isObject(raw) || typeof raw.valid !== 'boolean') return null;
-    if (raw.valid === false) return hasExactKeys(raw, ['valid']) ? { valid: false } : null;
-    if (!hasExactKeys(raw, ['date', 'firstName', 'valid'])) return null;
+    if (raw.valid === false) return hasRequiredKeys(raw, ['valid']) ? { valid: false } : null;
+    if (!hasRequiredKeys(raw, ['date', 'firstName', 'valid'])) return null;
     if (typeof raw.firstName !== 'string' || raw.firstName.trim() !== raw.firstName ||
         !/^[\p{L}][\p{L}'’-]{0,79}$/u.test(raw.firstName) || !validIsoDate(raw.date)) return null;
     return { valid: true, firstName: raw.firstName, date: raw.date };
@@ -83,7 +85,7 @@
     }
     var serial = String(serialInput.value || '').trim().toUpperCase();
     if (!/^[A-Z0-9-]{12,80}$/.test(serial)) {
-      status.textContent = 'Confira o código impresso no certificado e tente novamente.';
+      status.textContent = 'O código está em formato inválido. Confira o código impresso no certificado e tente novamente.';
       serialInput.focus();
       return;
     }
@@ -98,7 +100,7 @@
       showResult(certificate);
       status.textContent = 'Consulta concluída.';
     } catch (error) {
-      status.textContent = 'Não foi possível concluir a consulta agora. Tente novamente mais tarde.';
+      status.textContent = 'Não foi possível consultar agora. Tente novamente mais tarde.';
     } finally {
       button.disabled = false;
     }

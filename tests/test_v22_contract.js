@@ -82,8 +82,9 @@ test('estado V22 acima de 18.000 caracteres é bloqueado antes da ponte', async 
   assert.equal(calls.length, 0);
 });
 
-test('cadastro V22 exige consentimento de progresso e código de seis dígitos', async () => {
+test('cadastro V22 aceita false explícito e exige código de seis dígitos', async () => {
   const client = bridgeClient([]);
-  await assert.rejects(client.registerAccount('a@example.com', '123456', { firstName: 'A', currentRole: 'R', desiredRole: 'D', email: 'a@example.com' }, false, false), /Confirme/);
+  await client.registerAccount('a@example.com', '123456', { firstName: 'A', currentRole: 'R', desiredRole: 'D', email: 'a@example.com' }, false, false);
+  await assert.rejects(client.registerAccount('a@example.com', '123456', { firstName: 'A', currentRole: 'R', desiredRole: 'D', email: 'a@example.com' }, undefined, false), /Escolha explicitamente/);
   await assert.rejects(client.registerAccount('a@example.com', '12345', { firstName: 'A', currentRole: 'R', desiredRole: 'D', email: 'a@example.com' }, true, false), /6 dígitos/);
 });
