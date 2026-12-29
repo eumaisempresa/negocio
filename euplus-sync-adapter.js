@@ -1,4 +1,4 @@
-/* EU+ access adapter: código temporário obrigatório; cadastro opcional para salvar andamento. */
+/* EU+ access adapter: cadastro público opcional; sincronização somente com consentimento explícito. */
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
