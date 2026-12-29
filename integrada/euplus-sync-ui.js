@@ -171,7 +171,7 @@
     panel.querySelector('#euplus-sync-title').textContent = text(o.title || 'Acesso e andamento opcional', 120);
     var sendForm = panel.querySelector('[data-send]'), verifyForm = panel.querySelector('[data-verify]'), registerForm = panel.querySelector('[data-register]'), optionsBox = panel.querySelector('[data-options]'), temporaryReentry = panel.querySelector('[data-temporary-reentry]'), flow = panel.querySelector('[data-access-flow]'), accountBox = panel.querySelector('[data-account]'), status = panel.querySelector('[data-status]'), conflictBox = panel.querySelector('.euplus-conflict'), emailInput = sendForm.elements.email, accessToken = '', verifiedEmail = '', temporaryMode = false, registerOriginTemporary = false;
     var entryChoices = panel.querySelector('[data-entry-choices]'), verifyEmailInput = verifyForm.elements.email, resumeIntent = false;
-    var accessDeadline = 0, accessTimer = null, accessEpoch = 0, destroyed = false;
+    var accessDeadline = 0, accessTimer = null, accessEpoch = 0, destroyed = false, verifiedCode = '';
     var MAX_TIMEOUT = 2147483647;
     var activeWindow = (o.window && o.window.addEventListener) ? o.window : (doc && doc.defaultView && doc.defaultView.addEventListener ? doc.defaultView : (typeof window !== 'undefined' ? window : null));
     function say(message, error) { status.textContent = escapeText(message); status.className = 'euplus-status' + (error ? ' is-error' : ''); }
@@ -188,7 +188,7 @@
     function invalidateAccess(message) {
       if (destroyed) return;
       accessEpoch += 1; clearAccessTimer(); accessDeadline = 0;
-      accessToken = ''; verifiedEmail = ''; store.clear(); coordinator.optOut(); clearClientSession(client);
+      accessToken = ''; verifiedEmail = ''; verifiedCode = ''; store.clear(); coordinator.optOut(); clearClientSession(client);
       restoreAccessForm(); signalMode('locked', ''); say(message || 'Seu acesso expirou. Informe o e-mail para receber um novo código.');
     }
     function armAccessDeadline(expiresAt) {
@@ -276,7 +276,7 @@
       say('Validando o código…');
       var operationEpoch = accessEpoch;
       var confirm = confirmReceivedCode(client, email, code, resumeIntent);
-      confirm.then(function (r) { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; if (resumeIntent) { resumeIntent = false; activateAccount(r, false); return; } var result = obj(r); if (!result.accessToken) throw new Error('O servidor não retornou a chave temporária.'); accessToken = result.accessToken; store.write({ accessToken: accessToken, expiresAt: result.expiresAt || '' }); showOptions(result); resumeIntent = false; say('E-mail validado. Escolha como continuar.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Código não validado: ' + errorText(e), true); });
+      confirm.then(function (r) { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; if (resumeIntent) { resumeIntent = false; activateAccount(r, false); return; } var result = obj(r); if (!result.accessToken) throw new Error('O servidor não retornou a chave temporária.'); accessToken = result.accessToken; verifiedCode = code; store.write({ accessToken: accessToken, expiresAt: result.expiresAt || '' }); showOptions(result); resumeIntent = false; say('E-mail validado. Escolha como continuar.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Código não validado: ' + errorText(e), true); });
     });
     function openRegister(fromTemporary) { registerOriginTemporary = fromTemporary === true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = false; if (verifiedEmail) registerForm.elements.email.value = verifiedEmail; registerForm.elements.firstName.focus(); }
     function resumeAccount() { openVerifyForm(true, verifiedEmail || emailInput.value); say('Solicite um novo código de login para retomar sua conta.'); }
@@ -302,7 +302,7 @@
       if (!validProfile(profile)) return say('Preencha o nome e os dois cargos.', true);
       say('Criando seu cadastro…');
       var operationEpoch = accessEpoch;
-      client.registerAccount(accessToken, profile, true, registerForm.elements.materialsOptIn.checked).then(function (r) {
+      client.registerAccount(profile.email, verifiedCode, profile, true, registerForm.elements.materialsOptIn.checked).then(function (r) {
         if (!validAccessOperation(operationEpoch)) return;
         activateAccount(r, true);
         if (!registerForm.elements.materialsOptIn.checked) return;

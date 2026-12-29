@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
-  var enabled = false; // A integração legada por código não pode ser reativada sem uma implementação nova e validada.
+  var enabled = root.EUPlusMF_STAGING_ENABLED === true;
   function mount() {
     if (!rootNode || rootNode.dataset.mounted === 'true') return;
     if (!enabled) {

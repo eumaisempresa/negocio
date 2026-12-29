@@ -15,8 +15,8 @@
   const DELETE_CONFIRMATION = 'APAGAR MULTIFRENTE';
   const ACTIONS = new Set([
     'mfRequestCourseAccessCode', 'mfConfirmCourseAccessCode', 'mfValidateCourseAccess', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
-    'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSaveCourseProgress',
-    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfSetConsentPreferences', 'mfSaveCourseProgress',
+    'mfGetCourseProgress', 'mfLoad', 'mfGetLearningState', 'mfSaveLearningState', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
   ]);
   const API_ROUTE_BY_METHOD = Object.freeze({
     requestCourseAccessCode: 'mfRequestCourseAccessCode', verifyCourseAccessCode: 'mfConfirmCourseAccessCode',
@@ -263,6 +263,7 @@
     let optIn = settings.consent === true;
     let sessionToken = optIn ? cleanString(settings.sessionToken, 240) : '';
     let accountState = null;
+    let newsConsent = false;
     let sessionGeneration = 0;
     function requireOptIn() { if (!optIn) throw new Error('Opt-in explícito necessário antes de sincronizar.'); }
     function call(action, payload) { requireOptIn(); return transport.request(action, payload); }
@@ -315,11 +316,14 @@
       if (!clean) return Promise.resolve({ valid: false });
       return transport.request('mfValidateCourseAccess', { accessToken: clean, frontId: settings.frontId });
     }
-    function registerAccount(accessToken, profile, saveProgressConsent, newsConsent) {
+    function registerAccount(email, code, profile, saveProgressConsent, newsConsent) {
       const generation = sessionGeneration, clean = whitelistProfile(profile);
       if (saveProgressConsent !== true) return Promise.reject(new Error('Confirme que deseja salvar o andamento para criar a conta.'));
       if (!clean.firstName || !clean.currentRole || !clean.desiredRole || !clean.email) return Promise.reject(new Error('Informe nome, cargos e o e-mail que foi validado.'));
-      return transport.request('mfRegisterAccount', { accessToken: cleanString(accessToken, 4096), frontId: settings.frontId, profile: clean, saveProgressConsent: true, newsConsent: newsConsent === true }).then((result) => rememberAccount(result, generation));
+      const cleanEmail = cleanString(email, 254).toLowerCase(), cleanCode = cleanString(code, 12).replace(/\s/g, '');
+      if (!cleanEmail || !/^\d{6}$/.test(cleanCode)) return Promise.reject(new Error('E-mail e código de 6 dígitos são necessários para criar a conta.'));
+      newsConsent = newsConsent === true;
+      return transport.request('mfRegisterAccount', { email: cleanEmail, code: cleanCode, profile: clean, saveProgressConsent: true, newsConsent }).then((result) => rememberAccount(result, generation));
     }
     function requestEmailCode(email) { const clean = cleanString(email, 254).toLowerCase(); if (!clean) return Promise.reject(new Error('Informe seu e-mail.')); return transport.request(API_ROUTE_BY_METHOD.requestEmailCode, { email: clean }); }
     function confirmEmailCode(email, code) { const clean = cleanString(email, 254).toLowerCase(), c = cleanString(code, 12).replace(/\s/g, ''); if (!clean || !/^\d{6}$/.test(c)) return Promise.reject(new Error('Informe o e-mail e o código de 6 dígitos.')); const generation = sessionGeneration; return transport.request(API_ROUTE_BY_METHOD.confirmEmailCode, { email: clean, code: c }).then((result) => rememberAccount(result, generation)); }
@@ -331,19 +335,22 @@
     }
     function setContactMaterialsConsent(consent) {
       if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para novos materiais.'));
-      return call('mfSetContactMaterialsConsent', { sessionToken, consent });
+      newsConsent = consent;
+      return call('mfSetConsentPreferences', { sessionToken, saveProgressConsent: true, newsConsent });
     }
     function getProfile() { return call('mfGetStudentProfile', { sessionToken, frontId: settings.frontId }); }
-    function getContactMaterialsConsent() { return call('mfGetContactMaterialsConsent', { sessionToken }); }
+    function getContactMaterialsConsent() { return call('mfLoad', { sessionToken }).then((result) => { const state = object(result && result.state); newsConsent = state.newsConsent === true; return { consented: newsConsent }; }); }
     function saveCourseProgress(courseId, progress) {
       const base = coursePayload(courseId);
-      return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress), consent: true }));
+      return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
-    function consentLearning() { return call('mfConsentLearning', { sessionToken, consent: true }); }
+    function consentLearning() { return call('mfSetConsentPreferences', { sessionToken, saveProgressConsent: true, newsConsent }); }
     function getLearningState() { return call('mfGetLearningState', { sessionToken, frontId: settings.frontId }); }
     function saveLearningState(state, expectedRevision) {
-      return call('mfSaveLearningState', { sessionToken, frontId: settings.frontId, expectedRevision: expectedRevision == null ? 0 : expectedRevision, state, consent: true });
+      const serialized = JSON.stringify(state == null ? {} : state);
+      if (serialized.length > 18000) return Promise.reject(new Error('Estado de aprendizagem excede o limite de 18.000 caracteres.'));
+      return call('mfSaveLearningState', { sessionToken, frontId: settings.frontId, expectedRevision: expectedRevision == null ? 0 : expectedRevision, state });
     }
     function issueCourseCertificate(courseId, printedName, certificateConsent, progress) {
       const fullName = cleanString(printedName, 120);

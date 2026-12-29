@@ -240,7 +240,7 @@
     const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
     const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
     overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
-    summary.append(overviewTop, progressBar(percent, 'Progresso opcional dos testes de módulo'), el('p', 'progress-label', 'Cursos abertos: quizzes, Books e atividades são opcionais. O certificado depende apenas da avaliação final aprovada; a emissão permanece indisponível enquanto a integração não estiver ativa.'));
+    summary.append(overviewTop, progressBar(percent, 'Progresso opcional dos testes de módulo'), el('p', 'progress-label', 'Cursos abertos: quizzes, Books e atividades são opcionais. O certificado depende apenas da avaliação final aprovada; a emissão permanece indisponível enquanto o serviço de certificados não estiver confirmado.'));
     page.appendChild(summary);
 
     const content = el('div', 'content-wrap');
@@ -682,10 +682,10 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `Cursos são abertos. A elegibilidade depende somente da avaliação final aprovada com pelo menos 70%; quizzes, Book e atividades são opcionais. O cadastro, a emissão e a validação pública exigem a integração real, atualmente desligada; esta versão não emite registros locais.`));
+    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `Cursos são abertos. A elegibilidade depende somente da avaliação final aprovada com pelo menos 70%; quizzes, Book e atividades são opcionais. A emissão e a validação pública permanecem bloqueadas até que o serviço de certificados seja confirmado; esta versão não emite registros locais.`));
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisito do certificado'), el('p', '', `Avaliação final: ${progress.assessment ? 'aprovada (70% ou mais).' : 'pendente ou abaixo de 70%.'}`), el('p', '', `${progress.modules} de 7 quizzes e ${progress.books} de 7 registros do Book acompanhados opcionalmente; eles não bloqueiam o certificado.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Avaliação final aprovada. A emissão permanece indisponível porque cadastro e serviço de certificados ainda não estão ativos.' : 'Conclua a avaliação final e alcance pelo menos 70%; quizzes, Book e atividades não são exigências.');
+      const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Avaliação final aprovada. A emissão permanece indisponível porque o serviço de certificados ainda não foi confirmado.' : 'Conclua a avaliação final e alcance pelo menos 70%; quizzes, Book e atividades não são exigências.');
     req.appendChild(status);
     wrap.append(heading, req);
     if (progress.complete) {
@@ -713,7 +713,7 @@
         if (!publicConsent.checked) { certStatus.textContent = 'O consentimento público é separado e opcional; sem ele, nada será revelado publicamente.'; }
         else certStatus.textContent = 'Solicitação indisponível: a integração V19 precisa ser ativada para criar ou publicar um registro.';
       });
-      form.append(label, input, el('p', 'field-help', 'Cadastro necessário para solicitar o certificado; indisponível enquanto a integração estiver desligada.'), consentLabel, publicConsentLabel, progressConsentLabel, el('p', 'field-help', 'Sem consentimento público separado, nenhuma consulta deve revelar dados. A revogação remota só estará disponível quando a integração real for ativada.'), el('div', 'actions-row no-print'));
+      form.append(label, input, el('p', 'field-help', 'Cadastro e consentimento de emissão são necessários para solicitar o certificado; a emissão permanece bloqueada até que o serviço de certificados seja confirmado.'), consentLabel, publicConsentLabel, progressConsentLabel, el('p', 'field-help', 'Sem consentimento público separado, nenhuma consulta deve revelar dados. A revogação remota só estará disponível quando o serviço real for confirmado.'), el('div', 'actions-row no-print'));
       form.querySelector('.actions-row').append(show); form.appendChild(certStatus); wrap.appendChild(form);
     }
     const nav = el('div', 'actions-row no-print');
