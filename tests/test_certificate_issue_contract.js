@@ -7,7 +7,7 @@ function bridgeClient(calls, options = {}) {
   const bridgeLeaf = { length: 0, frames: [] };
   const bridgeWindow = { length: 1, frames: [bridgeLeaf] };
   const hostWindow = {
-    location: { href: 'http://local.test/negocio/' },
+    location: { href: 'https://local.test/negocio/' },
     addEventListener(type, fn) { if (type === 'message') listeners.add(fn); },
     removeEventListener(type, fn) { if (type === 'message') listeners.delete(fn); },
     emit(data) { listeners.forEach((fn) => fn({ data, origin: 'https://bridge.test', source: bridgeLeaf })); },
@@ -21,57 +21,88 @@ function bridgeClient(calls, options = {}) {
       frame.parentNode = this;
       bridgeLeaf.postMessage = (message, origin) => {
         calls.push({ message, origin });
+        const result = options.results && options.results[message.action] !== undefined
+          ? options.results[message.action] : { ok: true };
         hostWindow.emit({ channel: 'euplus-course-v1', type: 'response', requestId: message.requestId,
-          ok: true, result: { issued: true, serial: 'EU-TEST' } });
+          ok: true, result });
       };
       queueMicrotask(() => hostWindow.emit({ channel: 'euplus-course-v1', type: 'ready' }));
     }, removeChild() {} },
   };
-  return createClient(Object.assign({ enabled: true, bridgeUrl: 'https://bridge.test/exec', bridgeOrigin: 'https://bridge.test', frontId: 'negocio', window: hostWindow, document }, options));
+  return createClient(Object.assign({ enabled: true, bridgeUrl: 'https://bridge.test/exec', bridgeOrigin: 'https://bridge.test', frontId: 'negocio', consent: true }, options, { window: hostWindow, document }));
 }
 
 function authenticatedClient(calls, options = {}) {
-  const client = bridgeClient(calls, Object.assign({ certificateEnabled: true, knownCourses: ['curso-01'], consent: true }, options));
+  const client = bridgeClient(calls, Object.assign({ certificateEnabled: true }, options));
   client.setSessionToken('session-registered', { registered: true, emailVerified: true });
   return client;
 }
 
-test('configuração falsa rejeita localmente e não chama RPC', async () => {
+function last(calls, action) { return calls.filter((call) => call.message.action === action).at(-1).message; }
+
+test('consentimentos V23 usam payload mínimo e preservam retorno do backend', async () => {
   const calls = [];
-  const client = authenticatedClient(calls, { certificateEnabled: false });
-  await assert.rejects(client.issueCourseCertificate('curso-01', 'Ana Silva', true), /desativado/);
-  assert.equal(calls.length, 0);
+  const client = authenticatedClient(calls, { results: {
+    mfSetCertificateConsent: { saved: true, certificateConsent: true, certificateIssueConsent: true },
+    mfSetCertificateDisplayConsent: { saved: true, certificateDisplayConsent: true, revocationTokens: { display: 'private-token' } },
+  } });
+  assert.deepEqual(await client.setCertificateConsent(true), { saved: true, certificateConsent: true, certificateIssueConsent: true });
+  assert.deepEqual(await client.setCertificateDisplayConsent(true), { saved: true, certificateDisplayConsent: true, revocationTokens: { display: 'private-token' } });
+  assert.deepEqual(last(calls, 'mfSetCertificateConsent').payload, { sessionToken: 'session-registered', consent: true });
+  assert.deepEqual(last(calls, 'mfSetCertificateDisplayConsent').payload, { sessionToken: 'session-registered', consent: true });
 });
 
-test('emissão exige consentimento explícito antes de qualquer RPC', async () => {
+test('status e início da avaliação usam curso/frente reais e não inventam conteúdo', async () => {
   const calls = [];
-  const client = authenticatedClient(calls);
-  await assert.rejects(client.issueCourseCertificate('curso-01', 'Ana Silva', false), /Consentimento explícito/);
-  assert.equal(calls.length, 0);
+  const client = authenticatedClient(calls, { results: {
+    mfGetCourseCertificationStatus: { finalAssessment: { submitted: true, complete: true, passed: true, score: 70 }, eligible: true, certificateConsent: true },
+    mfStartFinalAssessment: { started: true, attemptToken: 'a'.repeat(64), mode: 'legacy_written', rubric: ['backend'] },
+  } });
+  const status = await client.getCourseCertificationStatus('curso-07');
+  const started = await client.startFinalAssessment('curso-07');
+  assert.equal(status.eligible, true);
+  assert.equal(started.attemptToken, 'a'.repeat(64));
+  assert.deepEqual(last(calls, 'mfGetCourseCertificationStatus').payload, { sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07' });
+  assert.deepEqual(last(calls, 'mfStartFinalAssessment').payload, { sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07' });
 });
 
-test('backend habilitado recebe emissão autenticada sem progresso, Books, quizzes ou score', async () => {
+test('envio da avaliação aceita somente campos whitelisted e attemptToken válido', async () => {
   const calls = [];
-  const client = authenticatedClient(calls);
-  await client.issueCourseCertificate('curso-01', 'Ana Silva', true, {
-    modules: { '1': { passed: true } }, books: { '1': { text: 'não deve ser enviado' } },
-    assessments: { 'mini-prova': { score: 100 } }, score: 100,
+  const client = authenticatedClient(calls, { results: { mfSubmitFinalAssessment: { submitted: true, score: 70, passed: true } } });
+  const result = await client.submitFinalAssessment('curso-07', 'b'.repeat(64), {
+    text: 'e'.repeat(160), justification: 'j'.repeat(90), rubricScores: [7, 7, 7],
   });
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].message.action, 'mfIssueCourseCertificate');
-  assert.deepEqual(Object.keys(calls[0].message.payload).sort(), ['certificateConsent', 'courseId', 'frontId', 'printedName', 'sessionToken']);
-  assert.equal(Object.prototype.hasOwnProperty.call(calls[0].message.payload, 'progress'), false);
-  assert.equal(Object.prototype.hasOwnProperty.call(calls[0].message.payload, 'score'), false);
+  assert.equal(result.passed, true);
+  assert.deepEqual(last(calls, 'mfSubmitFinalAssessment').payload, {
+    sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07', attemptToken: 'b'.repeat(64),
+    text: 'e'.repeat(160), justification: 'j'.repeat(90), rubricScores: [7, 7, 7],
+  });
+  await assert.rejects(client.submitFinalAssessment('curso-07', 'not-an-attempt', { text: 'x' }), /attemptToken inválido/);
+  await assert.rejects(client.submitFinalAssessment('curso-07', 'c'.repeat(64), { inventedQuestions: [] }), /não permitido/);
+  assert.equal(calls.filter((call) => call.message.action === 'mfSubmitFinalAssessment').length, 1);
 });
 
-test('emissão exige curso conhecido e sessão registrada', async () => {
-  const unknownCalls = [];
-  const unknown = authenticatedClient(unknownCalls);
-  await assert.rejects(unknown.issueCourseCertificate('curso-99', 'Ana Silva', true), /Curso conhecido/);
-  assert.equal(unknownCalls.length, 0);
-
+test('emissão V23 exige flag, consentimento local e sessão, e não reenvia consentimento', async () => {
   const calls = [];
-  const noSession = bridgeClient(calls, { certificateEnabled: true, knownCourses: ['curso-01'], consent: true });
-  await assert.rejects(noSession.issueCourseCertificate('curso-01', 'Ana Silva', true), /Cadastro e sessão autenticada/);
+  const client = authenticatedClient(calls);
+  await client.setCertificateConsent(true);
+  await client.issueCourseCertificate('curso-07', 'Ana Silva', true);
+  assert.deepEqual(last(calls, 'mfIssueCourseCertificate').payload, {
+    sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07', printedName: 'Ana Silva',
+  });
+  const disabledCalls = [];
+  const disabled = authenticatedClient(disabledCalls, { certificateEnabled: false });
+  await assert.rejects(disabled.issueCourseCertificate('curso-07', 'Ana Silva', true), /desativado/);
+  assert.equal(disabledCalls.length, 0);
+});
+
+test('todos os métodos autenticados recusam ausência de token sem RPC', async () => {
+  const calls = [];
+  const client = bridgeClient(calls, { certificateEnabled: true });
+  assert.throws(() => client.setCertificateConsent(true), /Sessão autenticada/);
+  assert.throws(() => client.setCertificateDisplayConsent(false), /Sessão autenticada/);
+  assert.throws(() => client.getCourseCertificationStatus('curso-01'), /Sessão autenticada/);
+  assert.throws(() => client.startFinalAssessment('curso-01'), /Sessão autenticada/);
+  await assert.rejects(client.issueCourseCertificate('curso-01', 'Ana Silva', true), /sessão autenticada/i);
   assert.equal(calls.length, 0);
 });

@@ -1,0 +1,217 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { JSDOM } = require('jsdom');
+
+const ROOT = path.resolve(__dirname, '..');
+const PROGRESS = fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8');
+const APP = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+const COURSE_ID = 'curso-01';
+const TEXT = 'Entrega oficial com evidências, contexto, decisão aplicada e próximo teste de baixo risco. '.repeat(3);
+const JUSTIFICATION = 'Justificativa oficial com critérios, incertezas, fonte e decisão proporcional. '.repeat(2);
+
+function fetchLocal(input) {
+  const url = new URL(String(input), 'http://local.test/negocio/');
+  if (!url.pathname.startsWith('/negocio/data/')) return Promise.reject(new Error('rede bloqueada'));
+  const file = path.join(ROOT, url.pathname.replace('/negocio/', ''));
+  return Promise.resolve({ ok: true, json: async () => JSON.parse(fs.readFileSync(file, 'utf8')) });
+}
+
+async function domWithClient(client, certificateEnabled = false) {
+  const dom = new JSDOM('<!doctype html><main id="app"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
+    url: `http://local.test/negocio/#prova/${COURSE_ID}`, runScripts: 'outside-only', pretendToBeVisual: true,
+  });
+  const { window } = dom;
+  window.fetch = fetchLocal;
+  window.confirm = () => false;
+  window.URL.createObjectURL = () => 'blob:local-test';
+  window.URL.revokeObjectURL = () => {};
+  window.EUPlusMF_STAGING_ENABLED = true;
+  window.EUPlusMF_CERTIFICATE_ENABLED = certificateEnabled;
+  window.EUPlusV23Client = client;
+  window.scrollTo = () => {};
+  window.HTMLElement.prototype.scrollIntoView = () => {};
+  vm.runInContext(PROGRESS, dom.getInternalVMContext());
+  vm.runInContext(APP, dom.getInternalVMContext());
+  for (let i = 0; i < 100 && !window.document.querySelector('[data-action="start-final-assessment"], button.button-primary'); i += 1) await new Promise((r) => setTimeout(r, 5));
+  assert.ok(window.document.querySelector('.assessment-card'));
+  await new Promise((r) => setTimeout(r, 100));
+  return dom;
+}
+
+function clientMock(overrides = {}) {
+  const calls = [];
+  const client = {
+    getSessionToken: () => 'session-dom',
+    startFinalAssessment: async (courseId) => { calls.push(['start', courseId]); return { attemptToken: 'a'.repeat(64) }; },
+    submitFinalAssessment: async (courseId, token, fields) => { calls.push(['submit', courseId, token, fields]); return { submitted: true, passed: true, score: 70 }; },
+    ...overrides,
+  };
+  client.calls = calls;
+  return client;
+}
+
+test('DOM V23: iniciar guarda attemptToken em memória e submissão só aprova resposta remota', async () => {
+  const client = clientMock();
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    const start = Array.from(window.document.querySelectorAll('button')).find((b) => /Iniciar avaliação oficial/.test(b.textContent));
+    assert.ok(start);
+    start.click();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(client.calls[0]?.[0], 'start', `chamadas após iniciar: ${JSON.stringify(client.calls)}`);
+    window.document.querySelector(`#assessment-${COURSE_ID}`).value = TEXT;
+    window.document.querySelector(`#assessment-justification-${COURSE_ID}`).value = JUSTIFICATION;
+    [7, 7, 7].forEach((score, i) => { const input = window.document.querySelector(`#assessment-score-${COURSE_ID}-${i}`); input.value = String(score); input.dispatchEvent(new window.Event('change', { bubbles: true })); });
+    const submit = Array.from(window.document.querySelectorAll('button')).find((b) => /Enviar avaliação oficial/.test(b.textContent));
+    assert.ok(submit, Array.from(window.document.querySelectorAll('button')).map((b) => b.textContent).join(' | '));
+    submit.click();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(client.calls[0][0], 'start');
+    assert.equal(client.calls[1][0], 'submit');
+    assert.equal(client.calls[1][2], 'a'.repeat(64));
+    assert.match(window.document.querySelector('.assessment-card').textContent, /Avaliação oficial aprovada/);
+  } finally { dom.window.close(); }
+});
+
+test('DOM V23: falha remota e score local não liberam aprovação', async () => {
+  const client = clientMock({ submitFinalAssessment: async () => ({ submitted: true, passed: false, score: 100 }) });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    Array.from(window.document.querySelectorAll('button')).find((b) => /Iniciar avaliação oficial/.test(b.textContent)).click();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(client.calls[0]?.[0], 'start', `chamadas após iniciar: ${JSON.stringify(client.calls)}`);
+    window.document.querySelector(`#assessment-${COURSE_ID}`).value = TEXT;
+    window.document.querySelector(`#assessment-justification-${COURSE_ID}`).value = JUSTIFICATION;
+    [10, 10, 10].forEach((score, i) => { const input = window.document.querySelector(`#assessment-score-${COURSE_ID}-${i}`); input.value = String(score); input.dispatchEvent(new window.Event('change', { bubbles: true })); });
+    const submit = Array.from(window.document.querySelectorAll('button')).find((b) => /Enviar avaliação oficial/.test(b.textContent));
+    assert.ok(submit, Array.from(window.document.querySelectorAll('button')).map((b) => b.textContent).join(' | '));
+    submit.click();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.match(window.document.querySelector('.assessment-card').textContent, /não confirmou|não aprovada/);
+    assert.equal(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID]?.completed, false);
+  } finally { dom.window.close(); }
+});
+
+test('DOM gate falso: prova e certificado não chamam start/submit/status/consent/issue', async () => {
+  const client = clientMock({
+    getCourseCertificationStatus: async (...args) => { client.calls.push(['status', ...args]); },
+    setCertificateConsent: async (...args) => { client.calls.push(['consent', ...args]); },
+    setCertificateDisplayConsent: async (...args) => { client.calls.push(['display-consent', ...args]); },
+    issueCourseCertificate: async (...args) => { client.calls.push(['issue', ...args]); },
+  });
+  const dom = await domWithClient(client, false);
+  try {
+    const { window } = dom;
+    const start = Array.from(window.document.querySelectorAll('button')).find((b) => /Iniciar avaliação oficial/.test(b.textContent));
+    assert.equal(start, undefined);
+    const finish = Array.from(window.document.querySelectorAll('button')).find((b) => /Concluir mini-prova/.test(b.textContent));
+    assert.ok(finish);
+    finish.click();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.deepEqual(client.calls, []);
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 50));
+    assert.ok(window.document.querySelector('button[disabled]'));
+    window.document.querySelectorAll('button:not([disabled])').forEach((button) => button.click());
+    await new Promise((r) => setTimeout(r, 50));
+    assert.deepEqual(client.calls, []);
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: corrida de salvar aceite não libera emissão antes de saved=true', async () => {
+  let resolveConsent;
+  const client = clientMock({
+    setCertificateConsent: async () => new Promise((resolve) => { resolveConsent = resolve; }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
+    issueCourseCertificate: async (...args) => { client.calls.push(['issue', ...args]); return { issued: true, verificationCode: 'EU-1', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' }; },
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    const input = window.document.querySelector(`#certificate-name-${COURSE_ID}`);
+    input.value = 'Ana Silva';
+    const consent = window.document.querySelector(`#certificate-consent-${COURSE_ID}`);
+    consent.checked = true;
+    const buttons = Array.from(window.document.querySelectorAll('button'));
+    buttons.find((b) => /Salvar aceite de emissão/.test(b.textContent)).click();
+    buttons.find((b) => /Solicitar emissão/.test(b.textContent)).click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(client.calls.some((call) => call[0] === 'issue'), false);
+    resolveConsent({ saved: true, certificateConsent: true, certificateIssueConsent: true });
+    await new Promise((r) => setTimeout(r, 20));
+    buttons.find((b) => /Solicitar emissão/.test(b.textContent)).click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(client.calls.some((call) => call[0] === 'issue'), true);
+    assert.equal(window.document.querySelector(`#certificate-progress-consent-${COURSE_ID}`), null);
+    assert.equal(client.calls.some((call) => call[0] === 'display-consent' && call[1] === true), false);
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: nota oficial acima de 100 bloqueia emissão privada', async () => {
+  const client = clientMock({
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 101 } }),
+    issueCourseCertificate: async (...args) => { client.calls.push(['issue', ...args]); return { issued: true, verificationCode: 'EU-INVALID', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' }; },
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    window.document.querySelector(`#certificate-name-${COURSE_ID}`).value = 'Ana Silva';
+    window.document.querySelector(`#certificate-consent-${COURSE_ID}`).checked = true;
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    find(/Salvar aceite de emissão/).click(); await new Promise((r) => setTimeout(r, 10));
+    find(/Solicitar emissão/).click(); await new Promise((r) => setTimeout(r, 20));
+    assert.equal(client.calls.some((call) => call[0] === 'issue'), false);
+    assert.equal(window.document.querySelector('.certificate-private-document'), null);
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: display revogado preserva documento, termos revogados removem e bloqueiam print', async () => {
+  const client = clientMock({
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'EU-2', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva', displayRevocationToken: null }),
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    window.document.querySelector(`#certificate-name-${COURSE_ID}`).value = 'Ana Silva';
+    window.document.querySelector(`#certificate-consent-${COURSE_ID}`).checked = true;
+    window.document.querySelector('button').closest('div');
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    find(/Salvar aceite de emissão/).click();
+    await new Promise((r) => setTimeout(r, 10));
+    find(/Solicitar emissão/).click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(window.document.querySelector('.certificate-private-document'));
+    const display = window.document.querySelector(`#certificate-public-consent-${COURSE_ID}`);
+    display.checked = true;
+    find(/Salvar escolha de exibição pública/).click();
+    await new Promise((r) => setTimeout(r, 10));
+    display.checked = false;
+    find(/Salvar escolha de exibição pública/).click();
+    await new Promise((r) => setTimeout(r, 10));
+    assert.ok(window.document.querySelector('.certificate-private-document'));
+    find(/Revogar termos/).click();
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(window.document.querySelector('.certificate-private-document'), null);
+    assert.equal(find(/Imprimir certificado privado/).disabled, true);
+  } finally { dom.window.close(); }
+});
