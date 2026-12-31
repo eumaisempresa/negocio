@@ -23,8 +23,9 @@ jobs:
       - name: Check content and application syntax
         run: |
           python3 -m unittest discover -s tests -v
-          node --test tests/test_progress.js
+          NODE_PATH=/tmp/euplus-jsdom-deps/node_modules node --test tests/*.js
           node --check app.js
+          git diff --check
 
   publish:
     needs: test

@@ -123,7 +123,8 @@ class CurriculumTests(unittest.TestCase):
     def test_pages_workflow_runs_tests_before_deploy(self):
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
         self.assertIn("python3 -m unittest discover -s tests -v", workflow)
-        self.assertIn("node --test tests/test_progress.js", workflow)
+        self.assertIn("NODE_PATH=/tmp/euplus-jsdom-deps/node_modules node --test tests/*.js", workflow)
+        self.assertIn("git diff --check", workflow)
         self.assertIn("needs: test", workflow)
         self.assertIn("actions/deploy-pages@v4", workflow)
 
