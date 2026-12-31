@@ -19,12 +19,17 @@ function fetchLocal(input) {
   return Promise.resolve({ ok: true, json: async () => JSON.parse(fs.readFileSync(file, 'utf8')) });
 }
 
-async function domWithClient(client, certificateEnabled = false) {
+async function domWithClient(client, certificateEnabled = false, courseOverride = null) {
   const dom = new JSDOM('<!doctype html><main id="app"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
     url: `http://local.test/negocio/#prova/${COURSE_ID}`, runScripts: 'outside-only', pretendToBeVisual: true,
   });
   const { window } = dom;
-  window.fetch = fetchLocal;
+  window.fetch = courseOverride ? async (input) => {
+    const response = await fetchLocal(input);
+    if (!String(input).includes('/data/cursos.json')) return response;
+    const manifest = await response.json();
+    return { ok: true, json: async () => manifest.map((course) => course.course_id === COURSE_ID ? { ...course, ...courseOverride } : course) };
+  } : fetchLocal;
   window.confirm = () => false;
   window.URL.createObjectURL = () => 'blob:local-test';
   window.URL.revokeObjectURL = () => {};
@@ -227,6 +232,62 @@ test('DOM certificado: display revogado preserva documento, termos revogados rem
     await new Promise((r) => setTimeout(r, 10));
     assert.equal(window.document.querySelector('.certificate-private-document'), null);
     assert.equal(find(/Imprimir certificado privado/).disabled, true);
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: documento positivo contém modelo aprovado, aprendizagem, assinatura, validação e contribuição', async () => {
+  const client = clientMock({
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'EU-MODELO-1', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' }),
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    window.document.querySelector(`#certificate-name-${COURSE_ID}`).value = 'Ana Silva';
+    window.document.querySelector(`#certificate-consent-${COURSE_ID}`).checked = true;
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    find(/Salvar aceite de emissão/).click(); await new Promise((r) => setTimeout(r, 10));
+    find(/Solicitar emissão/).click(); await new Promise((r) => setTimeout(r, 20));
+    const paper = window.document.querySelector('.certificate-private-document');
+    assert.ok(paper, window.document.querySelector('.certificate-wrap')?.textContent || 'certificado não renderizado');
+    assert.match(paper.textContent, /Certificado de Formação do Negócio/);
+    assert.match(paper.textContent, /Frente: EU\+ Negócio/);
+    assert.match(paper.textContent, /Resultados de aprendizagem por módulo/);
+    assert.match(paper.textContent, /Bruno Vieira/);
+    assert.match(paper.textContent, /Administrador · CRA-ES 28692 · registro em 22\/09\/2020/);
+    assert.match(paper.textContent, /Registro de conclusão das atividades de aprendizagem; não é diploma oficial\./);
+    assert.match(paper.textContent, /Certificado emitido nos termos do art\. 42 da Lei nº 9\.394\/1996 \(LDB\)/);
+    assert.equal(paper.textContent.includes('Módulos concluídos'), false);
+    assert.equal(paper.querySelector('a.certificate-validation-link').href, 'https://trilhas.eumaisempresa.com.br/negocio/validar-certificado.html?serial=EU-MODELO-1');
+    assert.match(window.document.querySelector('.contribution-panel').textContent, /Compartilhar esta trilha/);
+  } finally { dom.window.close(); }
+});
+
+test('DOM gate negativo: curso sem dados aprovados não consulta status nem chama emissão', async () => {
+  const client = clientMock({
+    getCourseCertificationStatus: async (...args) => { client.calls.push(['status', ...args]); return { eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }; },
+    issueCourseCertificate: async (...args) => { client.calls.push(['issue', ...args]); return { issued: true, verificationCode: 'NUNCA', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' }; },
+  });
+  const dom = await domWithClient(client, true, { title: '' });
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    window.document.querySelector(`#certificate-name-${COURSE_ID}`).value = 'Ana Silva';
+    window.document.querySelector(`#certificate-consent-${COURSE_ID}`).checked = true;
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    find(/Salvar aceite de emissão/).click(); await new Promise((r) => setTimeout(r, 10));
+    const issue = find(/Solicitar emissão/);
+    assert.equal(issue.disabled, true);
+    issue.click(); await new Promise((r) => setTimeout(r, 20));
+    assert.equal(client.calls.some((call) => call[0] === 'status' || call[0] === 'issue'), false);
+    assert.equal(window.document.querySelector('.certificate-private-document'), null);
   } finally { dom.window.close(); }
 });
 

@@ -871,7 +871,8 @@
         const name = input.value.trim();
         const hasFullName = name.split(/\s+/).filter(Boolean).length >= 2;
         show.disabled = !certificateEnabled || !certificateClient || issueRequestPending
-          || certificateIssued || !hasFullName || !consent.checked || !issueConsentSaved;
+          || certificateIssued || !hasFullName || !consent.checked || !issueConsentSaved
+          || !certificateDocumentDataComplete(course);
       };
       const consentButton = actionButton('Salvar aceite de emissão', 'button button-secondary', () => {
         if (!certificateClient) { certStatus.textContent = 'Solicitação indisponível: não há contrato confirmado para persistir o aceite.'; return; }
@@ -913,6 +914,7 @@
         if (!issueConsentSaved) { certStatus.textContent = 'Salve e aguarde a confirmação saved=true do aceite de emissão antes de solicitar.'; consent.focus(); return; }
         if (!certificateEnabled) { certStatus.textContent = 'Solicitação indisponível: não há contrato confirmado para persistir o aceite, validar a prova oficial e consultar a elegibilidade.'; return; }
         if (!certificateClient) { certStatus.textContent = 'Solicitação indisponível: sessão autenticada e cliente V23 não confirmados.'; return; }
+        if (!certificateDocumentDataComplete(course)) { certStatus.textContent = 'Emissão bloqueada: os dados curriculares necessários ao documento aprovado estão incompletos.'; return; }
         issueRequestPending = true;
         certificateIssueInFlight = true;
         refreshIssueButton();
@@ -923,25 +925,38 @@
           return certificateClient.issueCourseCertificate(course.course_id, name, true);
         }).then((result) => {
           if (!exactCertificateIssueResponse(result, name)) throw new Error('A resposta de emissão não confirmou os dados obrigatórios; eventual credencial de revogação pública deve ser válida.');
-          if (!certificateDocumentDataComplete(course)) throw new Error('Documento bloqueado: o modelo aprovado do certificado está incompleto para este curso.');
-          privateDocument = el('section', 'certificate-private-document print-document');
-          privateDocument.setAttribute('aria-label', 'Documento privado do certificado');
+          privateDocument = el('section', 'certificate-paper certificate-private-document print-document');
+          privateDocument.setAttribute('aria-label', 'Certificado de Formação do Negócio');
+          const mark = el('div', 'certificate-mark'); mark.append(document.createTextNode('EU'), el('span', 'certificate-plus', '+'));
+          const watermark = el('div', 'certificate-watermark'); const watermarkMark = el('span', 'watermark-eu'); watermarkMark.append(document.createTextNode('EU'), el('sup', '', '+')); watermark.appendChild(watermarkMark); watermark.setAttribute('aria-hidden', 'true');
+          const issuedDate = new Date(result.issuedAt);
+          const formattedDate = Number.isNaN(issuedDate.getTime()) ? result.issuedAt : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'America/Sao_Paulo' }).format(issuedDate);
           privateDocument.append(
-            el('p', 'eyebrow', 'CERTIFICADO EU+ NEGÓCIO'),
+            watermark, mark,
+            el('p', 'certificate-title', 'EU+ NEGÓCIO'),
             el('h1', '', 'Certificado de Formação do Negócio'),
-            el('h2', '', result.printedName),
-            el('p', '', `Trilha: EU+ Negócio · Curso: ${course.title}`),
-            el('p', '', `Carga horária estimada: ${course.estimated_workload_hours} horas`),
-            el('p', '', course.summary),
-            el('p', '', `Objetivo: ${course.objective}`),
-            el('h3', '', 'Módulos concluídos na formação'),
-            ...course.modules.map((module) => el('p', '', `Módulo ${module.number}: ${module.title} — ${module.outcome}`)),
-            el('p', '', `Código de verificação: ${result.verificationCode}`),
-            el('p', '', `Emitido em: ${result.issuedAt}`),
-            (() => { const signature = document.createElement('img'); signature.src = 'assets/bruno-vieira-signature.png'; signature.alt = 'Assinatura do responsável pela formação'; signature.className = 'certificate-signature'; return signature; })(),
-            el('p', '', 'Bruno Vieira · Responsável pela formação · CRA-ES 28692')
+            el('p', 'certificate-name', result.printedName),
+            el('p', 'certificate-track', `Frente: EU+ Negócio · Curso: ${course.title}`),
+            el('p', 'certificate-workload', `Carga horária: ${course.estimated_workload_hours} horas`),
+            el('p', 'certificate-note', 'Este documento registra a conclusão confirmada pelo serviço para o curso acima. Não é diploma oficial nem substitui certificação acadêmica ou profissional.'),
+            el('p', 'certificate-date', `Registro de conclusão confirmado pelo serviço em ${formattedDate}`),
+            el('p', 'certificate-description', course.summary),
+            el('p', 'certificate-description', `Objetivo de aprendizagem: ${course.objective}`)
           );
+          const learning = el('section', 'certificate-learning');
+          learning.appendChild(el('h2', '', 'Resultados de aprendizagem por módulo'));
+          const list = el('ul', 'certificate-learning-list');
+          course.modules.forEach((module) => { const item = el('li', 'certificate-learning-item'); item.append(el('strong', '', `Módulo ${module.number} · ${module.title}`), el('span', '', module.outcome)); list.appendChild(item); });
+          learning.appendChild(list); privateDocument.appendChild(learning);
+          const signatures = el('div', 'certificate-signatures'); const issuer = el('div', 'certificate-signature');
+          const signatureImage = document.createElement('img'); signatureImage.className = 'certificate-signature-image'; signatureImage.src = 'assets/bruno-vieira-signature.png'; signatureImage.alt = 'Assinatura de Bruno Vieira';
+          issuer.append(signatureImage, el('strong', '', 'Bruno Vieira'), el('span', 'signature-caption', 'Administrador · CRA-ES 28692 · registro em 22/09/2020')); signatures.appendChild(issuer); privateDocument.appendChild(signatures);
+          privateDocument.append(el('p', 'certificate-code', `Código de verificação: ${result.verificationCode}`));
+          const verificationUrl = `https://trilhas.eumaisempresa.com.br/negocio/validar-certificado.html?serial=${encodeURIComponent(result.verificationCode)}`;
+          const verification = el('p', 'certificate-verification'); verification.append('Consulta pública: ', link('validar certificado', verificationUrl, 'certificate-validation-link')); privateDocument.appendChild(verification);
+          privateDocument.append(el('p', 'certificate-legal', 'Certificado emitido nos termos do art. 42 da Lei nº 9.394/1996 (LDB)'), el('p', 'certificate-footnote', 'Registro de conclusão das atividades de aprendizagem; não é diploma oficial.'));
           wrap.insertBefore(privateDocument, form);
+          wrap.insertBefore(contributionInvitation(), form);
           printButton.disabled = false;
           certificateIssued = true;
           certStatus.textContent = 'Emissão oficial confirmada pelo serviço.';
