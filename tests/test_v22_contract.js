@@ -62,6 +62,34 @@ test('salvamento V22 de progresso não envia consent extra', async () => {
   assert.equal(Object.prototype.hasOwnProperty.call(calls[0].message.payload, 'consent'), false);
 });
 
+test('saveCourseProgress envia somente campos mfProgress_ e não altera avaliação local', async () => {
+  const calls = [];
+  const client = bridgeClient(calls);
+  client.setOptIn(true);
+  client.setSessionToken('session-v22');
+  const localAssessment = { concluida: true, answer: 'avaliação local', score: 100 };
+  const input = {
+    modulos: { '1': { concluido: true } },
+    books: { '2': { concluido: true, text: 'b'.repeat(80) } },
+    avaliacoes: { 'mini-prova': localAssessment },
+    booksText: 't'.repeat(80),
+    evidences: 'e'.repeat(80),
+    gestorProfileComplete: true,
+    certificates: { local: { preserved: true } },
+  };
+  await client.saveCourseProgress('curso-01', input);
+  const sent = calls[0].message.payload.progress;
+  assert.deepEqual(Object.keys(sent).sort(), ['books', 'booksText', 'evidences', 'gestorProfileComplete', 'modulos']);
+  assert.deepEqual(sent.modulos, { '1': { concluido: true } });
+  assert.deepEqual(sent.books, { '2': { concluido: true, text: 'b'.repeat(80) } });
+  assert.equal(sent.booksText, 't'.repeat(80));
+  assert.equal(sent.evidences, 'e'.repeat(80));
+  assert.equal(sent.gestorProfileComplete, true);
+  assert.equal(Object.hasOwn(sent, 'avaliacoes'), false);
+  assert.deepEqual(input.avaliacoes['mini-prova'], localAssessment);
+  assert.deepEqual(input.certificates, { local: { preserved: true } });
+});
+
 test('salvamento V22 de estado envia apenas contrato estrito e aceita revisão zero', async () => {
   const calls = [];
   const client = bridgeClient(calls);
