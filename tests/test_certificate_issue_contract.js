@@ -56,13 +56,18 @@ test('status e início da avaliação usam curso/frente reais e não inventam co
   const calls = [];
   const client = authenticatedClient(calls, { results: {
     mfGetCourseCertificationStatus: { finalAssessment: { submitted: true, complete: true, passed: true, score: 70 }, eligible: true, certificateConsent: true },
+    mfGetFinalAssessment: { available: true, mode: 'legacy_written', frontId: 'negocio', courseId: 'curso-07', title: 'Oficial', challenge: 'Desafio', deliverable: 'Entrega', rubric: ['backend-1', 'backend-2', 'backend-3'], minTextChars: 150, minJustificationChars: 80, passScore: 70 },
     mfStartFinalAssessment: { started: true, attemptToken: 'a'.repeat(64), mode: 'legacy_written', rubric: ['backend'] },
   } });
   const status = await client.getCourseCertificationStatus('curso-07');
+  const assessment = await client.getFinalAssessment('curso-07');
   const started = await client.startFinalAssessment('curso-07');
   assert.equal(status.eligible, true);
+  assert.equal(assessment.available, true);
+  assert.equal(assessment.title, 'Oficial');
   assert.equal(started.attemptToken, 'a'.repeat(64));
   assert.deepEqual(last(calls, 'mfGetCourseCertificationStatus').payload, { sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07' });
+  assert.deepEqual(last(calls, 'mfGetFinalAssessment').payload, { sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07' });
   assert.deepEqual(last(calls, 'mfStartFinalAssessment').payload, { sessionToken: 'session-registered', frontId: 'negocio', courseId: 'curso-07' });
 });
 

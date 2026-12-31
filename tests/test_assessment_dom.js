@@ -75,31 +75,19 @@ function assessmentStatus(window) {
   return window.document.querySelector('.assessment-card > p.status-line').textContent;
 }
 
-test('DOM local: campos vazios bloqueiam, 20/30 reprova e 21/30 aprova sem rede', async () => {
+test('DOM sem sessão: campos da prova oficial permanecem bloqueados e não criam aprovação local', async () => {
   const dom = await makeDom();
   try {
     const { window } = dom;
     const finish = window.document.querySelector('button.button-primary');
-    finish.click();
-    assert.match(assessmentStatus(window), /Escreva uma entrega/);
-
-    fillAssessment(window, [6, 7, 7]);
-    assert.match(assessmentStatus(window), /20%|67%|abaixo do mínimo/);
-    assert.equal(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID].completed, false);
-    assert.deepEqual(Array.from(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID].rubricScores), [6, 7, 7]);
-
-    fillAssessment(window, [7, 7, 7]);
-    const state = window.EUPlusFrontStagingBridge.getLearningState();
-    assert.equal(state.assessments[COURSE_ID].completed, true);
-    assert.equal(state.assessments[COURSE_ID].rawScore, 21);
-    assert.equal(state.assessments[COURSE_ID].scorePercent, 70);
-    assert.match(assessmentStatus(window), /Mini-prova aprovada com 70%/);
-  } finally {
-    dom.window.close();
-  }
+    assert.equal(finish.disabled, true);
+    assert.match(assessmentStatus(window), /entrar na conta|sessão autenticada/i);
+    assert.equal(window.document.querySelector(`#assessment-${COURSE_ID}`).disabled, true);
+    assert.equal(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID], undefined);
+  } finally { dom.window.close(); }
 });
 
-test('DOM local: registro legado é preservado sem inventar nota ou elegibilidade', async () => {
+test('DOM sem sessão: registro legado é preservado sem inventar nota ou elegibilidade', async () => {
   const dom = await makeDom();
   try {
     const { window } = dom;
@@ -110,9 +98,7 @@ test('DOM local: registro legado é preservado sem inventar nota ou elegibilidad
       completed: true,
     }), () => true);
     const status = assessmentStatus(window);
-    assert.match(status, /registro anterior foi preservado/);
-    assert.match(status, /não tinha nota numérica/);
-    assert.match(status, /elegibilidade atual/);
+    assert.match(status, /entrar na conta|sessão autenticada/i);
     assert.doesNotMatch(status, /100%/);
     assert.equal(window.document.querySelectorAll('select option[selected]').length, 0);
     const state = window.EUPlusFrontStagingBridge.getLearningState();

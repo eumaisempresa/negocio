@@ -45,7 +45,8 @@ function clientMock(overrides = {}) {
   const calls = [];
   const client = {
     getSessionToken: () => 'session-dom',
-    startFinalAssessment: async (courseId) => { calls.push(['start', courseId]); return { attemptToken: 'a'.repeat(64) }; },
+    getFinalAssessment: async (courseId) => ({ available: true, mode: 'legacy_written', frontId: 'negocio', courseId, title: 'Prova oficial', challenge: 'Desafio oficial', deliverable: 'Entrega oficial', rubric: [{ criterion: 'C1', description: 'Critério oficial 1' }, { criterion: 'C2', description: 'Critério oficial 2' }, { criterion: 'C3', description: 'Critério oficial 3' }], minTextChars: 150, minJustificationChars: 80, passScore: 70 }),
+    startFinalAssessment: async (courseId) => { calls.push(['start', courseId]); return { started: true, attemptToken: 'a'.repeat(64), expiresAt: '2026-12-31T14:09:19.000Z' }; },
     submitFinalAssessment: async (courseId, token, fields) => { calls.push(['submit', courseId, token, fields]); return { submitted: true, passed: true, score: 70 }; },
     ...overrides,
   };
@@ -92,12 +93,13 @@ test('DOM V23: falha remota e score local não liberam aprovação', async () =>
     assert.ok(submit, Array.from(window.document.querySelectorAll('button')).map((b) => b.textContent).join(' | '));
     submit.click();
     await new Promise((r) => setTimeout(r, 50));
-    assert.match(window.document.querySelector('.assessment-card').textContent, /não confirmou|não aprovada/);
+    assert.match(window.document.querySelector('.assessment-card').textContent, /nenhum estado local cria aprovação|Iniciar avaliação oficial/);
     assert.equal(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID]?.completed, false);
+    assert.equal(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID]?.officialPassed, false);
   } finally { dom.window.close(); }
 });
 
-test('DOM gate falso: prova e certificado não chamam start/submit/status/consent/issue', async () => {
+test('DOM gate falso: prova oficial continua disponível, certificado não chama status/consent/issue', async () => {
   const client = clientMock({
     getCourseCertificationStatus: async (...args) => { client.calls.push(['status', ...args]); },
     setCertificateConsent: async (...args) => { client.calls.push(['consent', ...args]); },
@@ -108,12 +110,10 @@ test('DOM gate falso: prova e certificado não chamam start/submit/status/consen
   try {
     const { window } = dom;
     const start = Array.from(window.document.querySelectorAll('button')).find((b) => /Iniciar avaliação oficial/.test(b.textContent));
-    assert.equal(start, undefined);
-    const finish = Array.from(window.document.querySelectorAll('button')).find((b) => /Concluir mini-prova/.test(b.textContent));
-    assert.ok(finish);
-    finish.click();
+    assert.ok(start);
+    start.click();
     await new Promise((r) => setTimeout(r, 50));
-    assert.deepEqual(client.calls, []);
+    assert.equal(client.calls[0]?.[0], 'start');
     window.location.hash = `#certificado/${COURSE_ID}`;
     window.dispatchEvent(new window.HashChangeEvent('hashchange'));
     await new Promise((r) => setTimeout(r, 50));
@@ -121,7 +121,7 @@ test('DOM gate falso: prova e certificado não chamam start/submit/status/consen
     assert.match(window.document.querySelector('.certificate-disabled').textContent, /serviço de certificados está desligado/i);
     window.document.querySelectorAll('button:not([disabled])').forEach((button) => button.click());
     await new Promise((r) => setTimeout(r, 50));
-    assert.deepEqual(client.calls, []);
+    assert.equal(client.calls.some((call) => ['status', 'consent', 'display-consent', 'issue'].includes(call[0])), false);
   } finally { dom.window.close(); }
 });
 
