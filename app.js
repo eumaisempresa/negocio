@@ -6,6 +6,7 @@
   const MIN_ASSESSMENT_CHARS = EUPlusProgress.MIN_ASSESSMENT_CHARS;
   const app = document.getElementById('app');
   const saveStatus = document.getElementById('save-status');
+  const footerSaveStatus = document.getElementById('footer-save-status');
   let courses = [];
   let accessMode = 'public';
   let accountIdentity = null;
@@ -41,6 +42,15 @@
     window.dispatchEvent(new CustomEvent('euplus:learning-change', {
       detail: { source, requiresConsent }
     }));
+  }
+
+  function setAccountSaveConfirmed(confirmed) {
+    if (confirmed !== true) {
+      if (footerSaveStatus) footerSaveStatus.textContent = 'O andamento fica neste navegador: não há salvamento em conta nem expurgo automático confirmado.';
+      return;
+    }
+    saveStatus.textContent = 'Andamento salvo na sua conta.';
+    if (footerSaveStatus) footerSaveStatus.textContent = 'O andamento está salvo e associado à sua conta.';
   }
 
   function getLearningState() {
@@ -1030,6 +1040,7 @@
       clearLearningState('A conta ativa mudou; o estado anterior foi removido.');
     }
     if (nextMode === 'account') accountIdentity = nextIdentity || accountIdentity;
+    setAccountSaveConfirmed(false);
     accessMode = nextMode;
     updateAccountControls();
     // clearLearningState() may render while the previous mode is still active.
@@ -1039,6 +1050,11 @@
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro recebido; o salvamento em conta ainda não foi confirmado.';
     if (accessMode === 'temporary') saveStatus.textContent = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
     loadCurriculum();
+  });
+  window.addEventListener('euplus:account-save-confirmed', (event) => {
+    const detail = event.detail || {};
+    if (detail.frontId && detail.frontId !== 'negocio') return;
+    if (accessMode === 'account' && detail.saved === true) setAccountSaveConfirmed(true);
   });
   updateAccountControls();
   render();
