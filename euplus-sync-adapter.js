@@ -25,6 +25,7 @@
       normalizeLegacy: function (value) { return bridge.normalizeLegacy(value); }
     });
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false, certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true, knownCourses: (bridge.getCourses ? bridge.getCourses() : []) });
+    if (typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
     // A UI só recebe esta referência em memória; nenhuma sessão ou tentativa é persistida localmente.
     root.EUPlusV23Client = client;
     var mounted = root.EUPlusSyncUI.mount({
