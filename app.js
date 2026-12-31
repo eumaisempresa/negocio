@@ -10,6 +10,10 @@
   let courses = [];
   let accessMode = 'public';
   let accountIdentity = null;
+  // Credenciais privadas ficam somente em memória; nunca entram no estado, URL, exportação ou logs.
+  let privateRevocationCredentials = [];
+  const pendingCertificateDeliveriesByIdentity = Object.create(null);
+  const issuedCertificateResults = {};
   let state = emptyState();
   const finalAttempts = Object.create(null);
   const finalAssessments = Object.create(null);
@@ -93,6 +97,81 @@
     button.type = 'button';
     button.addEventListener('click', callback);
     return button;
+  }
+  function validRevocationCredential(value) {
+    return typeof value === 'string' && /^[a-f0-9]{64}$/i.test(value.trim());
+  }
+  function issuedRevocationCredential(result) {
+    const source = result && typeof result === 'object' ? result : {};
+    const nested = source.certificate && typeof source.certificate === 'object' ? source.certificate : {};
+    const issued = source.issued && typeof source.issued === 'object' ? source.issued : {};
+    const token = [source.displayRevocationToken, issued.displayRevocationToken, source.revocationToken, source.revocationCredential, nested.displayRevocationToken, nested.revocationToken, nested.revocationCredential].find(validRevocationCredential);
+    return token ? token.trim().toLowerCase() : '';
+  }
+  function copyPrivateCredential(token, status) {
+    if (!validRevocationCredential(token)) return;
+    if (window.navigator.clipboard?.writeText) {
+      window.navigator.clipboard.writeText(token).then(() => { status.textContent = 'Credencial copiada. Guarde-a em local privado.'; }).catch(() => { status.textContent = 'Não foi possível copiar automaticamente; use o botão de baixar.'; });
+      return;
+    }
+    window.prompt('Copie a credencial privada e guarde-a em local privado:', token);
+    status.textContent = 'Credencial pronta para copiar. Não a publique.';
+  }
+  function downloadPrivateCredential(token, status) {
+    if (!validRevocationCredential(token)) return;
+    const blob = new Blob([`${token}\n`], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'euplus-credencial-revogacao.txt'; anchor.click(); URL.revokeObjectURL(url);
+    status.textContent = 'Credencial baixada. Guarde o arquivo em local privado e não o compartilhe.';
+  }
+  function privateCredentialPanel() {
+    const section = el('section', 'panel private-credential-panel no-print');
+    section.setAttribute('aria-labelledby', 'private-credential-title');
+    section.append(el('h2', '', 'Revogar exibição pública dos certificados desta conta'), el('p', '', 'As credenciais abaixo são privadas. Elas não são códigos públicos, não entram no andamento ou exportação e não são registradas em logs. Usar uma credencial revoga a exibição pública dos certificados associados, sem apagar o certificado.'), el('p', 'field-help', 'Para usar depois, mesmo sem sessão após limpar o vínculo, digite a credencial abaixo.'));
+    const title = section.querySelector('h2'); title.id = 'private-credential-title';
+    const status = el('p', 'status-line'); status.setAttribute('role', 'status');
+    const reveal = el('div', 'private-credential-reveal');
+    if (privateRevocationCredentials.length) privateRevocationCredentials.forEach((token, index) => {
+      const item = el('div', 'private-credential-item'); const code = el('code', 'private-credential-value', token);
+      code.setAttribute('aria-label', `Credencial privada de revogação ${index + 1}`);
+      item.append(code, actionButton('Copiar credencial', 'button button-secondary', () => copyPrivateCredential(token, status)), actionButton('Baixar credencial', 'button button-secondary', () => downloadPrivateCredential(token, status))); reveal.appendChild(item);
+    });
+    else reveal.append(el('p', 'field-help', 'Nenhuma credencial está sendo exibida nesta tela. Ela só aparece após uma emissão que a devolva explicitamente.'));
+    const label = el('label', 'field-label', 'Credencial privada para usar depois');
+    const input = el('input', 'text-input'); input.type = 'password'; input.autocomplete = 'off'; input.maxLength = 64; input.spellcheck = false; label.htmlFor = 'revocation-credential-input'; input.id = label.htmlFor;
+    const revoke = actionButton('Revogar exibição pública', 'button button-secondary', () => {
+      const token = input.value.trim();
+      if (!validRevocationCredential(token)) { status.textContent = 'Informe uma credencial privada válida de 64 caracteres hexadecimais.'; input.focus(); return; }
+      const handler = window.EUPlusCertificateRevocationClient; const revokeByToken = handler && (typeof handler.revokeByToken === 'function' ? handler.revokeByToken : handler.revokeCertificateDisplayByToken);
+      if (typeof revokeByToken !== 'function') { status.textContent = 'A integração de revogação está desabilitada; a credencial não foi enviada.'; return; }
+      revoke.disabled = true;
+      const complete = (result) => { status.textContent = result && result.revoked === true ? 'Exibição pública revogada.' : 'A credencial não foi aceita; nada foi alterado.'; revoke.disabled = false; };
+      try {
+        const result = revokeByToken.call(handler, token);
+        if (result && typeof result.then === 'function') result.then(complete).catch(() => { status.textContent = 'Não foi possível revogar agora; a credencial não foi registrada nesta página.'; revoke.disabled = false; });
+        else complete(result);
+      } catch (_) { status.textContent = 'Não foi possível revogar agora; a credencial não foi registrada nesta página.'; revoke.disabled = false; }
+    });
+    section.append(reveal, label, input, revoke, status); return section;
+  }
+  function receiveIssuedCertificate(result, courseId, issuedForIdentity) {
+    if (!courseId || !result || typeof result !== 'object' || result.issued !== true) return false;
+    const token = issuedRevocationCredential(result); if (!token) return false;
+    const identity = typeof issuedForIdentity === 'string' ? issuedForIdentity : '';
+    if (identity && (accessMode !== 'account' || identity !== accountIdentity)) {
+      const pending = pendingCertificateDeliveriesByIdentity[identity] || (pendingCertificateDeliveriesByIdentity[identity] = []);
+      if (!pending.some((item) => item.courseId === courseId && item.token === token)) pending.push({ courseId, token });
+      return false;
+    }
+    if (!identity && accountIdentity) return false;
+    if (privateRevocationCredentials.includes(token)) return false;
+    privateRevocationCredentials = [...privateRevocationCredentials, token];
+    if (location.hash.startsWith('#certificado/')) render();
+    return true;
+  }
+  function restorePendingCertificateDeliveries(identity) {
+    const pending = pendingCertificateDeliveriesByIdentity[identity]; if (!identity || !pending) return false;
+    delete pendingCertificateDeliveriesByIdentity[identity]; pending.forEach((item) => receiveIssuedCertificate({ issued: true, displayRevocationToken: item.token }, item.courseId, identity)); return pending.length > 0;
   }
 
   function contributionInvitation() {
@@ -738,6 +817,7 @@
         disabledPanel.setAttribute('aria-disabled', 'true');
         disabledPanel.append(el('h2', '', 'Certificado indisponível no momento'), el('p', '', 'O serviço de certificados está desligado nesta frente. O formulário permanece oculto e nenhum aceite, nome ou solicitação será enviado. A trilha, o Book, os quizzes e a avaliação final continuam abertos, e não são requisitos entre si.'), el('p', 'status-line', 'A certificação só poderá ser solicitada quando o serviço real for explicitamente ativado e confirmado.'));
         wrap.appendChild(disabledPanel);
+        wrap.appendChild(privateCredentialPanel());
         const nav = el('div', 'actions-row no-print');
         nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha', '#trilha'));
         wrap.appendChild(nav); page.appendChild(wrap); setMain(page);
@@ -933,6 +1013,8 @@
   const clearButton = document.getElementById('clear-data');
   function clearLearningState(reason) {
     state = emptyState();
+    privateRevocationCredentials = [];
+    Object.keys(issuedCertificateResults).forEach((courseId) => { delete issuedCertificateResults[courseId]; });
     if (reason) saveStatus.textContent = reason;
     render();
     dispatchLearningChange('identity-clear', true);
@@ -989,6 +1071,7 @@
     LEARNING_SECTIONS.forEach((section) => { normalized[section] = cloneLearningState(legacy[section] || {}); });
     return normalized;
   }
+  window.EUPlusCertificateDelivery = { receiveIssueResult: receiveIssuedCertificate };
   window.EUPlusFrontStagingBridge = {
     getCourses: function () { return syncCourseList(); },
     getProgress: function (course) { return window.EUPlusCourseSyncProgress.deriveCourseMarkers(course, state, 'negocio'); },
@@ -996,6 +1079,7 @@
     clearLearningState: clearLearningState,
     replaceLearningState: replaceLearningState,
     getMode: function () { return accessMode; },
+    getAccountIdentity: function () { return accessMode === 'account' ? accountIdentity : ''; },
     normalizeLegacy: normalizeLegacyState
   };
   function loadCurriculum() {
@@ -1042,6 +1126,7 @@
     if (nextMode === 'account') accountIdentity = nextIdentity || accountIdentity;
     setAccountSaveConfirmed(false);
     accessMode = nextMode;
+    if (accessMode === 'account') restorePendingCertificateDeliveries(accountIdentity);
     updateAccountControls();
     // clearLearningState() may render while the previous mode is still active.
     // Render again after committing the new mode so logout/expiration cannot leave

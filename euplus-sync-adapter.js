@@ -3,6 +3,7 @@
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
   var enabled = root.EUPlusMF_STAGING_ENABLED === true;
+  var certificateEnabled = root.EUPlusMF_CERTIFICATE_ENABLED === true;
   function mount() {
     if (!rootNode || rootNode.dataset.mounted === 'true') return;
     if (!enabled) {
@@ -26,6 +27,19 @@
     });
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false, certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true, knownCourses: (bridge.getCourses ? bridge.getCourses() : []) });
     if (root.location && root.location.origin === root.EUPlusMF_SITE_ORIGIN && typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
+    if (typeof client.revokeCertificateDisplayByToken === 'function') root.EUPlusCertificateRevocationClient = { revokeCertificateDisplayByToken: function (token) { return client.revokeCertificateDisplayByToken(token); } };
+    ['issueCourseCertificate'].forEach(function (method) {
+      if (!certificateEnabled || typeof client[method] !== 'function') return;
+      var issue = client[method];
+      client[method] = function () {
+        var issuanceIdentity = bridge.getAccountIdentity ? bridge.getAccountIdentity() : '';
+        var courseId = arguments[0];
+        return issue.apply(client, arguments).then(function (result) {
+          if (root.EUPlusCertificateDelivery && typeof root.EUPlusCertificateDelivery.receiveIssueResult === 'function') root.EUPlusCertificateDelivery.receiveIssueResult(result, courseId, issuanceIdentity);
+          return result;
+        });
+      };
+    });
     // A UI só recebe esta referência em memória; nenhuma sessão ou tentativa é persistida localmente.
     root.EUPlusV23Client = client;
     var mounted = root.EUPlusSyncUI.mount({
