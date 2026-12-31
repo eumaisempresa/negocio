@@ -90,6 +90,20 @@ class CurriculumTests(unittest.TestCase):
                 self.assertEqual(len(assessment["rubric"]), 3)
                 self.assertTrue(all(item.strip() for item in assessment["rubric"]))
 
+    def test_curso_10_mini_prova_allows_equivalent_without_book(self):
+        source = json.loads((DATA / "cursos-completos" / "governanca-riscos-e-crescimento.json").read_text(encoding="utf-8"))
+        source_challenge = source["final_assessment"]["challenge"]
+        manifest_challenge = self.by_id["curso-10"]["final_assessment"]["challenge"]
+        for challenge in (source_challenge, manifest_challenge):
+            with self.subTest(challenge=challenge):
+                self.assertIn("Book é opcional", challenge)
+                self.assertIn("não é requisito", challenge)
+                self.assertIn("alternativamente, organize em meio livre", challenge)
+                self.assertNotIn("Use os sete registros do Book", challenge)
+        progress = (ROOT / "progress.js").read_text(encoding="utf-8")
+        self.assertIn("Books acompanham o estudo, mas não", progress)
+        self.assertIn("complete: modules.length > 0 && assessment", progress)
+
     def test_portal_preserves_local_progress_and_certificate_preparation_flow(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
