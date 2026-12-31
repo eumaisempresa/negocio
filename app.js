@@ -14,6 +14,7 @@
   let privateRevocationCredentials = [];
   const pendingCertificateDeliveriesByIdentity = Object.create(null);
   const issuedCertificateResults = {};
+  let certificateIssueInFlight = false;
   let state = emptyState();
   const finalAttempts = Object.create(null);
   const finalAssessments = Object.create(null);
@@ -164,7 +165,9 @@
     if (!identity || accessMode !== 'account' || identity !== accountIdentity) return false;
     if (privateRevocationCredentials.includes(token)) return false;
     privateRevocationCredentials = [...privateRevocationCredentials, token];
-    if (location.hash.startsWith('#certificado/')) render();
+    // A entrega pode chegar durante a emissão. Não destrua o formulário que
+    // ainda está aguardando a resposta nem o documento que o handler criará.
+    if (location.hash.startsWith('#certificado/') && !certificateIssueInFlight) render();
     return true;
   }
   function restorePendingCertificateDeliveries(identity) {
@@ -262,6 +265,16 @@
     const token = result.displayRevocationToken;
     if (token !== undefined && token !== null && !(typeof token === 'string' && (!token.trim() || /^[a-f0-9]{64}$/i.test(token.trim())))) return false;
     return true;
+  }
+
+  function certificateDocumentDataComplete(course) {
+    return !!(course && typeof course.title === 'string' && course.title.trim()
+      && typeof course.summary === 'string' && course.summary.trim()
+      && typeof course.objective === 'string' && course.objective.trim()
+      && Number.isFinite(course.estimated_workload_hours) && course.estimated_workload_hours > 0
+      && Array.isArray(course.modules) && course.modules.length === 7
+      && course.modules.every((module) => module && typeof module.title === 'string' && module.title.trim()
+        && typeof module.outcome === 'string' && module.outcome.trim()));
   }
 
   function recordCompletionDates() {
@@ -842,6 +855,8 @@
         && typeof window.EUPlusV23Client.getCourseCertificationStatus === 'function'
         && typeof window.EUPlusV23Client.issueCourseCertificate === 'function' ? window.EUPlusV23Client : null;
       let issueConsentSaved = false;
+      let issueRequestPending = false;
+      let certificateIssued = false;
       let privateDocument = null;
       const printButton = actionButton('Imprimir certificado privado', 'button button-secondary', () => {
         if (!issueConsentSaved || !privateDocument || !document.body.contains(privateDocument)) {
@@ -852,6 +867,12 @@
       });
       printButton.disabled = true;
       const certStatus = el('p', 'status-line', certificateEnabled ? 'Serviço ativo: o backend verificará cadastro, aceite explícito persistido e avaliação final oficial antes de emitir.' : 'Indisponível: o serviço de validação precisa ser ativado; o contrato disponível não confirma persistência dos aceites, envio/validação da avaliação final nem consulta de elegibilidade; a emissão permanece desativada e o serviço de certificados permanece desativado.');
+      const refreshIssueButton = () => {
+        const name = input.value.trim();
+        const hasFullName = name.split(/\s+/).filter(Boolean).length >= 2;
+        show.disabled = !certificateEnabled || !certificateClient || issueRequestPending
+          || certificateIssued || !hasFullName || !consent.checked || !issueConsentSaved;
+      };
       const consentButton = actionButton('Salvar aceite de emissão', 'button button-secondary', () => {
         if (!certificateClient) { certStatus.textContent = 'Solicitação indisponível: não há contrato confirmado para persistir o aceite.'; return; }
         issueConsentSaved = false;
@@ -864,7 +885,7 @@
             printButton.disabled = true;
           }
           certStatus.textContent = consent.checked ? 'Aceite de emissão confirmado pelo serviço.' : 'Aceite de emissão retirado e impressão bloqueada.';
-        }).catch((error) => { certStatus.textContent = `Aceite de emissão não confirmado: ${error?.message || 'falha remota'}`; });
+        }).catch((error) => { certStatus.textContent = `Aceite de emissão não confirmado: ${error?.message || 'falha remota'}`; }).finally(refreshIssueButton);
       });
       const displayButton = actionButton('Salvar escolha de exibição pública', 'button button-secondary', () => {
         if (!certificateClient) { certStatus.textContent = 'Exibição pública indisponível: serviço desativado.'; return; }
@@ -883,7 +904,7 @@
           privateDocument = null;
           printButton.disabled = true;
           certStatus.textContent = 'Termos revogados; documento privado removido e impressão bloqueada.';
-        }).catch((error) => { certStatus.textContent = `Revogação não confirmada: ${error?.message || 'falha remota'}`; });
+        }).catch((error) => { certStatus.textContent = `Revogação não confirmada: ${error?.message || 'falha remota'}`; }).finally(refreshIssueButton);
       });
       const show = actionButton('Solicitar emissão', 'button button-primary', () => {
         const name = input.value.trim();
@@ -892,6 +913,9 @@
         if (!issueConsentSaved) { certStatus.textContent = 'Salve e aguarde a confirmação saved=true do aceite de emissão antes de solicitar.'; consent.focus(); return; }
         if (!certificateEnabled) { certStatus.textContent = 'Solicitação indisponível: não há contrato confirmado para persistir o aceite, validar a prova oficial e consultar a elegibilidade.'; return; }
         if (!certificateClient) { certStatus.textContent = 'Solicitação indisponível: sessão autenticada e cliente V23 não confirmados.'; return; }
+        issueRequestPending = true;
+        certificateIssueInFlight = true;
+        refreshIssueButton();
         certStatus.textContent = 'Consultando elegibilidade oficial…';
         certificateClient.getCourseCertificationStatus(course.course_id).then((result) => {
           const finalAssessment = result && result.finalAssessment;
@@ -899,18 +923,44 @@
           return certificateClient.issueCourseCertificate(course.course_id, name, true);
         }).then((result) => {
           if (!exactCertificateIssueResponse(result, name)) throw new Error('A resposta de emissão não confirmou os dados obrigatórios; eventual credencial de revogação pública deve ser válida.');
+          if (!certificateDocumentDataComplete(course)) throw new Error('Documento bloqueado: o modelo aprovado do certificado está incompleto para este curso.');
           privateDocument = el('section', 'certificate-private-document print-document');
           privateDocument.setAttribute('aria-label', 'Documento privado do certificado');
-          privateDocument.append(el('p', 'eyebrow', 'CERTIFICADO EU+'), el('h2', '', result.printedName), el('p', '', `Código de verificação: ${result.verificationCode}`), el('p', '', `Emitido em: ${result.issuedAt}`));
+          privateDocument.append(
+            el('p', 'eyebrow', 'CERTIFICADO EU+ NEGÓCIO'),
+            el('h1', '', 'Certificado de Formação do Negócio'),
+            el('h2', '', result.printedName),
+            el('p', '', `Trilha: EU+ Negócio · Curso: ${course.title}`),
+            el('p', '', `Carga horária estimada: ${course.estimated_workload_hours} horas`),
+            el('p', '', course.summary),
+            el('p', '', `Objetivo: ${course.objective}`),
+            el('h3', '', 'Módulos concluídos na formação'),
+            ...course.modules.map((module) => el('p', '', `Módulo ${module.number}: ${module.title} — ${module.outcome}`)),
+            el('p', '', `Código de verificação: ${result.verificationCode}`),
+            el('p', '', `Emitido em: ${result.issuedAt}`),
+            (() => { const signature = document.createElement('img'); signature.src = 'assets/bruno-vieira-signature.png'; signature.alt = 'Assinatura do responsável pela formação'; signature.className = 'certificate-signature'; return signature; })(),
+            el('p', '', 'Bruno Vieira · Responsável pela formação · CRA-ES 28692')
+          );
           wrap.insertBefore(privateDocument, form);
           printButton.disabled = false;
+          certificateIssued = true;
           certStatus.textContent = 'Emissão oficial confirmada pelo serviço.';
           show.disabled = true;
-        }).catch((error) => { certStatus.textContent = `Emissão bloqueada: ${error?.message || 'falha remota'}`; });
+        }).catch((error) => { certStatus.textContent = `Emissão bloqueada: ${error?.message || 'falha remota'}`; }).finally(() => {
+          issueRequestPending = false;
+          certificateIssueInFlight = false;
+          refreshIssueButton();
+        });
       });
-      show.disabled = !certificateEnabled;
+      input.addEventListener('input', refreshIssueButton);
+      input.addEventListener('change', refreshIssueButton);
+      consent.addEventListener('change', refreshIssueButton);
+      window.addEventListener('euplus:certificate-consent-changed', (event) => {
+        if (event.detail?.frontId === 'negocio') refreshIssueButton();
+      });
       form.append(label, input, el('p', 'field-help', 'O nome completo é usado somente para o certificado privado. Cadastro, sessão autenticada, aceite explícito persistido e avaliação final oficial aprovada são necessários; Books, quizzes, atividades e progresso não são enviados nem exigidos como requisito.'), consentLabel, publicConsentLabel, el('p', 'field-help', 'Sem consentimento público separado, nenhuma consulta deve revelar dados. A revogação dos termos remove o documento privado; revogar a exibição pública não remove o documento.'), el('div', 'actions-row no-print'));
       form.querySelector('.actions-row').append(consentButton, displayButton, revokeTermsButton, show, printButton); form.appendChild(certStatus); wrap.appendChild(form);
+      refreshIssueButton();
     }
     const nav = el('div', 'actions-row no-print');
     nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha', '#trilha'));

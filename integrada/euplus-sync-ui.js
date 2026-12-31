@@ -184,7 +184,7 @@
       return Promise.resolve().then(function(){ if(!client || typeof client[method] !== 'function') throw new Error('Contrato de certificado não disponível.'); return client[method](expected); }).then(function(result){
         if(requestGeneration !== certificateMutationGeneration || requestIdentity !== activeIdentity || account.hidden) return { stale: true };
         if(!certificateResultIsValid(kind,result,expected)) throw new Error('O serviço não confirmou saved=true e a escolha solicitada.');
-        input.checked=expected; accountCertificateResults[resultKey]=expected ? 'confirmed' : 'revoked'; renderCertificateConsentStatus();
+        input.checked=expected; accountCertificateResults[resultKey]=expected ? 'confirmed' : 'revoked'; renderCertificateConsentStatus(); announceCertificateConsent(resultKey, expected);
         say(expected ? (kind === 'issue' ? 'Aceite de emissão confirmado pelo serviço.' : 'Autorização de exibição confirmada pelo serviço.') : (kind === 'issue' ? 'Consentimento de emissão revogado pelo serviço.' : 'Autorização de exibição revogada pelo serviço.'));
         return { confirmed: true };
       }).catch(function(error){
@@ -200,6 +200,12 @@
       if (isNewAccount === true) detail.isNewAccount = true;
       var CustomEventCtor = target.CustomEvent || (target.ownerDocument && target.ownerDocument.defaultView && target.ownerDocument.defaultView.CustomEvent);
       if (typeof CustomEventCtor === 'function') target.dispatchEvent(new CustomEventCtor('euplus:access-mode-changed', { detail: detail }));
+    }
+    function announceCertificateConsent(kind, confirmed) {
+      var target = o.eventTarget || (root && root.document && root.document.defaultView) || (typeof window !== 'undefined' ? window : null);
+      if (!target || typeof target.dispatchEvent !== 'function') return;
+      var CustomEventCtor = target.CustomEvent || (target.ownerDocument && target.ownerDocument.defaultView && target.ownerDocument.defaultView.CustomEvent);
+      if (typeof CustomEventCtor === 'function') target.dispatchEvent(new CustomEventCtor('euplus:certificate-consent-changed', { detail: { frontId: text(o.frontId, 40), kind: kind, confirmed: confirmed === true, identityKey: activeIdentity } }));
     }
     function enabled(){ return !!(client && client.isEnabled); }
     function identityOf(r){ var a=obj(r); return text(a.accountId||a.accountEmail||a.email||(client&&client.getSessionToken&&client.getSessionToken()),4096); }

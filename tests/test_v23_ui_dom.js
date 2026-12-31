@@ -229,3 +229,68 @@ test('DOM certificado: display revogado preserva documento, termos revogados rem
     assert.equal(find(/Imprimir certificado privado/).disabled, true);
   } finally { dom.window.close(); }
 });
+
+test('DOM certificado: solicitar emissão começa desabilitado com nome vazio e aceite desmarcado', async () => {
+  const client = clientMock({
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'EU-3', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' }),
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    const show = find(/Solicitar emissão/);
+    assert.equal(show.disabled, true);
+    const input = window.document.querySelector(`#certificate-name-${COURSE_ID}`);
+    const consent = window.document.querySelector(`#certificate-consent-${COURSE_ID}`);
+    input.value = 'Ana Silva';
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.equal(show.disabled, true);
+    consent.checked = true;
+    consent.dispatchEvent(new window.Event('change', { bubbles: true }));
+    assert.equal(show.disabled, true, 'aceite visual não substitui persistência confirmada');
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: emissão permanece desabilitada enquanto aceite e consulta estão pendentes', async () => {
+  let resolveConsent;
+  let resolveStatus;
+  const client = clientMock({
+    setCertificateConsent: async () => new Promise((resolve) => { resolveConsent = resolve; }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => new Promise((resolve) => { resolveStatus = resolve; }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'EU-4', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' }),
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    const input = window.document.querySelector(`#certificate-name-${COURSE_ID}`);
+    const consent = window.document.querySelector(`#certificate-consent-${COURSE_ID}`);
+    const show = find(/Solicitar emissão/);
+    input.value = 'Ana Silva';
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    consent.checked = true;
+    consent.dispatchEvent(new window.Event('change', { bubbles: true }));
+    find(/Salvar aceite de emissão/).click();
+    await new Promise((r) => setTimeout(r, 5));
+    assert.equal(show.disabled, true);
+    resolveConsent({ saved: true, certificateConsent: true, certificateIssueConsent: true });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(show.disabled, false);
+    show.click();
+    await new Promise((r) => setTimeout(r, 5));
+    assert.equal(show.disabled, true);
+    resolveStatus({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(show.disabled, true, 'emissão concluída não pode ser reenviada');
+  } finally { dom.window.close(); }
+});
