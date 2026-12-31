@@ -16,13 +16,13 @@ function certificateBlock() {
   return app.slice(start, end);
 }
 
-test('certificado permanece bloqueado sem flag mesmo com wrappers V23 fiéis', () => {
-  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED\s*=\s*false/);
+test('certificado fica habilitado pela flag, mantendo wrappers V23 e guardas remotas', () => {
+  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED\s*=\s*true/);
   for (const endpoint of ['startFinalAssessment', 'submitFinalAssessment', 'setCertificateConsent', 'setCertificateDisplayConsent', 'getCourseCertificationStatus']) {
     assert.match(client, new RegExp(`function ${endpoint}\\b`), `wrapper V23 ausente: ${endpoint}`);
   }
   assert.match(app, /não há contrato confirmado para persistir o aceite/);
-  assert.match(app, /a emissão permanece desativada/);
+  assert.match(app, /A emissão, impressão e exportação dependem da confirmação desses requisitos pelo serviço real/);
 });
 
 test('recusa de aceite impede solicitação antes de qualquer integração', () => {

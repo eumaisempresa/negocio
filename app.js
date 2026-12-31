@@ -802,10 +802,10 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `Cursos são abertos. A elegibilidade depende de cadastro, aceite explícito dos termos e autorização de emissão persistidos no serviço, além da avaliação final oficial com pelo menos 70%; quizzes, Book, atividades e progresso são opcionais. A emissão, impressão e exportação permanecem bloqueadas até que o contrato real seja confirmado; esta versão não emite registros locais.`));
+    heading.append(el('p', 'eyebrow', 'EU+ NEGÓCIO · RECONHECIMENTO'), el('h1', '', 'Solicitação de certificado'), el('p', '', `Cursos são abertos. A elegibilidade depende de cadastro, aceite explícito dos termos e autorização de emissão persistidos no serviço, além da avaliação final oficial com pelo menos 70%; quizzes, Book, atividades e progresso são opcionais. A emissão, impressão e exportação dependem da confirmação desses requisitos pelo serviço real; esta versão não emite registros locais.`));
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisito do certificado'), el('p', '', 'Somente o serviço real pode confirmar cadastro, aceite explícito dos termos/autorização de emissão e avaliação final oficial aprovada com pelo menos 70%. O resultado local da prova é apenas informativo e não cria elegibilidade.'), el('p', '', `${progress.modules} de 7 quizzes e ${progress.books} de 7 registros do Book acompanhados opcionalmente; eles não bloqueiam o certificado.`));
-      const status = el('p', 'feedback', 'A emissão só estará disponível quando o serviço de certificados estiver explicitamente ativado.');
+      const status = el('p', 'feedback', 'A emissão depende da confirmação dos requisitos pelo serviço de certificados.');
     req.appendChild(status);
     wrap.append(heading, req);
     {
