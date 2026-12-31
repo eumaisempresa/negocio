@@ -101,6 +101,31 @@ test('emissão V23 exige flag, consentimento local e sessão, e não reenvia con
   assert.equal(disabledCalls.length, 0);
 });
 
+test('consentimentos são persistíveis com flag desligada, mas emissão continua bloqueada', async () => {
+  const calls = [];
+  const client = authenticatedClient(calls, {
+    certificateEnabled: false,
+    results: {
+      mfSetCertificateConsent: { saved: true, certificateConsent: true, certificateIssueConsent: true },
+      mfSetCertificateDisplayConsent: { saved: true, certificateDisplayConsent: true },
+    },
+  });
+  assert.deepEqual(await client.setCertificateConsent(true), {
+    saved: true, certificateConsent: true, certificateIssueConsent: true,
+  });
+  assert.deepEqual(await client.setCertificateDisplayConsent(true), {
+    saved: true, certificateDisplayConsent: true,
+  });
+  assert.deepEqual(last(calls, 'mfSetCertificateConsent').payload, {
+    sessionToken: 'session-registered', consent: true,
+  });
+  assert.deepEqual(last(calls, 'mfSetCertificateDisplayConsent').payload, {
+    sessionToken: 'session-registered', consent: true,
+  });
+  await assert.rejects(client.issueCourseCertificate('curso-07', 'Ana Silva', true), /desativado/);
+  assert.equal(calls.filter((call) => call.message.action === 'mfIssueCourseCertificate').length, 0);
+});
+
 test('todos os métodos autenticados recusam ausência de token sem RPC', async () => {
   const calls = [];
   const client = bridgeClient(calls, { certificateEnabled: true });

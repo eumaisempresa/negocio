@@ -384,12 +384,10 @@
       return call('mfSaveLearningState', { sessionToken, frontId: settings.frontId, expectedRevision: expectedRevision == null ? 0 : expectedRevision, state });
     }
     function setCertificateConsent(consent) {
-      requireCertificateService();
       if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para emitir certificado.'));
       return transport.request('mfSetCertificateConsent', { sessionToken: authenticatedToken(sessionToken), consent });
     }
     function setCertificateDisplayConsent(consent) {
-      requireCertificateService();
       if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para exibição pública.'));
       return transport.request('mfSetCertificateDisplayConsent', { sessionToken: authenticatedToken(sessionToken), consent });
     }
