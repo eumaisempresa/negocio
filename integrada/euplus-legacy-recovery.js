@@ -118,7 +118,8 @@
     </section>`;
     const $ = (selector) => root.querySelector(selector);
     const consent = $('[data-consent]'), readButton = $('[data-read]'), status = $('[data-status]'), actions = $('[data-actions]'), warning = $('[data-warning]'), confirmReplace = $('[data-confirm-replace]');
-    function hideForMode() { root.hidden = !isTemporary(opts.getMode); if (root.hidden) resetUI(false); }
+    let newLearner = false;
+    function hideForMode() { root.hidden = newLearner || !isTemporary(opts.getMode); if (root.hidden) resetUI(false); }
     function resetUI(showMessage) { recovery.reset(); consent.checked = false; readButton.disabled = true; actions.hidden = true; warning.hidden = true; confirmReplace.hidden = true; status.textContent = showMessage ? 'Cancelado. A cópia lida foi descartada; nenhuma substituição foi feita.' : ''; }
     function setMode() { hideForMode(); }
     consent.addEventListener('change', () => { readButton.disabled = !consent.checked; });
@@ -130,7 +131,7 @@
     confirmReplace.addEventListener('click', () => { try { recovery.replace(); status.textContent = 'Estado substituído somente na sessão temporária; a cópia original foi preservada.'; } catch (error) { status.textContent = error.message; } });
     const eventTarget = opts.eventTarget || (typeof window !== 'undefined' ? window : null);
     const mountedFront = recovery.front;
-    if (eventTarget && eventTarget.addEventListener) eventTarget.addEventListener('euplus:access-mode-changed', (event) => { const detail = event && event.detail || {}; if (!detail.frontId || detail.frontId === mountedFront) { resetUI(false); hideForMode(); } });
+    if (eventTarget && eventTarget.addEventListener) eventTarget.addEventListener('euplus:access-mode-changed', (event) => { const detail = event && event.detail || {}; if (!detail.frontId || detail.frontId === mountedFront) { if (detail.isNewAccount === true) newLearner = true; resetUI(false); hideForMode(); } });
     hideForMode();
     return { recovery, root, setMode };
   }

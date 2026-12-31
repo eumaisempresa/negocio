@@ -116,7 +116,7 @@ class CurriculumTests(unittest.TestCase):
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)
         self.assertIn("euplus.negocio.progress.v1", app)
         self.assertIn("Solicitação de certificado", app)
-        self.assertIn("nome completo impresso", app)
+        self.assertIn("Nome completo impresso", app)
         self.assertNotIn("google.script.run", app)
         self.assertNotIn("EMPREENDER", app)
 

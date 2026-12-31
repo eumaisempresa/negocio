@@ -60,3 +60,24 @@ test('recuperação legada montada em jsdom reage ao signalMode sem ReferenceErr
   assert.doesNotThrow(() => mounted.recovery.confirm(true));
   dom.window.close();
 });
+
+test('recuperação legada fica oculta para novo aluno após evento explícito de nova conta', () => {
+  const dom = new JSDOM('<!doctype html><main data-euplus-legacy-recovery></main>', { url: 'http://localhost/' + FRONT_ID + '/' });
+  const { window } = dom;
+  const mounted = recoveryApi.mountLegacyRecovery({
+    root: window.document.querySelector('[data-euplus-legacy-recovery]'),
+    eventTarget: window,
+    frontId: FRONT_ID,
+    storage: new MapStorage(),
+    getMode: () => 'temporary',
+    getState: () => REQUIRED,
+    normalizeLegacy: (value) => value,
+    replaceState: () => true,
+  });
+  assert.equal(mounted.root.hidden, false);
+  window.dispatchEvent(new window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: FRONT_ID, isNewAccount: true } }));
+  assert.equal(mounted.root.hidden, true);
+  mounted.setMode();
+  assert.equal(mounted.root.hidden, true);
+  dom.window.close();
+});

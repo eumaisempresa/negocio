@@ -117,10 +117,24 @@ test('DOM gate falso: prova e certificado não chamam start/submit/status/consen
     window.location.hash = `#certificado/${COURSE_ID}`;
     window.dispatchEvent(new window.HashChangeEvent('hashchange'));
     await new Promise((r) => setTimeout(r, 50));
-    assert.ok(window.document.querySelector('button[disabled]'));
+    assert.equal(window.document.querySelector(`#certificate-name-${COURSE_ID}`), null);
+    assert.match(window.document.querySelector('.certificate-disabled').textContent, /serviço de certificados está desligado/i);
     window.document.querySelectorAll('button:not([disabled])').forEach((button) => button.click());
     await new Promise((r) => setTimeout(r, 50));
     assert.deepEqual(client.calls, []);
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: nome completo é obrigatório quando o serviço está ativo', async () => {
+  const dom = await domWithClient(clientMock(), true);
+  try {
+    dom.window.location.hash = `#certificado/${COURSE_ID}`;
+    dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    const input = dom.window.document.querySelector(`#certificate-name-${COURSE_ID}`);
+    assert.equal(input.required, true);
+    assert.equal(input.getAttribute('aria-required'), 'true');
+    assert.match(dom.window.document.querySelector(`label[for="certificate-name-${COURSE_ID}"]`).textContent, /Nome completo/i);
   } finally { dom.window.close(); }
 });
 

@@ -152,3 +152,11 @@
 
 /* Correção visual: o link do cartão deve ocupar a largura do item, não sua largura intrínseca. */
 .public-course-link{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.35rem .6rem;align-items:start;width:100%;min-width:0;grid-column:1 / -1;}
+
+
+/* Cards navegáveis e estado explícito de certificação desligada. */
+.course-card[role="link"],.module-card[role="link"]{cursor:pointer}
+.course-card[role="link"]:hover,.module-card[role="link"]:hover{border-color:var(--gold);transform:translateY(-1px)}
+.course-card[role="link"]:focus-visible,.module-card[role="link"]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.certificate-disabled{border-left:4px solid var(--gold);background:#f8f4e9}
+.certificate-disabled h2{margin-top:0}

@@ -196,13 +196,6 @@
     for (const course of courses) {
       const progress = courseProgress(course);
       if (progress.complete) continue;
-      for (const module of course.modules) {
-        const passed = moduleState(course.course_id, module.number).passed === true;
-        const bookComplete = EUPlusProgress.hasMinimumText(bookValue(course.course_id, module.number), MIN_BOOK_CHARS);
-        if (!passed || !bookComplete) {
-          return { href: `#curso/${course.course_id}/modulo/${module.number}`, title: `${course.title} · módulo ${module.number}` };
-        }
-      }
       if (!progress.assessment) return { href: `#prova/${course.course_id}`, title: `${course.title} · mini-prova` };
     }
     return { href: '#volume', title: 'volume final da trilha' };
@@ -278,9 +271,15 @@
       top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
       card.append(top, el('h3', '', course.title), el('p', '', course.summary));
       const mini = el('div', 'progress-mini');
-      const activityStatus = progress.complete ? 'Avaliação final aprovada. Quizzes, Book e atividades são opcionais.' : `${progress.books}/7 atividades do Book · avaliação final ${progress.assessment ? 'aprovada' : 'pendente'}`;
+      const activityStatus = progress.complete ? 'Avaliação final aprovada. Quizzes, Book e atividades são opcionais.' : `Book opcional · avaliação final ${progress.assessment ? 'aprovada' : 'pendente'}`;
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
-      card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
+      const courseLink = link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary');
+      card.append(mini, courseLink);
+      card.setAttribute('role', 'link');
+      card.tabIndex = 0;
+      const openCard = (event) => { if (event.target.closest('a,button')) return; window.location.hash = `#curso/${course.course_id}`; };
+      card.addEventListener('click', openCard);
+      card.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a,button')) { event.preventDefault(); openCard(event); } });
       grid.appendChild(card);
     });
     content.appendChild(grid);
@@ -322,7 +321,13 @@
       card.append(el('span', 'module-index', passed ? '✓' : String(module.number)));
       const info = document.createElement('div');
       info.append(el('h3', '', module.title), el('p', '', module.outcome));
-      card.append(info, link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary'));
+      const moduleLink = link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary');
+      card.append(info, moduleLink);
+      card.setAttribute('role', 'link');
+      card.tabIndex = 0;
+      const openModuleCard = (event) => { if (event.target.closest('a,button')) return; window.location.hash = `#curso/${course.course_id}/modulo/${module.number}`; };
+      card.addEventListener('click', openModuleCard);
+      card.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a,button')) { event.preventDefault(); openModuleCard(event); } });
       list.appendChild(card);
     });
     wrap.appendChild(list);
@@ -375,7 +380,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador e pode ser perdida ao recarregar ou fechar este navegador; o salvamento em conta não está confirmado. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador e pode ser perdida ao recarregar ou fechar este navegador; o salvamento em conta não está confirmado. O Book é opcional, não desbloqueia a trilha e não é requisito do certificado. Para acompanhar a atividade, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -530,7 +535,7 @@
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
-    heading.append(el('p', 'eyebrow', `EU+ NEGÓCIO · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam neste navegador; o salvamento em conta não está confirmado. Você pode imprimir ou salvar o Book em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ NEGÓCIO · BOOK DO CURSO`), el('h1', '', course.title), el('span', 'pill', 'Book opcional'), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam neste navegador; o salvamento em conta não está confirmado. O Book é opcional, não desbloqueia a trilha e não é requisito do certificado. Você pode imprimir ou salvar o Book em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -568,7 +573,7 @@
         updateCount();
         persist();
       });
-      section.append(label, area, count, el('p', 'field-help', `A atividade conta como concluída a partir de ${MIN_BOOK_CHARS} caracteres.`));
+      section.append(label, area, count, el('p', 'field-help', `O Book é opcional e não é requisito do certificado. Para acompanhar esta atividade, use pelo menos ${MIN_BOOK_CHARS} caracteres.`));
       wrap.appendChild(section);
     });
     const closing = el('section', 'book-module print-document');
@@ -635,13 +640,15 @@
     panel.appendChild(el('h3', '', 'Revise sua entrega'));
     panel.appendChild(el('p', '', 'Dê uma nota inteira de 0 a 10 em cada critério. A soma máxima é 30 pontos; a aprovação começa em 70% (21 de 30). Você pode voltar, editar e revisar a mini-prova.'));
     const rubric = el('div', 'rubric');
+    const rubricCriteria = Array.isArray(course.final_assessment.rubric) ? course.final_assessment.rubric : [];
+    if (!rubricCriteria.length) panel.appendChild(el('p', 'empty-note', 'A autoavaliação desta mini-prova ainda não está disponível. Nenhuma conclusão ou elegibilidade será criada sem os critérios oficiais.'));
     const hasNumericScores = Array.isArray(saved.rubricScores);
     const hasLegacyCompletion = !hasNumericScores
-      && course.final_assessment.rubric.length > 0
-      && course.final_assessment.rubric.every((_, index) => saved.rubric?.[String(index)] === true);
+      && rubricCriteria.length > 0
+      && rubricCriteria.every((_, index) => saved.rubric?.[String(index)] === true);
     const savedScores = hasNumericScores ? saved.rubricScores : [];
     const scoreInputs = [];
-    course.final_assessment.rubric.forEach((criterion, index) => {
+    rubricCriteria.forEach((criterion, index) => {
       const label = el('label', 'rubric-score');
       const title = typeof criterion === 'string' ? criterion : String(criterion?.criterion || criterion?.title || `Critério ${index + 1}`);
       const description = typeof criterion === 'string' ? '' : String(criterion?.description || '');
@@ -669,7 +676,7 @@
         assessment[course.course_id].completed = false;
         assessment[course.course_id].remoteValidated = false;
         persist();
-        const currentScore = EUPlusProgress.calculateRubricScore(assessment[course.course_id].rubricScores, course.final_assessment.rubric.length);
+        const currentScore = EUPlusProgress.calculateRubricScore(assessment[course.course_id].rubricScores, rubricCriteria.length);
         status.textContent = currentScore
           ? `${currentScore.scorePercent}% (${currentScore.rawScore}/${currentScore.maxScore}); ${currentScore.passed ? 'atingiu' : 'ainda não atingiu'} o mínimo de ${currentScore.passScore}%.`
           : 'Atribua uma nota de 0 a 10 para cada critério. A mini-prova ainda não foi concluída.';
@@ -681,7 +688,7 @@
     });
     panel.appendChild(rubric);
     const assessmentComplete = courseProgress(course).assessment;
-    const currentScore = EUPlusProgress.calculateRubricScore(savedScores, course.final_assessment.rubric.length);
+    const currentScore = EUPlusProgress.calculateRubricScore(savedScores, rubricCriteria.length);
     const remoteClient = v23AssessmentClient();
     const activeAttempt = remoteClient && finalAttempts[course.course_id]
       && finalAttempts[course.course_id].sessionToken === remoteClient.getSessionToken()
@@ -716,6 +723,7 @@
     }) : null;
     if (start) panel.appendChild(start);
     finish = actionButton(remoteClient ? 'Enviar avaliação oficial' : (assessmentComplete ? 'Atualizar mini-prova' : 'Concluir mini-prova'), 'button button-primary', () => {
+      if (!rubricCriteria.length) { status.textContent = 'A autoavaliação oficial ainda não está disponível para esta mini-prova.'; return; }
       const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
       const justification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
       if (!EUPlusProgress.hasMinimumText(text, MIN_ASSESSMENT_CHARS)) { status.textContent = `Escreva uma entrega própria com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres.`; panel.querySelector(`#assessment-${course.course_id}`).focus(); return; }
@@ -735,7 +743,7 @@
         }).catch((error) => { status.textContent = `Avaliação não aprovada pelo serviço: ${error?.message || 'falha remota'}`; });
         return;
       }
-      const scoreResult = EUPlusProgress.calculateRubricScore(rubricScores, course.final_assessment.rubric.length);
+      const scoreResult = EUPlusProgress.calculateRubricScore(rubricScores, rubricCriteria.length);
       if (!scoreResult) { status.textContent = 'Atribua uma nota inteira de 0 a 10 para cada critério antes de enviar.'; scoreInputs.find((input) => input.value === '')?.focus(); return; }
       const assessment = ensureObject(state, 'assessments');
       assessment[course.course_id] = { ...assessment[course.course_id], text, justification, rubricScores: scoreResult.rubricScores, rawScore: scoreResult.rawScore, maxScore: scoreResult.maxScore, scorePercent: scoreResult.scorePercent, passScore: scoreResult.passScore, completed: scoreResult.passed, remoteValidated: false };
@@ -778,11 +786,24 @@
     req.appendChild(status);
     wrap.append(heading, req);
     {
+      const certificateEnabled = typeof EUPlusMF_CERTIFICATE_ENABLED !== 'undefined' && EUPlusMF_CERTIFICATE_ENABLED === true;
+      if (!certificateEnabled) {
+        const disabledPanel = el('section', 'panel certificate-disabled no-print');
+        disabledPanel.setAttribute('aria-disabled', 'true');
+        disabledPanel.append(el('h2', '', 'Certificado indisponível no momento'), el('p', '', 'O serviço de certificados está desligado nesta frente. O formulário permanece oculto e nenhum aceite, nome ou solicitação será enviado. A trilha, o Book, os quizzes e a avaliação final continuam abertos, e não são requisitos entre si.'), el('p', 'status-line', 'A certificação só poderá ser solicitada quando o serviço real for explicitamente ativado e confirmado.'));
+        wrap.appendChild(disabledPanel);
+        const nav = el('div', 'actions-row no-print');
+        nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha', '#trilha'));
+        wrap.appendChild(nav); page.appendChild(wrap); setMain(page);
+        return;
+      }
       const form = el('section', 'panel no-print');
-      const label = el('label', 'field-label', 'nome completo impresso');
+      const label = el('label', 'field-label', 'Nome completo impresso');
       label.htmlFor = `certificate-name-${course.course_id}`;
       const input = el('input', 'text-input');
       input.id = label.htmlFor; input.type = 'text'; input.autocomplete = 'name';
+      input.required = true;
+      input.setAttribute('aria-required', 'true');
       input.value = state.certificates[course.course_id]?.name || '';
       const consentLabel = el('label', 'euplus-consent-check');
       const consent = document.createElement('input'); consent.type = 'checkbox'; consent.checked = false; consent.id = `certificate-consent-${course.course_id}`;
@@ -791,7 +812,6 @@
       const publicConsentLabel = el('label', 'euplus-consent-check');
       const publicConsent = document.createElement('input'); publicConsent.type = 'checkbox'; publicConsent.checked = false; publicConsent.id = `certificate-public-consent-${course.course_id}`;
       publicConsentLabel.append(publicConsent, el('span', '', 'Exibição pública (opcional e independente): autorizo revelar somente meu primeiro nome e a data de conclusão quando a integração real estiver ativa. A autorização começa desmarcada e poderá ser revogada no serviço.'));
-      const certificateEnabled = typeof EUPlusMF_CERTIFICATE_ENABLED !== 'undefined' && EUPlusMF_CERTIFICATE_ENABLED === true;
       const certificateClient = certificateEnabled && window.EUPlusV23Client
         && typeof window.EUPlusV23Client.setCertificateConsent === 'function'
         && typeof window.EUPlusV23Client.setCertificateDisplayConsent === 'function'
@@ -928,7 +948,7 @@
     }
     if (!courses.length) {
       const page = el('section', 'loading-panel');
-      page.append(el('p', 'eyebrow', 'EU+'), el('h1', '', 'Preparando sua trilha'), el('p', '', 'Os cursos e materiais estão sendo carregados.'));
+      page.append(el('p', 'eyebrow', 'EU+'), el('h1', '', 'Preparando sua trilha'), el('p', '', 'Carregando os 10 cursos e 70 módulos. Aguarde um instante.'));
       setMain(page);
       return;
     }
