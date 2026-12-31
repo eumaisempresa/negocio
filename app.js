@@ -634,6 +634,7 @@
     const activeAttempt = remoteClient && finalAttempts[course.course_id]
       && finalAttempts[course.course_id].sessionToken === remoteClient.getSessionToken() ? finalAttempts[course.course_id] : null;
     const rubricCriteria = Array.isArray(assessmentSpec.rubric) ? assessmentSpec.rubric : [];
+    const rubricMode = assessmentSpec.rubricMode || assessmentSpec.scoreMode || assessmentSpec.mode || 'numeric';
     if (!official && remoteClient && !finalAssessmentLoads[course.course_id]) {
       finalAssessmentLoads[course.course_id] = true;
       status.textContent = 'Carregando conteúdo oficial da prova…';
@@ -656,9 +657,13 @@
     rubricCriteria.forEach((criterion, index) => {
       const label = el('label', 'rubric-score'); const title = typeof criterion === 'string' ? criterion : String(criterion?.criterion || criterion?.title || `Critério ${index + 1}`); const description = typeof criterion === 'string' ? '' : String(criterion?.description || '');
       const copy = el('span', 'rubric-score-copy'); copy.append(el('strong', '', title)); if (description) copy.append(el('span', '', description));
-      const input = document.createElement('select'); input.id = `assessment-score-${course.course_id}-${index}`; input.disabled = !fieldsEnabled; input.setAttribute('aria-label', `Nota de 0 a 10 — ${title}`);
-      const placeholder = el('option', '', 'Selecione uma nota'); placeholder.value = ''; placeholder.disabled = true; placeholder.selected = !Number.isSafeInteger(saved.rubricScores?.[index]); input.appendChild(placeholder);
-      for (let value = 0; value <= 10; value += 1) { const option = el('option', '', String(value)); option.value = String(value); option.selected = saved.rubricScores?.[index] === value; input.appendChild(option); }
+      const input = document.createElement(rubricMode === 'boolean' ? 'input' : 'select'); input.id = `assessment-score-${course.course_id}-${index}`; input.disabled = !fieldsEnabled; input.setAttribute('aria-label', rubricMode === 'boolean' ? `Critério — ${title}` : `Nota de 0 a 10 — ${title}`);
+      if (rubricMode === 'boolean') {
+        input.type = 'checkbox'; input.checked = saved.rubricScores?.[index] === true;
+      } else {
+        const placeholder = el('option', '', 'Selecione uma nota'); placeholder.value = ''; placeholder.disabled = true; placeholder.selected = !Number.isSafeInteger(saved.rubricScores?.[index]); input.appendChild(placeholder);
+        for (let value = 0; value <= 10; value += 1) { const option = el('option', '', String(value)); option.value = String(value); option.selected = saved.rubricScores?.[index] === value; input.appendChild(option); }
+      }
       scoreInputs.push(input); label.append(copy, input); rubric.appendChild(label);
     });
     panel.appendChild(rubric);
@@ -666,16 +671,40 @@
     status.textContent = !remoteClient ? 'É necessário entrar na conta para carregar e iniciar a prova oficial.' : remoteApproved ? `Avaliação oficial aprovada com ${saved.officialScore}%.` : activeAttempt ? 'Tentativa oficial iniciada. Preencha todos os campos obrigatórios e envie uma única vez.' : 'Entre na conta e inicie uma tentativa oficial; nenhum estado local cria aprovação.';
     const start = remoteClient && !activeAttempt ? actionButton('Iniciar avaliação oficial', 'button button-primary', () => { start.disabled = true; status.textContent = 'Iniciando avaliação oficial…'; remoteClient.startFinalAssessment(course.course_id).then((result) => { if (!result || result.started !== true || typeof result.attemptToken !== 'string' || !/^[a-f0-9]{64}$/i.test(result.attemptToken.trim())) throw new Error('O serviço não confirmou started=true e um attemptToken válido.'); finalAttempts[course.course_id] = { attemptToken: result.attemptToken.trim(), sessionToken: remoteClient.getSessionToken(), expiresAt: result.expiresAt }; renderAssessment(course); }).catch((error) => { start.disabled = false; status.textContent = `Não foi possível iniciar a avaliação oficial: ${error?.message || 'falha remota'}`; }); }) : null;
     if (start) panel.appendChild(start);
+    const readAssessmentValues = () => ({
+      text: panel.querySelector(`#assessment-${course.course_id}`).value.trim(),
+      justification: panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim(),
+      rubricScores: scoreInputs.map((input) => rubricMode === 'boolean' ? (input.checked ? true : null) : (input.value === '' ? null : Number(input.value)))
+    });
+    const assessmentIsComplete = () => {
+      if (!activeAttempt) return false;
+      const values = readAssessmentValues();
+      const textMinimum = official?.minTextChars || MIN_ASSESSMENT_CHARS;
+      const justificationMinimum = official?.minJustificationChars || EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS;
+      return EUPlusProgress.hasMinimumText(values.text, textMinimum)
+        && EUPlusProgress.hasMinimumText(values.justification, justificationMinimum)
+        && values.rubricScores.length === rubricCriteria.length
+        && (rubricMode === 'boolean'
+          ? values.rubricScores.every((value) => value === true)
+          : values.rubricScores.every((value) => Number.isSafeInteger(value) && value >= 0 && value <= 10));
+    };
     const finish = actionButton(remoteClient ? 'Enviar avaliação oficial' : 'Entrar para fazer a prova', 'button button-primary', () => {
       if (!remoteClient) { status.textContent = 'Sessão autenticada necessária para a prova oficial.'; return; }
       const attempt = finalAttempts[course.course_id]; if (!attempt || attempt.sessionToken !== remoteClient.getSessionToken()) { status.textContent = 'Inicie novamente a avaliação oficial nesta sessão autenticada.'; return; }
-      const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim(), justification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim(), rubricScores = scoreInputs.map((input) => input.value === '' ? null : Number(input.value));
+      const { text, justification, rubricScores } = readAssessmentValues();
       if (!EUPlusProgress.hasMinimumText(text, official?.minTextChars || MIN_ASSESSMENT_CHARS)) { status.textContent = `Escreva uma entrega com pelo menos ${official?.minTextChars || MIN_ASSESSMENT_CHARS} caracteres.`; return; }
       if (!EUPlusProgress.hasMinimumText(justification, official?.minJustificationChars || EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS)) { status.textContent = `Escreva uma justificativa com pelo menos ${official?.minJustificationChars || EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres.`; return; }
-      if (rubricScores.some((value) => !Number.isSafeInteger(value) || value < 0 || value > 10)) { status.textContent = 'Atribua uma nota inteira de 0 a 10 a cada critério.'; return; }
+      if (rubricMode === 'boolean' ? rubricScores.some((value) => value !== true) : rubricScores.some((value) => !Number.isSafeInteger(value) || value < 0 || value > 10)) { status.textContent = rubricMode === 'boolean' ? 'Responda a cada critério da rubrica.' : 'Atribua uma nota inteira de 0 a 10 a cada critério.'; return; }
       finish.disabled = true; status.textContent = 'Enviando avaliação oficial…'; remoteClient.submitFinalAssessment(course.course_id, attempt.attemptToken, { text, justification, rubricScores }).then((result) => { if (!result || result.submitted !== true || typeof result.score !== 'number' || !Number.isFinite(result.score)) throw new Error('Resposta ambígua: o serviço não confirmou submitted e score.'); const a = ensureObject(state, 'assessments'); a[course.course_id] = { ...a[course.course_id], text, justification, rubricScores, completed: result.passed === true && result.score >= 70, remoteValidated: true, officialScore: result.score, officialSubmitted: result.submitted === true, officialPassed: result.passed === true, officialFeedback: Array.isArray(result.feedback) ? result.feedback : [] }; persist(result.passed === true && result.score >= 70 ? 'Avaliação oficial aprovada pelo serviço.' : `Avaliação oficial registrada com ${result.score}%; abaixo do mínimo.`); finalAttempts[course.course_id] = null; renderAssessment(course); }).catch((error) => { finish.disabled = false; status.textContent = `Avaliação não aprovada pelo serviço: ${error?.message || 'falha remota'}`; });
     });
-    finish.disabled = !activeAttempt; panel.append(status, finish);
+    const refreshFinishState = () => {
+      finish.disabled = !assessmentIsComplete();
+    };
+    [panel.querySelector(`#assessment-${course.course_id}`), panel.querySelector(`#assessment-justification-${course.course_id}`), ...scoreInputs].forEach((input) => {
+      input?.addEventListener('input', refreshFinishState);
+      input?.addEventListener('change', refreshFinishState);
+    });
+    refreshFinishState(); panel.append(status, finish);
     const actionsRow = el('div', 'actions-row no-print'); actionsRow.appendChild(link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary')); panel.appendChild(actionsRow);
     if (courseProgress(course).assessment) { const invitation = contributionInvitation(); panel.appendChild(invitation); }
     wrap.appendChild(panel); page.appendChild(wrap); setMain(page);

@@ -24,7 +24,7 @@ function localFetch(input) {
   return Promise.resolve({ ok: true, json: async () => JSON.parse(fs.readFileSync(file, 'utf8')) });
 }
 
-async function makeDom() {
+async function makeDom(client = null) {
   const dom = new JSDOM('<!doctype html><main id="app" tabindex="-1"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
     url: 'http://local.test/negocio/#prova/curso-01',
     runScripts: 'outside-only',
@@ -32,6 +32,7 @@ async function makeDom() {
   });
   const { window } = dom;
   window.fetch = localFetch;
+  if (client) window.EUPlusV23Client = client;
   window.confirm = () => false;
   window.scrollTo = () => {};
   window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -108,4 +109,59 @@ test('DOM sem sessão: registro legado é preservado sem inventar nota ou elegib
   } finally {
     dom.window.close();
   }
+});
+
+test('DOM com tentativa iniciada mantém envio bloqueado até todos os campos válidos e aceita reprovação', async () => {
+  const calls = [];
+  const client = {
+    getSessionToken: () => 'session-valid',
+    getFinalAssessment: async () => ({
+      available: true,
+      title: 'Prova oficial',
+      challenge: 'Desafio oficial',
+      deliverable: 'Entrega oficial',
+      rubric: ['Critério A', 'Critério B', 'Critério C'],
+      minTextChars: 150,
+      minJustificationChars: 80,
+      mode: 'numeric',
+    }),
+    startFinalAssessment: async () => ({ started: true, attemptToken: 'a'.repeat(64), expiresAt: '2099-01-01T00:00:00.000Z' }),
+    submitFinalAssessment: async (...args) => {
+      calls.push(args);
+      return { submitted: true, score: 0, passed: false, feedback: ['Reprovada'] };
+    },
+  };
+  const dom = await makeDom(client);
+  try {
+    const { window } = dom;
+    const start = [...window.document.querySelectorAll('button')].find((button) => button.textContent === 'Iniciar avaliação oficial');
+    assert.ok(start, 'botão de início presente');
+    start.click();
+    for (let i = 0; i < 100 && window.document.body.contains(start); i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    const finish = [...window.document.querySelectorAll('button')].find((button) => button.textContent === 'Enviar avaliação oficial');
+    assert.ok(finish, 'botão de envio presente após iniciar');
+    assert.equal(finish.disabled, true, 'envio permanece desabilitado vazio');
+
+    const text = window.document.querySelector(`#assessment-${COURSE_ID}`);
+    const justification = window.document.querySelector(`#assessment-justification-${COURSE_ID}`);
+    const scores = [...window.document.querySelectorAll(`select[id^="assessment-score-${COURSE_ID}-"]`)];
+    text.value = 'e'.repeat(149); text.dispatchEvent(new window.Event('input', { bubbles: true }));
+    justification.value = 'j'.repeat(80); justification.dispatchEvent(new window.Event('input', { bubbles: true }));
+    scores.forEach((select) => { select.value = '0'; select.dispatchEvent(new window.Event('change', { bubbles: true })); });
+    assert.equal(finish.disabled, true, 'entrega abaixo de 150 mantém envio bloqueado');
+
+    text.value = 'e'.repeat(150); text.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.equal(finish.disabled, false, 'mínimos preenchidos habilitam envio mesmo com notas zero');
+    text.value = 'curta'; text.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.equal(finish.disabled, true, 'edição posterior inválida desabilita novamente');
+    text.value = 'e'.repeat(150); text.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.equal(finish.disabled, false);
+    finish.click();
+    assert.equal(calls.length, 1, 'envio ocorre somente depois da validação DOM');
+    assert.deepEqual(Array.from(calls[0][2].rubricScores), [0, 0, 0], 'notas baixas são enviadas sem exigir aprovação');
+    assert.equal(calls[0][2].text.length, 150);
+    assert.equal(calls[0][2].justification.length, 80);
+  } finally { dom.window.close(); }
 });
