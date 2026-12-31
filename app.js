@@ -158,12 +158,10 @@
     if (!courseId || !result || typeof result !== 'object' || result.issued !== true) return false;
     const token = issuedRevocationCredential(result); if (!token) return false;
     const identity = typeof issuedForIdentity === 'string' ? issuedForIdentity : '';
-    if (identity && (accessMode !== 'account' || identity !== accountIdentity)) {
-      const pending = pendingCertificateDeliveriesByIdentity[identity] || (pendingCertificateDeliveriesByIdentity[identity] = []);
-      if (!pending.some((item) => item.courseId === courseId && item.token === token)) pending.push({ courseId, token });
-      return false;
-    }
-    if (!identity && accountIdentity) return false;
+    // Emissão é uma resposta autenticada da sessão que a solicitou. Sem a
+    // identidade, ou depois de logout/troca de conta, nunca revelar nem
+    // guardar a credencial para uma sessão futura.
+    if (!identity || accessMode !== 'account' || identity !== accountIdentity) return false;
     if (privateRevocationCredentials.includes(token)) return false;
     privateRevocationCredentials = [...privateRevocationCredentials, token];
     if (location.hash.startsWith('#certificado/')) render();
@@ -1014,6 +1012,7 @@
   function clearLearningState(reason) {
     state = emptyState();
     privateRevocationCredentials = [];
+    Object.keys(pendingCertificateDeliveriesByIdentity).forEach((identity) => { delete pendingCertificateDeliveriesByIdentity[identity]; });
     Object.keys(issuedCertificateResults).forEach((courseId) => { delete issuedCertificateResults[courseId]; });
     if (reason) saveStatus.textContent = reason;
     render();

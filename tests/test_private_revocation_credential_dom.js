@@ -31,7 +31,8 @@ test('credencial válida é entregue somente em memória, não entra no estado/e
   const dom = await load();
   try {
     const { window } = dom;
-    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: TOKEN }, 'curso-01'), true);
+    window.dispatchEvent(new window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'negocio', identityKey: 'account-A' } }));
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: TOKEN }, 'curso-01', 'account-A'), true);
     assert.match(window.document.body.textContent, new RegExp(TOKEN));
     assert.equal(JSON.stringify(window.EUPlusFrontStagingBridge.getLearningState()).includes(TOKEN), false);
     assert.equal(window.location.search, '');
@@ -50,7 +51,7 @@ test('credencial válida é entregue somente em memória, não entra no estado/e
   } finally { dom.window.close(); }
 });
 
-test('retorno sem credencial não altera a UI e entrega tardia fica isolada por identidade', async () => {
+test('retorno sem credencial não altera a UI e troca A→B descarta entrega tardia', async () => {
   const dom = await load();
   try {
     const { window } = dom;
@@ -63,11 +64,13 @@ test('retorno sem credencial não altera a UI e entrega tardia fica isolada por 
     assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: accountToken }, 'curso-01', 'account-A'), false);
     assert.doesNotMatch(window.document.body.textContent, new RegExp(accountToken));
     mode('account', 'account-B');
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: accountToken }, 'curso-01', 'account-A'), false);
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: accountToken }, 'curso-01'), false);
     assert.doesNotMatch(window.document.body.textContent, new RegExp(accountToken));
     mode('temporary');
     mode('account', 'account-A');
     await tick();
-    assert.match(window.document.body.textContent, new RegExp(accountToken));
+    assert.doesNotMatch(window.document.body.textContent, new RegExp(accountToken));
   } finally { dom.window.close(); }
 });
 
