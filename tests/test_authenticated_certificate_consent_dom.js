@@ -1,27 +1,87 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+const { JSDOM } = require('jsdom');
+const ui = require('../integrada/euplus-sync-ui.js');
 
-const ui = fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-sync-ui.js'), 'utf8');
+const empty = { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+const tick = () => new Promise((resolve) => setImmediate(resolve));
 
-test('área autenticada oferece emissão e exibição separadas, desmarcadas e com estado desconhecido', () => {
-  assert.match(ui, /data-certificate-issue/);
-  assert.match(ui, /data-certificate-display/);
-  assert.match(ui, /data-action="accept-certificate-consent"/);
-  assert.match(ui, /data-action="revoke-certificate-consent"/);
-  assert.match(ui, /data-action="accept-certificate-display-consent"/);
-  assert.match(ui, /data-action="revoke-certificate-display-consent"/);
-  assert.match(ui, /Estado não consultado; nenhuma escolha foi inferida/);
-  assert.doesNotMatch(ui, /<input[^>]+data-certificate-(?:issue|display)(?:\s|>)[^>]*checked/);
+function mountWith(client) {
+  const dom = new JSDOM('<section id="root"></section>', { url: 'https://negocio.example/' });
+  const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), frontId: 'negocio', client, getState: () => empty });
+  return { dom, mounted, panel: mounted.panel };
+}
+
+function login(panel, dom, email = 'ana@example.com') {
+  panel.querySelector('[data-action="show-login"]').click();
+  const form = panel.querySelector('[data-login]');
+  form.elements.email.value = email;
+  form.elements.code.value = '654321';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+}
+
+function clientFor(confirmEmailCode, extra = {}) {
+  return Object.assign({
+    isEnabled: true,
+    confirmEmailCode,
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getLearningState: async () => ({ found: false }),
+    saveLearningState: async () => ({ saved: true, revision: 1 }),
+    clearSession() {},
+  }, extra);
+}
+
+const account = (id, email) => ({ accountId: id, state: { email, saveProgressConsent: false, newsConsent: false } });
+
+test('DOM: aceitar e revogar emissão só confirma após resposta divergente válida do serviço', async () => {
+  const calls = [];
+  const { dom, mounted, panel } = mountWith(clientFor(async () => account('a', 'a@example.com'), {
+    setCertificateConsent: async (value) => { calls.push(value); return value ? { saved: true, certificateConsent: true, certificateIssueConsent: false } : { saved: true, certificateConsent: false, certificateIssueConsent: false }; },
+  }));
+  login(panel, dom); await tick();
+  const input = panel.querySelector('[data-certificate-issue]');
+  assert.equal(input.checked, false);
+  input.click();
+  assert.equal(calls.length, 0, 'marcar a caixa não deve salvar');
+  panel.querySelector('[data-action="accept-certificate-consent"]').click(); await tick();
+  assert.match(panel.querySelector('[data-certificate-issue-status]').textContent, /Não foi possível confirmar/);
+  assert.equal(input.checked, true, 'a escolha visual permanece, mas o status não confirma persistência');
+  panel.querySelector('[data-action="revoke-certificate-consent"]').click(); await tick();
+  assert.match(panel.querySelector('[data-certificate-issue-status]').textContent, /Consentimento de emissão revogado/);
+  assert.equal(input.checked, false);
+  assert.deepEqual(calls, [true, false]);
+  mounted.destroy(); dom.window.close();
 });
 
-test('alteração autenticada só confirma após saved=true e permite revogação explícita', () => {
-  assert.match(ui, /client\[method\]\(expected\)/);
-  assert.match(ui, /r\.saved === true/);
-  assert.match(ui, /certificateConsent === expected && r\.certificateIssueConsent === expected/);
-  assert.match(ui, /certificateDisplayConsent === expected/);
-  assert.match(ui, /changeAccountCertificateConsent\('issue',false\)/);
-  assert.match(ui, /changeAccountCertificateConsent\('display',false\)/);
-  assert.match(ui, /accountCertificateResults=\{ issue: 'unknown', display: 'unknown' \}/);
+test('DOM: resposta rejeitada é tratada sem unhandled rejection e não marca consentimento', async () => {
+  const unhandled = [];
+  const onUnhandled = (reason) => unhandled.push(reason);
+  process.on('unhandledRejection', onUnhandled);
+  const { dom, mounted, panel } = mountWith(clientFor(async () => account('a', 'a@example.com'), {
+    setCertificateConsent: async () => { throw new Error('serviço indisponível'); },
+  }));
+  login(panel, dom); await tick();
+  panel.querySelector('[data-action="accept-certificate-consent"]').click(); await tick(); await tick();
+  assert.match(panel.querySelector('[data-status]').textContent, /Alteração não confirmada/);
+  assert.equal(panel.querySelector('[data-certificate-issue]').checked, false);
+  assert.equal(unhandled.length, 0);
+  process.removeListener('unhandledRejection', onUnhandled);
+  mounted.destroy(); dom.window.close();
+});
+
+test('DOM: resposta tardia da conta anterior não aparece após logout/login da nova conta', async () => {
+  let releaseA;
+  const { dom, mounted, panel } = mountWith(clientFor(async (email) => account(email.startsWith('a') ? 'a' : 'b', email), {
+    setCertificateConsent: (value) => value === true ? new Promise((resolve) => { releaseA = resolve; }) : Promise.resolve({ saved: true, certificateConsent: false, certificateIssueConsent: false }),
+  }));
+  login(panel, dom, 'a@example.com'); await tick();
+  panel.querySelector('[data-action="accept-certificate-consent"]').click();
+  panel.querySelector('[data-action="logout"]').click();
+  login(panel, dom, 'b@example.com'); await tick();
+  releaseA({ saved: true, certificateConsent: true, certificateIssueConsent: true }); await tick();
+  assert.match(panel.querySelector('[data-account-label]').textContent, /b@example.com/);
+  assert.match(panel.querySelector('[data-certificate-issue-status]').textContent, /Estado não consultado/);
+  assert.equal(panel.querySelector('[data-certificate-issue]').checked, false);
+  mounted.destroy(); dom.window.close();
 });
