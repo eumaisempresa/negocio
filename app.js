@@ -374,7 +374,7 @@
     const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
     const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
     overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
-    summary.append(overviewTop, progressBar(percent, 'Progresso opcional dos testes de módulo'), el('p', 'progress-label', 'Cursos abertos: quizzes, Books e atividades são opcionais. O certificado depende apenas da avaliação final aprovada; a emissão permanece indisponível enquanto o serviço de certificados não estiver confirmado.'));
+    summary.append(overviewTop, progressBar(percent, 'Progresso opcional dos testes de módulo'), el('p', 'progress-label', 'Cursos abertos: quizzes, Books e atividades são opcionais. O certificado não tem cobrança; para solicitá-lo, são necessários cadastro autenticado, nome completo, aceite explícito e aprovação da avaliação final oficial com pelo menos 70%. A emissão só ocorre após confirmação do serviço.'));
     page.appendChild(summary);
 
     const content = el('div', 'content-wrap');
@@ -392,11 +392,8 @@
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
       const courseLink = link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary');
       card.append(mini, courseLink);
-      card.setAttribute('role', 'link');
-      card.tabIndex = 0;
       const openCard = (event) => { if (event.target.closest('a,button')) return; window.location.hash = `#curso/${course.course_id}`; };
       card.addEventListener('click', openCard);
-      card.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a,button')) { event.preventDefault(); openCard(event); } });
       grid.appendChild(card);
     });
     content.appendChild(grid);
@@ -428,7 +425,7 @@
     const wrap = el('div', 'content-wrap narrow');
     const percent = Math.round(progress.modules / progress.total * 100);
     const summary = el('section', 'panel');
-    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso opcional em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · ${progress.books} de 7 atividades do Book preenchidas · avaliação final ${progress.assessment ? 'aprovada' : 'pendente'}; somente a avaliação final conta para o certificado.`));
+    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso opcional em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · ${progress.books} de 7 atividades do Book preenchidas · avaliação final ${progress.assessment ? 'registrada localmente' : 'pendente'}; somente a avaliação final oficial é requisito de aprendizagem, e a emissão também exige cadastro autenticado, nome completo, aceite explícito e confirmação do serviço.`));
     wrap.appendChild(summary);
     wrap.appendChild(sectionHeading('SETE PASSOS', 'Escolha um módulo e aplique ao negócio', 'Leia a microaula, experimente a atividade e responda ao teste. Suas anotações ficam no Book deste curso.'));
     const list = el('div', 'module-list');
@@ -440,16 +437,13 @@
       info.append(el('h3', '', module.title), el('p', '', module.outcome));
       const moduleLink = link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary');
       card.append(info, moduleLink);
-      card.setAttribute('role', 'link');
-      card.tabIndex = 0;
       const openModuleCard = (event) => { if (event.target.closest('a,button')) return; window.location.hash = `#curso/${course.course_id}/modulo/${module.number}`; };
       card.addEventListener('click', openModuleCard);
-      card.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a,button')) { event.preventDefault(); openModuleCard(event); } });
       list.appendChild(card);
     });
     wrap.appendChild(list);
     const assessment = el('section', 'assessment-card');
-    assessment.append(el('p', 'eyebrow', 'AVALIAÇÃO FINAL'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A avaliação final é a única exigência para elegibilidade ao certificado: registre uma entrega concreta e atribua uma nota de 0 a 10 para cada um dos três critérios. A aprovação exige pelo menos 21 de 30 pontos (70%). Quizzes, Book e atividades são opcionais.'));
+    assessment.append(el('p', 'eyebrow', 'AVALIAÇÃO FINAL'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A aprovação da avaliação final oficial é o requisito de aprendizagem para solicitar o certificado: registre uma entrega concreta e atribua uma nota de 0 a 10 para cada um dos três critérios. A aprovação exige pelo menos 21 de 30 pontos (70%). Quizzes, Book e atividades são opcionais; emissão também exige cadastro autenticado, nome completo, aceite explícito e confirmação do serviço.'));
     assessment.appendChild(link(progress.assessment ? 'Revisar mini-prova' : 'Fazer mini-prova aplicada →', `#prova/${course.course_id}`, 'button button-secondary'));
     wrap.appendChild(assessment);
     page.appendChild(wrap);
@@ -497,7 +491,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador e pode ser perdida ao recarregar ou fechar este navegador; o salvamento em conta não está confirmado. O Book é opcional, não desbloqueia a trilha e não é requisito do certificado. Para acompanhar a atividade, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `Consulte o aviso sobre o andamento no início da página para verificar o estado do salvamento. Sem confirmação de salvamento na conta, a resposta pode ser perdida ao recarregar ou fechar. O Book é opcional, não desbloqueia a trilha e não é requisito do certificado. Para acompanhar a atividade, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -652,7 +646,7 @@
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
-    heading.append(el('p', 'eyebrow', `EU+ NEGÓCIO · BOOK DO CURSO`), el('h1', '', course.title), el('span', 'pill', 'Book opcional'), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam neste navegador; o salvamento em conta não está confirmado. O Book é opcional, não desbloqueia a trilha e não é requisito do certificado. Você pode imprimir ou salvar o Book em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ NEGÓCIO · BOOK DO CURSO`), el('h1', '', course.title), el('span', 'pill', 'Book opcional'), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Consulte o aviso sobre o andamento no início da página para verificar o estado do salvamento. O Book é opcional, não desbloqueia a trilha e não é requisito do certificado. Você pode imprimir ou salvar o Book em PDF.'));
     const sessionNotice = el('p', 'access-note', 'Aviso antes de escrever: sem cadastro e consentimento de salvamento, as respostas ficam somente nesta sessão e podem ser perdidas ao recarregar ou fechar. O Book é opcional e não bloqueia módulo, progressão ou certificado.'); sessionNotice.setAttribute('data-session-write-notice', 'true');
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
