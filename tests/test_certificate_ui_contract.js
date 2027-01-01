@@ -84,3 +84,15 @@ test('a prova local não é apresentada como aprovação oficial', () => {
   assert.match(app, /resultado local da prova é apenas informativo e não cria elegibilidade/);
   assert.match(app, /avaliação final oficial aprovada/);
 });
+
+test('consentimentos de emissão e exibição serializam writes e convertem erros síncronos em rejeições tratadas', () => {
+  const block = certificateBlock();
+  assert.match(block, /let certificateWriteQueue = Promise\.resolve\(\)/);
+  assert.match(block, /enqueueCertificateWrite\(\(\) => certificateClient\.setCertificateConsent\(requestedConsent\)\)/);
+  assert.match(block, /enqueueCertificateWrite\(\(\) => certificateClient\.setCertificateDisplayConsent\(requestedDisplayConsent\)\)/);
+  assert.match(block, /enqueueCertificateWrite\(\(\) => certificateClient\.setCertificateConsent\(requestedRevocation\)\)/);
+  assert.match(block, /const requestedConsent = consent\.checked/);
+  assert.match(block, /const requestedDisplayConsent = publicConsent\.checked/);
+  assert.match(block, /Aceite de emissão não confirmado/);
+  assert.match(block, /Escolha pública não confirmada/);
+});

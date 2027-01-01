@@ -72,10 +72,13 @@
     const savedAssessment = state.assessments?.[courseId] || {};
     const criteria = Array.isArray(course.final_assessment?.rubric) ? course.final_assessment.rubric : [];
     const rubricResult = assessmentRubricResult(savedAssessment, criteria.length);
-    const assessment = savedAssessment.completed === true
-      && hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)
-      && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS)
-      && rubricResult !== null && rubricResult.passed === true;
+    const officialScore = savedAssessment.officialScore;
+    const assessment = savedAssessment.remoteValidated === true
+      && savedAssessment.officialSubmitted === true
+      && savedAssessment.officialPassed === true
+      && savedAssessment.completed === true
+      && typeof officialScore === 'number' && Number.isFinite(officialScore)
+      && officialScore >= RUBRIC_PASS_SCORE_PERCENT && officialScore <= 100;
     return {
       modules: passedModules,
       books: completedBooks,

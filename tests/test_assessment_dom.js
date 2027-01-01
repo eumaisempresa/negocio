@@ -76,15 +76,32 @@ function assessmentStatus(window) {
   return window.document.querySelector('.assessment-card > p.status-line').textContent;
 }
 
-test('DOM sem sessão: campos da prova oficial permanecem bloqueados e não criam aprovação local', async () => {
+test('DOM sem sessão: mini-prova local vazia permanece sem aprovação', async () => {
   const dom = await makeDom();
   try {
     const { window } = dom;
     const finish = window.document.querySelector('button.button-primary');
+    assert.equal(finish.textContent, 'Concluir mini-prova de estudo');
     assert.equal(finish.disabled, true);
-    assert.match(assessmentStatus(window), /entrar na conta|sessão autenticada/i);
-    assert.equal(window.document.querySelector(`#assessment-${COURSE_ID}`).disabled, true);
+    assert.equal(window.document.querySelector(`#assessment-${COURSE_ID}`).disabled, false);
+    assert.equal(window.document.querySelector(`#assessment-justification-${COURSE_ID}`).disabled, false);
     assert.equal(window.EUPlusFrontStagingBridge.getLearningState().assessments[COURSE_ID], undefined);
+  } finally { dom.window.close(); }
+});
+
+test('DOM sem sessão: mini-prova local com nota máxima é registrada como estudo, não como conclusão oficial', async () => {
+  const dom = await makeDom();
+  try {
+    const { window } = dom;
+    fillAssessment(window, [10, 10, 10]);
+    const state = window.EUPlusFrontStagingBridge.getLearningState();
+    const saved = state.assessments[COURSE_ID];
+    const course = window.EUPlusFrontStagingBridge.getCourses().find((item) => item.course_id === COURSE_ID);
+    assert.equal(saved.completed, false);
+    assert.equal(saved.studyCompleted, true);
+    assert.equal(saved.remoteValidated, false);
+    assert.deepEqual(Array.from(saved.rubricScores), [10, 10, 10]);
+    assert.equal(window.EUPlusProgress.courseProgress(course, state).complete, false);
   } finally { dom.window.close(); }
 });
 

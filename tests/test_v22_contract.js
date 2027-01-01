@@ -55,8 +55,8 @@ test('cadastro V22 envia somente email, code, profile e consentimentos booleanos
 test('salvamento V22 de progresso não envia consent extra', async () => {
   const calls = [];
   const client = bridgeClient(calls);
+  client.setSessionToken('session-v22', { saveProgressConsent: true });
   client.setOptIn(true);
-  client.setSessionToken('session-v22');
   await client.saveCourseProgress('curso-01', validProgress);
   assert.deepEqual(Object.keys(calls[0].message.payload).sort(), ['courseId', 'frontId', 'progress', 'sessionToken']);
   assert.equal(Object.prototype.hasOwnProperty.call(calls[0].message.payload, 'consent'), false);
@@ -65,8 +65,8 @@ test('salvamento V22 de progresso não envia consent extra', async () => {
 test('saveCourseProgress envia somente campos mfProgress_ e não altera avaliação local', async () => {
   const calls = [];
   const client = bridgeClient(calls);
+  client.setSessionToken('session-v22', { saveProgressConsent: true });
   client.setOptIn(true);
-  client.setSessionToken('session-v22');
   const localAssessment = { concluida: true, answer: 'avaliação local', score: 100 };
   const input = {
     modulos: { '1': { concluido: true } },
@@ -93,8 +93,8 @@ test('saveCourseProgress envia somente campos mfProgress_ e não altera avaliaç
 test('salvamento V22 de estado envia apenas contrato estrito e aceita revisão zero', async () => {
   const calls = [];
   const client = bridgeClient(calls);
+  client.setSessionToken('session-v22', { saveProgressConsent: true });
   client.setOptIn(true);
-  client.setSessionToken('session-v22');
   await client.saveLearningState({ modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} }, 0);
   assert.deepEqual(Object.keys(calls[0].message.payload).sort(), ['expectedRevision', 'frontId', 'sessionToken', 'state']);
   assert.equal(calls[0].message.payload.expectedRevision, 0);
@@ -104,8 +104,8 @@ test('salvamento V22 de estado envia apenas contrato estrito e aceita revisão z
 test('estado V22 acima de 18.000 caracteres é bloqueado antes da ponte', async () => {
   const calls = [];
   const client = bridgeClient(calls);
+  client.setSessionToken('session-v22', { saveProgressConsent: true });
   client.setOptIn(true);
-  client.setSessionToken('session-v22');
   await assert.rejects(client.saveLearningState({ text: 'x'.repeat(18001) }, 0), /18\.000/);
   assert.equal(calls.length, 0);
 });

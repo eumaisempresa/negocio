@@ -346,12 +346,129 @@ test('DOM certificado: emissão permanece desabilitada enquanto aceite e consult
     assert.equal(show.disabled, true);
     resolveConsent({ saved: true, certificateConsent: true, certificateIssueConsent: true });
     await new Promise((r) => setTimeout(r, 20));
+    assert.equal(show.disabled, true, 'consulta de elegibilidade pendente mantém emissão bloqueada');
+    resolveStatus({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } });
+    await new Promise((r) => setTimeout(r, 20));
     assert.equal(show.disabled, false);
     show.click();
     await new Promise((r) => setTimeout(r, 5));
     assert.equal(show.disabled, true);
-    resolveStatus({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } });
     await new Promise((r) => setTimeout(r, 20));
     assert.equal(show.disabled, true, 'emissão concluída não pode ser reenviada');
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: resposta de emissão A invalidada não libera nem altera emissão B', async () => {
+  let resolveStatusA;
+  let resolveStatusB;
+  let resolveIssueB;
+  let statusCalls = 0;
+  const client = clientMock({
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => {
+      statusCalls += 1;
+      if (statusCalls === 2) return new Promise((resolve) => { resolveStatusA = resolve; });
+      if (statusCalls === 3) return { eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } };
+      if (statusCalls === 1) return { eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } };
+      if (statusCalls === 4) return new Promise((resolve) => { resolveStatusB = resolve; });
+      return { eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } };
+    },
+    issueCourseCertificate: async () => new Promise((resolve) => { resolveIssueB = resolve; }),
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    const input = window.document.querySelector(`#certificate-name-${COURSE_ID}`);
+    const consent = window.document.querySelector(`#certificate-consent-${COURSE_ID}`);
+    input.value = 'Ana Silva';
+    consent.checked = true;
+    find(/Salvar aceite de emissão/).click();
+    await new Promise((r) => setTimeout(r, 20));
+    const show = find(/Solicitar emissão/);
+    assert.equal(show.disabled, false);
+
+    // A começa e fica pendente na consulta de elegibilidade.
+    show.click();
+    await new Promise((r) => setTimeout(r, 5));
+    assert.equal(statusCalls, 2);
+    assert.equal(show.disabled, true);
+
+    // Invalidação de A; a nova confirmação inicia B.
+    window.dispatchEvent(new window.CustomEvent('euplus:certificate-consent-changed', { detail: { identityKey: null, confirmed: false, kind: 'issue', frontId: 'negocio' } }));
+    consent.checked = true;
+    find(/Salvar aceite de emissão/).click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(statusCalls, 3);
+    assert.equal(show.disabled, false);
+    show.click();
+    await new Promise((r) => setTimeout(r, 5));
+    assert.equal(statusCalls, 4);
+    assert.equal(show.disabled, true, 'B deve permanecer bloqueada enquanto sua consulta está pendente');
+
+    // A termina antes de B; seu finally não pode limpar as flags de B.
+    resolveStatusA({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(show.disabled, true, 'A obsoleta não pode liberar o botão de B');
+    assert.equal(client.calls.some((call) => call[0] === 'issue'), false);
+
+    resolveStatusB({ eligible: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } });
+    await new Promise((r) => setTimeout(r, 5));
+    assert.equal(show.disabled, true, 'B deve permanecer bloqueada durante a emissão');
+    resolveIssueB({ issued: true, verificationCode: 'EU-RACE-1', issuedAt: '2026-12-29T00:00:00Z', printedName: 'Ana Silva' });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(window.document.querySelector('.certificate-private-document') !== null, true);
+  } finally { dom.window.close(); }
+});
+
+test('DOM certificado: writes de aceite, display e revogação são serializados por formulário', async () => {
+  const started = [];
+  const resolvers = [];
+  let active = 0;
+  let maxActive = 0;
+  const write = (kind, value, result) => {
+    started.push([kind, value]);
+    active += 1;
+    maxActive = Math.max(maxActive, active);
+    return new Promise((resolve) => resolvers.push(() => { active -= 1; resolve(result); }));
+  };
+  const client = clientMock({
+    setCertificateConsent: (value) => write('consent', value, { saved: true, certificateConsent: value, certificateIssueConsent: value }),
+    setCertificateDisplayConsent: (value) => write('display', value, { saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: false, finalAssessment: { submitted: false, complete: false, passed: false, score: 0 } }),
+    issueCourseCertificate: async () => ({ issued: false }),
+  });
+  const dom = await domWithClient(client, true);
+  try {
+    const { window } = dom;
+    window.location.hash = `#certificado/${COURSE_ID}`;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    await new Promise((r) => setTimeout(r, 20));
+    const find = (pattern) => Array.from(window.document.querySelectorAll('button')).find((b) => pattern.test(b.textContent));
+    const consent = window.document.querySelector(`#certificate-consent-${COURSE_ID}`);
+    const display = window.document.querySelector(`#certificate-public-consent-${COURSE_ID}`);
+    consent.checked = true;
+    display.checked = true;
+    find(/Salvar aceite de emissão/).click();
+    find(/Salvar escolha de exibição pública/).click();
+    find(/Revogar termos/).click();
+    for (let i = 0; i < 20 && started.length === 0; i += 1) await new Promise((r) => setTimeout(r, 5));
+    assert.deepEqual(started, [['consent', true]], 'somente o primeiro write pode iniciar imediatamente');
+    assert.equal(maxActive, 1);
+    resolvers.shift()();
+    await new Promise((r) => setTimeout(r, 10));
+    assert.deepEqual(started, [['consent', true], ['display', true]]);
+    assert.equal(maxActive, 1);
+    resolvers.shift()();
+    await new Promise((r) => setTimeout(r, 10));
+    assert.deepEqual(started, [['consent', true], ['display', true], ['consent', false]]);
+    assert.equal(maxActive, 1);
+    resolvers.shift()();
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(active, 0);
   } finally { dom.window.close(); }
 });

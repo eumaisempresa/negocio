@@ -26,14 +26,33 @@ function fullState() {
       justification: 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS),
       rubricScores: [10, 10, 10],
       completed: true,
+      remoteValidated: true,
+      officialSubmitted: true,
+      officialPassed: true,
+      officialScore: 100,
     } },
   };
 }
 
+function studyOnlyState(scores = [10, 10, 10]) {
+  const state = fullState();
+  state.assessments['curso-01'] = {
+    text: 'x'.repeat(ASSESSMENT_MIN_CHARS),
+    justification: 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS),
+    rubricScores: scores,
+    completed: true,
+    studyCompleted: true,
+  };
+  return state;
+}
+
 test('certificado é elegível com avaliação final aprovada, mesmo antes dos itens opcionais', () => {
-  const result = courseProgress(course, fullState());
-  assert.equal(result.modules, 7);
-  assert.equal(result.books, 7);
+  const state = fullState();
+  state.modules['curso-01'] = {};
+  state.books['curso-01'] = {};
+  const result = courseProgress(course, state);
+  assert.equal(result.modules, 0);
+  assert.equal(result.books, 0);
   assert.equal(result.assessment, true);
   assert.equal(result.complete, true);
   assert.equal(result.assessmentScore.scorePercent, 100);
@@ -48,24 +67,25 @@ test('resposta do Book abaixo do mínimo não impede conclusão e preserva o tex
   assert.equal(state.books['curso-01']['4'].length, BOOK_MIN_CHARS - 1);
 });
 
-test('mini-prova com entrega abaixo do mínimo impede conclusão mesmo com notas máximas', () => {
-  const state = fullState();
+test('entrega local abaixo do mínimo não cria nem revoga conclusão oficial', () => {
+  const state = studyOnlyState();
   state.assessments['curso-01'].text = 'x'.repeat(ASSESSMENT_MIN_CHARS - 1);
   assert.equal(courseProgress(course, state).assessment, false);
   assert.equal(courseProgress(course, state).complete, false);
 });
 
-test('justificativa abaixo do mínimo impede concluir a mini-prova', () => {
-  const state = fullState();
+test('justificativa local abaixo do mínimo não cria elegibilidade oficial', () => {
+  const state = studyOnlyState();
   state.assessments['curso-01'].justification = 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS - 1);
   assert.equal(courseProgress(course, state).assessment, false);
   assert.equal(courseProgress(course, state).complete, false);
 });
 
-test('entrega e justificativa escritas com tamanho mínimo permitem conclusão', () => {
-  const state = fullState();
+test('entrega e rubrica locais completas não substituem a confirmação oficial', () => {
+  const state = studyOnlyState();
   assert.equal(state.assessments['curso-01'].justification.length, ASSESSMENT_JUSTIFICATION_MIN_CHARS);
-  assert.equal(courseProgress(course, state).complete, true);
+  assert.equal(courseProgress(course, state).assessment, false);
+  assert.equal(courseProgress(course, state).complete, false);
 });
 
 test('um teste pendente não impede a conclusão', () => {
@@ -74,12 +94,28 @@ test('um teste pendente não impede a conclusão', () => {
   assert.equal(courseProgress(course, state).complete, true);
 });
 
-test('notas abaixo de 70% impedem mini-prova e certificado', () => {
-  const state = fullState();
-  state.assessments['curso-01'].rubricScores = [7, 7, 6];
+test('nota local abaixo de 70% não comprova prova oficial', () => {
+  const state = studyOnlyState([7, 7, 6]);
   assert.equal(courseProgress(course, state).assessment, false);
   assert.equal(courseProgress(course, state).assessmentScore.scorePercent, 67);
   assert.equal(courseProgress(course, state).complete, false);
+});
+
+test('nota oficial abaixo de 70% reprova mesmo com rubrica local máxima', () => {
+  const state = fullState();
+  Object.assign(state.assessments['curso-01'], { officialScore: 69, officialPassed: false, completed: false, rubricScores: [10, 10, 10] });
+  const result = courseProgress(course, state);
+  assert.equal(result.assessmentScore.scorePercent, 100);
+  assert.equal(result.assessment, false);
+  assert.equal(result.complete, false);
+});
+
+test('nota oficial exatamente 70% permite conclusão sem requisitos opcionais', () => {
+  const state = fullState();
+  state.modules['curso-01'] = {};
+  state.books['curso-01'] = {};
+  Object.assign(state.assessments['curso-01'], { officialScore: 70, officialPassed: true, completed: true });
+  assert.equal(courseProgress(course, state).complete, true);
 });
 
 test('pontuação parcial aprova a partir de 70% sem exigir nota máxima em cada critério', () => {
@@ -114,8 +150,12 @@ test('validação rejeita nota ausente, texto, fracionária e fora do intervalo'
 
 test('registro legado é preservado, mas não comprova elegibilidade por nota', () => {
   const state = fullState();
-  delete state.assessments['curso-01'].rubricScores;
-  state.assessments['curso-01'].rubric = { '0': true, '1': true, '2': true };
+  state.assessments['curso-01'] = {
+    text: 'x'.repeat(ASSESSMENT_MIN_CHARS),
+    justification: 'x'.repeat(ASSESSMENT_JUSTIFICATION_MIN_CHARS),
+    completed: true,
+    rubric: { '0': true, '1': true, '2': true },
+  };
   const result = courseProgress(course, state);
   assert.equal(result.assessment, false);
   assert.equal(result.complete, false);

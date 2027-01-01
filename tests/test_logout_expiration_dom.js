@@ -11,6 +11,8 @@ function clientStub(calls) {
     setOptIn(value) { optedIn = value === true; calls.push(`opt:${optedIn}`); },
     isOptedIn() { return optedIn; },
     clearSession() { calls.push('clear'); },
+    requestRegistrationCode: async () => ({}),
+    requestEmailCode: async () => ({}),
     registerAccount: async () => ({ accountId: 'account-a', state: { email: 'a@example.com', saveProgressConsent: true, newsConsent: false } }),
     getLearningState: async () => ({ found: false }),
     saveLearningState: async () => ({ saved: true, revision: 1 }),
@@ -26,6 +28,9 @@ async function register(mounted) {
   const form = mounted.panel.querySelector('[data-register]');
   for (const [name, value] of [['firstName', 'Ana'], ['currentRole', 'Analista'], ['desiredRole', 'Gestora'], ['email', 'a@example.com'], ['code', '123456']]) form.elements[name].value = value;
   form.elements.saveProgress.checked = true;
+  form.elements.email.dispatchEvent(new form.ownerDocument.defaultView.Event('input', { bubbles: true }));
+  form.querySelector('[data-action=\"request-registration-code\"]').click();
+  await new Promise((resolve) => setImmediate(resolve));
   form.dispatchEvent(new mounted.panel.ownerDocument.defaultView.Event('submit', { bubbles: true, cancelable: true }));
   await new Promise((resolve) => setImmediate(resolve));
   await new Promise((resolve) => setImmediate(resolve));
@@ -59,6 +64,9 @@ test('cadastro sem código não abre sessão', async () => {
   const { dom, mounted } = setup([]);
   const form = mounted.panel.querySelector('[data-register]');
   for (const [name, value] of [['firstName', 'Ana'], ['currentRole', 'Analista'], ['desiredRole', 'Gestora'], ['email', 'a@example.com']]) form.elements[name].value = value;
+  form.elements.email.dispatchEvent(new form.ownerDocument.defaultView.Event('input', { bubbles: true }));
+  form.querySelector('[data-action=\"request-registration-code\"]').click();
+  await new Promise((resolve) => setImmediate(resolve));
   form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await new Promise((resolve) => setImmediate(resolve));
   assert.match(mounted.panel.querySelector('[data-status]').textContent, /6 dígitos/);

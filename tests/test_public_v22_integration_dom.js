@@ -40,7 +40,7 @@ function bridgeHarness() {
         } else if (message.action === 'mfSaveLearningState') {
           result = { saved: true, revision: Number(message.payload.expectedRevision || 0) + 1 };
         } else if (message.action === 'mfSetConsentPreferences') {
-          result = { saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent };
+          result = { saved: true, saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent };
         } else {
           result = { sent: true };
         }
@@ -60,9 +60,9 @@ test('V22 registro true/false, login e restauração usam apenas RPCs contratado
   assert.equal(registeredWithoutSync.state.saveProgressConsent, false);
   const registeredWithSync = await h.client.registerAccount('ana@example.com', '123456', profile, true, true);
   assert.equal(registeredWithSync.state.saveProgressConsent, true);
-  await h.client.confirmEmailCode('ana@example.com', '654321');
-  h.client.setOptIn(true);
-  h.client.setSessionToken('session-login');
+  const login = await h.client.confirmEmailCode('ana@example.com', '654321');
+  assert.equal(login.state.saveProgressConsent, true);
+  assert.equal(h.client.setOptIn(true), true);
   await h.client.getLearningState();
   await h.client.saveLearningState({ modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} }, 4);
   assert.equal(h.calls.some((call) => call.action === 'mfConsentLearning'), false);
@@ -140,7 +140,7 @@ test('integração DOM real isola contas, não condiciona estudo ao consentiment
     calls.push({ action: message.action, payload: message.payload, origin });
     let result;
     if (message.action === 'mfRegisterAccount') result = { signedIn: true, sessionToken: 'session-a', accountId: 'a', state: { email: message.payload.email, saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent } };
-    else if (message.action === 'mfSetConsentPreferences') result = { saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent };
+    else if (message.action === 'mfSetConsentPreferences') result = { saved: true, saveProgressConsent: message.payload.saveProgressConsent, newsConsent: message.payload.newsConsent };
     else if (message.action === 'mfGetLearningState') result = { found: true, revision: 8, state: { modules: { remote: { passed: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} } };
     else if (message.action === 'mfSaveLearningState' && conflictOnce) { conflictOnce = false; host.dispatchEvent(new window.MessageEvent('message', { data: { channel: 'euplus-course-v1', type: 'response', requestId: message.requestId, ok: false, error: { message: 'Conflito de revisão; recarregue o andamento.' } }, origin, source: leaf })); return; }
     else result = { saved: true, revision: 9 };
@@ -157,6 +157,9 @@ test('integração DOM real isola contas, não condiciona estudo ao consentiment
   const reg = root.querySelector('[data-register]');
   for (const [name, value] of [['firstName', 'Ana'], ['currentRole', 'Analista'], ['desiredRole', 'Gestora'], ['email', 'ana@example.com'], ['code', '123456']]) reg.elements[name].value = value;
   reg.elements.saveProgress.checked = false;
+  reg.elements.email.dispatchEvent(new window.Event('input', { bubbles: true }));
+  reg.querySelector('[data-action="request-registration-code"]').click();
+  await new Promise((resolve) => setImmediate(resolve));
   reg.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(window.EUPlusFrontStagingBridge.getMode(), 'account');

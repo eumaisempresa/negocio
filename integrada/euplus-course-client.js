@@ -286,12 +286,15 @@
     const transport = createTransport(settings);
     const finalAvailabilityRequests = new Map();
     let optIn = settings.consent === true;
-    let sessionToken = optIn ? cleanString(settings.sessionToken, 240) : '';
+    let sessionToken = cleanString(settings.sessionToken, 240);
     let accountState = null;
     let newsConsent = false;
     let sessionGeneration = 0;
+    let consentWriteQueue = Promise.resolve();
+    let consentWriteNonce = 0;
+    const PROGRESS_SYNC_ACTIONS = new Set(['mfGetCourseProgress', 'mfSaveCourseProgress', 'mfGetLearningState', 'mfSaveLearningState', 'mfSaveLeadershipProfile']);
     function requireOptIn() { if (!optIn) throw new Error('Opt-in explícito necessário antes de sincronizar.'); }
-    function call(action, payload) { requireOptIn(); return transport.request(action, payload); }
+    function call(action, payload) { if (PROGRESS_SYNC_ACTIONS.has(action)) requireOptIn(); return transport.request(action, payload); }
     function coursePayload(courseId) {
       if (!validCourse(courseId)) throw new Error('courseId obrigatório.');
       return payloadBase(sessionToken, settings.frontId, courseId);
@@ -308,30 +311,39 @@
       const courses = Array.isArray(settings.knownCourses) ? settings.knownCourses : [];
       return courses.some((course) => cleanString(typeof course === 'string' ? course : course && course.course_id, 120) === id);
     }
+    function invalidatePendingRequests() {
+      finalAvailabilityRequests.clear();
+      transport.cancelPending(new Error('Operações invalidadas pela mudança de consentimento.'));
+    }
     function setOptIn(value) {
-      const next = value === true && (!accountState || accountState.saveProgressConsent === true);
-      if (!next && optIn) { sessionGeneration += 1; transport.cancelPending(new Error('Sincronização desativada.')); }
-      optIn = next;
+      optIn = value === true && (!accountState || accountState.saveProgressConsent === true);
       return optIn;
     }
     function setSessionToken(token, state) {
-      requireOptIn();
       sessionGeneration += 1;
+      consentWriteNonce += 1;
+      finalAvailabilityRequests.clear();
       transport.cancelPending(new Error('Identidade alterada.'));
       sessionToken = cleanString(token, 240);
-      if (state && typeof state === 'object') accountState = state;
+      if (state && typeof state === 'object') { accountState = state; optIn = state.saveProgressConsent === true; }
+      else { accountState = null; optIn = false; }
       return sessionToken;
     }
     function clearSession() {
       sessionGeneration += 1;
+      consentWriteNonce += 1;
+      finalAvailabilityRequests.clear();
       transport.cancelPending(new Error('Sessão encerrada.'));
       sessionToken = '';
       accountState = null;
+      optIn = false;
     }
     function rememberAccount(result, generation) {
       if (generation !== sessionGeneration) return result;
-      sessionToken = cleanString(result && result.sessionToken, 240) || sessionToken;
+      const nextToken = cleanString(result && result.sessionToken, 240), tokenChanged = !!nextToken && nextToken !== sessionToken;
+      sessionToken = nextToken || sessionToken;
       if (result && result.state && typeof result.state === 'object') { accountState = result.state; newsConsent = accountState.newsConsent === true; optIn = accountState.saveProgressConsent === true; }
+      else if (tokenChanged) { accountState = null; newsConsent = false; optIn = false; }
       return result;
     }
     function requestRegistrationCode(email) {
@@ -359,19 +371,32 @@
       if (saveProgressConsent !== true && saveProgressConsent !== false) return Promise.reject(new Error('Escolha explicitamente se deseja salvar o andamento.'));
       if (newNewsConsent !== true && newNewsConsent !== false) return Promise.reject(new Error('Escolha explicitamente se deseja receber novidades.'));
       if (!sessionToken) return Promise.reject(new Error('Sessão autenticada necessária para alterar preferências.'));
-      newsConsent = newNewsConsent;
-      return transport.request('mfSetConsentPreferences', { sessionToken, saveProgressConsent, newsConsent }).then((result) => {
-        accountState = Object.assign({}, accountState || {}, { saveProgressConsent: result && result.saveProgressConsent === true, newsConsent: result && result.newsConsent === true });
-        optIn = accountState.saveProgressConsent === true;
-        return result;
-      });
+      const generation = sessionGeneration;
+      const token = sessionToken;
+      const nonce = ++consentWriteNonce;
+      const isSessionCurrent = () => generation === sessionGeneration && token === sessionToken;
+      const isCurrent = () => isSessionCurrent() && nonce === consentWriteNonce;
+      const operation = () => {
+        if (!isSessionCurrent()) return Promise.resolve({ stale: true });
+        newsConsent = newNewsConsent;
+        return transport.request('mfSetConsentPreferences', { sessionToken: token, saveProgressConsent, newsConsent: newNewsConsent }).then((result) => {
+          if (isCurrent() && result && result.saved === true && result.saveProgressConsent === saveProgressConsent && result.newsConsent === newNewsConsent) {
+            accountState = Object.assign({}, accountState || {}, { saveProgressConsent, newsConsent: newNewsConsent });
+            optIn = saveProgressConsent;
+          }
+          return result;
+        });
+      };
+      const run = consentWriteQueue.then(operation, operation);
+      consentWriteQueue = run.catch(() => {});
+      return run;
     }
     function setContactMaterialsConsent(consent) {
       if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para novos materiais.'));
       return setConsentPreferences(accountState && accountState.saveProgressConsent === true, consent);
     }
     function getProfile() { return call('mfGetStudentProfile', { sessionToken, frontId: settings.frontId }); }
-    function getContactMaterialsConsent() { requireOptIn(); return call('mfLoad', { sessionToken }).then((result) => { const state = object(result && result.state); newsConsent = state.newsConsent === true; return { consented: newsConsent }; }); }
+    function getContactMaterialsConsent() { return call('mfLoad', { sessionToken }).then((result) => { const state = object(result && result.state); newsConsent = state.newsConsent === true; return { consented: newsConsent }; }); }
     function saveCourseProgress(courseId, progress) {
       const base = coursePayload(courseId);
       return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
@@ -424,15 +449,14 @@
     }
     function validateCourseCertificate(serial) { return call('mfValidateCourseCertificate', { serial: cleanString(serial, 120) }); }
     function deleteMultiFrontData(confirmation) {
-      requireOptIn();
       if (!sessionToken) return Promise.reject(new Error('Sessão autenticada necessária para apagar os dados multifrente.'));
       if (confirmation !== DELETE_CONFIRMATION) return Promise.reject(new Error('Digite a confirmação exata: APAGAR MULTIFRENTE.'));
       return call('mfDeleteMultiFrontData', { sessionToken, confirmation: DELETE_CONFIRMATION }).then((result) => {
-        setOptIn(false);
+        clearSession();
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setContactMaterialsConsent, setConsentPreferences, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, getLearningState, saveLearningState, setCertificateConsent, setCertificateDisplayConsent, revokeCertificateDisplayByToken, getCourseCertificationStatus, getFinalAvailabilityReadOnly, getFinalAssessment, startFinalAssessment, submitFinalAssessment, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, invalidatePendingRequests, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setContactMaterialsConsent, setConsentPreferences, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, getLearningState, saveLearningState, setCertificateConsent, setCertificateDisplayConsent, revokeCertificateDisplayByToken, getCourseCertificationStatus, getFinalAvailabilityReadOnly, getFinalAssessment, startFinalAssessment, submitFinalAssessment, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
   return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, API_ROUTE_BY_METHOD, SUPPORTED_ACTIONS: Array.from(ACTIONS), whitelistProfile, whitelistProgress, createTransport, createClient };
 });

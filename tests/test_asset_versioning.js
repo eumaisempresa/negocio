@@ -5,7 +5,7 @@ const test = require('node:test');
 
 const ROOT = path.join(__dirname, '..');
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const VERSION = '20261231-certificate-record-2';
+const VERSION = '20270101-p0-negocio-1';
 
 test('página principal referencia todos os assets com a versão uniforme atual', () => {
   const references = [...INDEX.matchAll(/(?:src|href)="([^"]+)"/g)]
