@@ -5,14 +5,14 @@ const test = require('node:test');
 
 const ROOT = path.join(__dirname, '..');
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const VERSION = '20270101-p0-negocio-1';
+const VERSION = '20270101-p0-negocio-2';
 
 test('página principal referencia todos os assets com a versão uniforme atual', () => {
   const references = [...INDEX.matchAll(/(?:src|href)="([^"]+)"/g)]
     .map((match) => match[1])
-    .filter((reference) => /\.(?:js|css)(?:\?|$)/.test(reference));
+    .filter((reference) => /\.(?:js|css|svg)(?:\?|$)/.test(reference));
 
-  assert.ok(references.length > 0, 'a página principal deve carregar assets JS/CSS');
+  assert.ok(references.length > 0, 'a página principal deve carregar assets versionados');
   for (const reference of references) {
     assert.equal(reference.split('?v=')[1], VERSION, `versão inesperada em ${reference}`);
   }

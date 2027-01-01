@@ -20,7 +20,7 @@ function mount(overrides = {}, accountState = { email: 'ana@example.com', savePr
     confirmEmailCode: async () => ({ accountId: 'a', state: accountState }),
     getLearningState: async () => ({ found: false }),
     saveLearningState: async () => ({ saved: true, revision: 1 }),
-    setConsentPreferences: async (saveProgressConsent, newsConsent) => ({ saveProgressConsent, newsConsent }),
+    setConsentPreferences: async (saveProgressConsent, newsConsent) => ({ saved: true, saveProgressConsent, newsConsent }),
   }, overrides);
   const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), frontId: 'negocio', client, eventTarget: dom.window, getState: () => empty });
   return { dom, mounted, client, calls };
@@ -82,5 +82,126 @@ test('OTP de cadastro pendente só vale para o mesmo e-mail solicitado', async (
   assert.equal(registered, 0);
   assert.match(mounted.panel.querySelector('[data-status]').textContent, /Solicite novamente o código para este e-mail/);
   assert.deepEqual(calls.filter((call) => call[0] === 'registration-code'), [['registration-code', 'ana@example.com']]);
+  mounted.destroy(); dom.window.close();
+});
+
+test('resposta sem saved=true ou divergente não opta nem anuncia sucesso', async () => {
+  for (const response of [
+    { saved: false, saveProgressConsent: true, newsConsent: false },
+    { saved: true, saveProgressConsent: false, newsConsent: false },
+  ]) {
+    const { dom, mounted } = mount({ setConsentPreferences: async () => response });
+    const events = [];
+    dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+    await register(mounted, dom, false);
+    mounted.panel.querySelector('[data-save-progress]').checked = true;
+    mounted.panel.querySelector('[data-action="save-preferences"]').click();
+    await tick();
+    assert.equal(events.length, 0);
+    assert.equal(mounted.coordinator.isOptedIn(), false);
+    assert.match(mounted.panel.querySelector('[data-status]').textContent, /Preferências não salvas/);
+    mounted.destroy(); dom.window.close();
+  }
+});
+
+test('resposta tardia após logout não opta nem emite evento', async () => {
+  let release;
+  const { dom, mounted } = mount({ setConsentPreferences: () => new Promise((resolve) => { release = resolve; }) });
+  const events = [];
+  dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+  await register(mounted, dom, false);
+  mounted.panel.querySelector('[data-save-progress]').checked = true;
+  mounted.panel.querySelector('[data-action="save-preferences"]').click();
+  await tick();
+  mounted.panel.querySelector('[data-action="logout"]').click();
+  release({ saved: true, saveProgressConsent: true, newsConsent: false });
+  await tick(); await tick();
+  assert.equal(events.length, 0);
+  assert.equal(mounted.coordinator.isOptedIn(), false);
+  assert.match(mounted.panel.querySelector('[data-status]').textContent, /saiu da conta/);
+  mounted.destroy(); dom.window.close();
+});
+
+test('resposta tardia após troca de conta ou destroy não emite evento', async () => {
+  let release;
+  const { dom, mounted } = mount({
+    setConsentPreferences: () => new Promise((resolve) => { release = resolve; }),
+    confirmEmailCode: async () => ({ accountId: 'b', state: { email: 'b@example.com', saveProgressConsent: false, newsConsent: false } }),
+  });
+  const events = [];
+  dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+  await register(mounted, dom, false);
+  mounted.panel.querySelector('[data-save-progress]').checked = true;
+  mounted.panel.querySelector('[data-action="save-preferences"]').click();
+  await tick();
+  mounted.panel.querySelector('[data-action="logout"]').click();
+  mounted.panel.querySelector('[data-action="show-login"]').click();
+  const login = mounted.panel.querySelector('[data-login]');
+  login.elements.email.value = 'b@example.com'; login.elements.code.value = '654321';
+  login.querySelector('[data-action="request-login-code"]').click();
+  await tick();
+  login.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick(); await tick();
+  release({ saved: true, saveProgressConsent: true, newsConsent: false });
+  await tick();
+  assert.equal(events.length, 0);
+  mounted.destroy(); dom.window.close();
+
+  let destroyRelease;
+  const second = mount({ setConsentPreferences: () => new Promise((resolve) => { destroyRelease = resolve; }) });
+  await register(second.mounted, second.dom, false);
+  second.mounted.panel.querySelector('[data-save-progress]').checked = true;
+  second.mounted.panel.querySelector('[data-action="save-preferences"]').click();
+  await tick();
+  second.mounted.destroy();
+  destroyRelease({ saved: true, saveProgressConsent: true, newsConsent: false });
+  await tick();
+  second.dom.window.close();
+});
+
+test('preferências bloqueiam submissão oposta concorrente até a confirmação e sync terminarem', async () => {
+  let release;
+  let preferenceCalls = 0;
+  let learningSaves = 0;
+  const { dom, mounted } = mount({
+    setConsentPreferences: (saveProgressConsent, newsConsent) => {
+      preferenceCalls += 1;
+      if (preferenceCalls > 1) return Promise.resolve({ saved: true, saveProgressConsent, newsConsent });
+      return new Promise((resolve) => { release = () => resolve({ saved: true, saveProgressConsent, newsConsent }); });
+    },
+    getLearningState: async () => ({ found: false }),
+    saveLearningState: async () => { learningSaves += 1; return { saved: true, revision: learningSaves }; },
+  });
+  const events = [];
+  dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+  await register(mounted, dom, false);
+  const save = mounted.panel.querySelector('[data-save-progress]');
+  const news = mounted.panel.querySelector('[data-news]');
+  const button = mounted.panel.querySelector('[data-action="save-preferences"]');
+  save.checked = true;
+  button.click();
+  assert.equal(button.disabled, true);
+  assert.equal(save.disabled, true);
+  assert.equal(news.disabled, true);
+  button.click();
+  assert.equal(preferenceCalls, 1);
+  assert.equal(events.length, 0);
+  assert.equal(learningSaves, 0);
+
+  release();
+  await tick(); await tick(); await tick();
+  assert.equal(events.length, 1);
+  assert.equal(events[0].saveProgressConsent, true);
+  assert.equal(learningSaves, 1);
+  assert.equal(button.disabled, false);
+  assert.equal(save.disabled, false);
+
+  save.checked = false;
+  mounted.panel.querySelector('[data-action="save-preferences"]').click();
+  await tick(); await tick();
+  assert.equal(preferenceCalls, 2);
+  assert.equal(events.at(-1).saveProgressConsent, false);
+  assert.equal(learningSaves, 1);
+  assert.equal(mounted.coordinator.isOptedIn(), false);
   mounted.destroy(); dom.window.close();
 });
