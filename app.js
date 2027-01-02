@@ -333,6 +333,7 @@
     return wrapper;
   }
 
+  let pendingRouteFocus = location.hash && location.hash !== '#trilha' ? location.hash : null;
   function setMain(content) {
     app.replaceChildren(content);
     if (['#euplus-sync-root', '#acesso'].includes(location.hash)) {
@@ -341,11 +342,21 @@
         accessRoot.scrollIntoView({ block: 'start', behavior: 'instant' });
         accessRoot.setAttribute('tabindex', '-1');
         accessRoot.focus({ preventScroll: true });
+        pendingRouteFocus = null;
         return;
       }
-    } else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (!content.classList.contains('loading-panel')) {
+        app.focus({ preventScroll: true });
+        pendingRouteFocus = null;
+      }
+      return;
+    }
+    if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
-    app.focus({ preventScroll: true });
+    if (pendingRouteFocus === location.hash && !content.classList.contains('loading-panel')) {
+      pendingRouteFocus = null;
+      app.focus({ preventScroll: true });
+    }
   }
 
   function renderHome() {
@@ -1262,6 +1273,7 @@
   });
   window.addEventListener('hashchange', () => {
     if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível neste dispositivo durante o acesso.';
+    pendingRouteFocus = location.hash;
     render();
   });
   let curriculumLoading = false;
